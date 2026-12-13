@@ -30,5 +30,5 @@ protocol RewindMap {
   func deselectAnnotations()
   func set(region: Region, animated: Bool)
   func apply(mapType: MapType)
-  func updateBottomInset(_ inset: CGFloat)
+  func update(insets: NSDirectionalEdgeInsets)
 }

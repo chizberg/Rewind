@@ -18,6 +18,16 @@ struct GlassView: View {
   }
 }
 
+extension UIVisualEffect {
+  static func makeGlass() -> UIVisualEffect {
+    if #available(iOS 26, *) {
+      UIGlassEffect()
+    } else {
+      UIBlurEffect(style: .systemThinMaterial)
+    }
+  }
+}
+
 @available(iOS 26.0, *)
 #Preview {
   ZStack {

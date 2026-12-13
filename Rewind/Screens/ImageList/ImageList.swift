@@ -25,8 +25,6 @@ struct ImageList: View {
   var body: some View {
     content
       .animation(.default, value: viewStore.images)
-      .navigationTitle(viewStore.title)
-      .toolbar { toolbar }
       .onAppear {
         if placeholder == nil {
           placeholder = placeholders.randomElement()
@@ -120,6 +118,16 @@ struct ImageList: View {
       content.scaleEffect(1 - 0.1 * abs(phase.value))
     }
     .transition(.scale)
+  }
+}
+
+struct ImageListScreen: View {
+  var viewStore: ImageListModel.Store
+
+  var body: some View {
+    ImageList(viewStore: viewStore)
+      .navigationTitle(viewStore.title)
+      .toolbar { toolbar }
   }
 
   @ToolbarContentBuilder

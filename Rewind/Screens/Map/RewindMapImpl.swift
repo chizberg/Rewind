@@ -27,6 +27,7 @@ final class RewindMapImpl: RewindMap {
 
   private let map: RewindMapView
   private let delegate: RewindMapDelegate
+  private let defaultMargins: NSDirectionalEdgeInsets
 
   init(
     settings: ObservableVariable<SettingsState>,
@@ -34,6 +35,7 @@ final class RewindMapImpl: RewindMap {
   ) {
     map = RewindMapView()
     map.region = initialRegion
+    defaultMargins = modified(map.directionalLayoutMargins) { $0.bottom = 0 }
 
     delegate = RewindMapDelegate(
       gradientScheme: settings.gradientScheme,
@@ -97,8 +99,13 @@ final class RewindMapImpl: RewindMap {
     map.mapType = mapType.mkMapType
   }
 
-  func updateBottomInset(_ inset: CGFloat) {
-    map.layoutMargins.bottom = inset
+  func update(insets: NSDirectionalEdgeInsets) {
+    map.directionalLayoutMargins = NSDirectionalEdgeInsets(
+      top: defaultMargins.top + insets.top,
+      leading: defaultMargins.leading + insets.leading,
+      bottom: defaultMargins.bottom + insets.bottom,
+      trailing: defaultMargins.trailing + insets.trailing,
+    )
     map.layoutIfNeeded()
   }
 

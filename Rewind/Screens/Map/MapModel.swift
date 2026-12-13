@@ -16,12 +16,28 @@ struct MapState {
 
   struct ControlsState {
     var isTimePickerVisible: Bool
-    var minimization: MinimizationState
   }
 
   enum ToolbarKind {
     case map
-    case sheet
+    case fullscreenSheet
+    case sidebar
+  }
+
+  struct Previews: Equatable {
+    struct Sheet: Equatable {
+      var detent: BottomSheet.State.Detent
+      var showsToolbar: Bool
+      var minimization: MinimizationState
+    }
+
+    enum Layout: Equatable {
+      case sheet(Sheet)
+      case sidebar
+    }
+
+    var layout: Layout
+    var mapInsets: NSDirectionalEdgeInsets
   }
 
   var mapType: MapType
@@ -38,9 +54,14 @@ struct MapState {
   var clusteredImages: ClusteredImages
 
   var controls: ControlsState
-  var sheetDetent: BottomSheet.State.Detent
-  var bottomInset: CGFloat
-  var toolbarKind: ToolbarKind
+  var previews: Previews
+
+  var toolbarKind: ToolbarKind {
+    switch previews.layout {
+    case let .sheet(sheet): sheet.showsToolbar ? .fullscreenSheet : .map
+    case .sidebar: .sidebar
+    }
+  }
 }
 
 enum MapAction {
@@ -66,6 +87,8 @@ enum MapAction {
         case setDetent(BottomSheet.State.Detent)
       }
 
+      case sidebarInsetsChanged(NSDirectionalEdgeInsets)
+
       case controls(Controls)
       case sheet(Sheet)
     }
@@ -75,6 +98,7 @@ enum MapAction {
     case previewClosed
     case focusOn(Coordinate, zoom: Int)
     case newLocationState(LocationState)
+    case horizontalSizeClassChanged(UIUserInterfaceSizeClass)
   }
 
   enum Internal {
@@ -101,10 +125,16 @@ func makeMapModel(
   settings: Variable<SettingsState>,
   annotationStore: AnnotationStore,
   sorting: Variable<ImageSorting>,
+  horizontalSizeClass: ObservableVariable<UIUserInterfaceSizeClass>,
 ) -> MapModel {
   MapModel(
     initial: .makeInitial(locationState: locationModel.state),
     reduce: { state, action, effect, asyncEffect in
+      func applyDeferredRegion() {
+        guard let region = state.deferredRegion else { return }
+        state.deferredRegion = nil
+        asyncEffect(.anotherAction(.internal(.regionChanged(region))))
+      }
       switch action {
       case let .external(externalAction):
         switch externalAction {
@@ -169,13 +199,15 @@ func makeMapModel(
           case .annotationDeselected:
             break
           case let .userDragged(touchPosition, mapFrame):
-            guard !state.controls.minimization.isMinimizedByUser else {
+            guard case var .sheet(sheet) = state.previews.layout else { return }
+            guard !sheet.minimization.isMinimizedByUser else {
               asyncEffect(.cancel(debouncedAction: .unfoldSheetBack))
               return
             }
             if touchPosition.y > mapFrame.height - BottomSheet.normalHeight {
-              state.controls.minimization = .minimized(byUser: false)
-              state.sheetDetent = .minimized
+              sheet.minimization = .minimized(byUser: false)
+              sheet.detent = .minimized
+              state.previews.layout = .sheet(sheet)
               asyncEffect(.debounced(
                 id: .unfoldSheetBack,
                 anotherAction: .internal(.unfoldSheetBack),
@@ -209,20 +241,32 @@ func makeMapModel(
             case let .setTimePickerVisible(isVisible):
               state.controls.isTimePickerVisible = isVisible
             }
-          case let .sheet(.stateChanged(sheet)):
-            if sheet.detent != .fullscreen, let region = state.deferredRegion {
-              state.deferredRegion = nil
-              asyncEffect(.anotherAction(.internal(.regionChanged(region))))
+          case let .sheet(.stateChanged(reported)):
+            guard case var .sheet(sheet) = state.previews.layout else {
+              assertionFailure("sheet state reported without a sheet")
+              return
             }
-            if state.sheetDetent != sheet.detent {
-              state.sheetDetent = sheet.detent
-              state.controls.minimization = MinimizationState(userSetDetent: sheet.detent)
+            if reported.detent != .fullscreen {
+              applyDeferredRegion()
             }
-            state.bottomInset = min(sheet.visibleHeight, BottomSheet.normalHeight)
-            state.toolbarKind = sheet.showsSheetToolbar ? .sheet : .map
+            if sheet.detent != reported.detent {
+              sheet.detent = reported.detent
+              sheet.minimization = MinimizationState(userSetDetent: reported.detent)
+            }
+            sheet.showsToolbar = reported.showsSheetToolbar
+            state.previews.layout = .sheet(sheet)
+            state.previews.mapInsets.bottom = min(reported.visibleHeight, BottomSheet.normalHeight)
           case let .sheet(.setDetent(detent)):
-            state.controls.minimization = MinimizationState(userSetDetent: detent)
-            state.sheetDetent = detent
+            guard case var .sheet(sheet) = state.previews.layout else {
+              assertionFailure("sheet detent set without a sheet")
+              return
+            }
+            sheet.minimization = MinimizationState(userSetDetent: detent)
+            sheet.detent = detent
+            state.previews.layout = .sheet(sheet)
+          case let .sidebarInsetsChanged(insets):
+            guard state.previews.layout == .sidebar else { return }
+            state.previews.mapInsets = insets
           case .locationButtonTapped:
             let locationZoom = 17
             let mapSize = map.value.size
@@ -272,11 +316,21 @@ func makeMapModel(
           state.locationState = modified(locationState) {
             $0.location = $0.location ?? state.locationState.location
           }
+        case let .horizontalSizeClassChanged(sizeClass):
+          switch (state.previews.layout, sizeClass == .regular) {
+          case (.sheet, true):
+            state.previews = .initialSidebar
+            applyDeferredRegion()
+          case (.sidebar, false):
+            state.previews = .initialSheet
+          default:
+            break
+          }
         }
       case let .internal(internalAction):
         switch internalAction {
         case let .regionChanged(region):
-          guard state.sheetDetent != .fullscreen else {
+          guard state.previews.layout.sheet?.detent != .fullscreen else {
             state.deferredRegion = region
             return
           }
@@ -378,9 +432,11 @@ func makeMapModel(
             state.emptyResultCount += 1
           }
         case .unfoldSheetBack:
-          guard state.controls.minimization == .minimized(byUser: false) else { return }
-          state.controls.minimization = .normal
-          state.sheetDetent = .normal
+          guard case var .sheet(sheet) = state.previews.layout,
+                sheet.minimization == .minimized(byUser: false) else { return }
+          sheet.minimization = .normal
+          sheet.detent = .normal
+          state.previews.layout = .sheet(sheet)
         case .clearAnnotations:
           state.clusters = []
           state.clusteredImages = [:]
@@ -392,7 +448,9 @@ func makeMapModel(
         }
       }
     },
-  )
+  ).adding(signal: horizontalSizeClass.currentAndNewValues) {
+    .external(.horizontalSizeClassChanged($0))
+  }
 }
 
 extension MapState {
@@ -411,13 +469,8 @@ extension MapState {
       emptyResultCount: 0,
       clusters: [],
       clusteredImages: [:],
-      controls: ControlsState(
-        isTimePickerVisible: false,
-        minimization: .normal,
-      ),
-      sheetDetent: .normal,
-      bottomInset: BottomSheet.normalHeight,
-      toolbarKind: .map,
+      controls: ControlsState(isTimePickerVisible: false),
+      previews: .initialSheet,
     )
   }
 }
@@ -428,6 +481,24 @@ enum MinimizationState: Equatable {
 
   var isMinimizedByUser: Bool {
     if case .minimized(byUser: true) = self { true } else { false }
+  }
+}
+
+extension MapState.Previews {
+  static let initialSheet = Self(
+    layout: .sheet(Sheet(detent: .normal, showsToolbar: false, minimization: .normal)),
+    mapInsets: .init(top: 0, leading: 0, bottom: BottomSheet.normalHeight, trailing: 0),
+  )
+
+  static let initialSidebar = Self(
+    layout: .sidebar,
+    mapInsets: .init(top: 0, leading: RegionImagesSidebarController.width, bottom: 0, trailing: 0),
+  )
+}
+
+extension MapState.Previews.Layout {
+  var sheet: MapState.Previews.Sheet? {
+    if case let .sheet(sheet) = self { sheet } else { nil }
   }
 }
 

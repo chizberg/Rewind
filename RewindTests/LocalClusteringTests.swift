@@ -406,13 +406,8 @@ private func emptyState() -> MapState {
     emptyResultCount: 0,
     clusters: [],
     clusteredImages: [:],
-    controls: MapState.ControlsState(
-      isTimePickerVisible: false,
-      minimization: .normal,
-    ),
-    sheetDetent: .normal,
-    bottomInset: 0,
-    toolbarKind: .map,
+    controls: MapState.ControlsState(isTimePickerVisible: false),
+    previews: .initialSheet,
   )
 }
 

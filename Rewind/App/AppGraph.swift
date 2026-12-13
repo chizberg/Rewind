@@ -71,6 +71,9 @@ final class AppGraph {
     let openedScreens = Variable {
       navigatorRef?.screens.value ?? []
     }
+    let horizontalSizeClass = ObservableProperty<UIUserInterfaceSizeClass>(
+      initialValue: .unspecified
+    )
     mapModel = makeMapModel(
       map: map,
       annotationsRemote: remotes.annotations,
@@ -81,6 +84,7 @@ final class AppGraph {
       settings: settings.asVariable(),
       annotationStore: annotationStore,
       sorting: settings.asVariable().map(\.sorting),
+      horizontalSizeClass: horizontalSizeClass.asObservableVariable(),
     )
     mapModelRef = mapModel
     let mapStore = mapModel.viewStore.bimap(
@@ -88,7 +92,7 @@ final class AppGraph {
       action: { .external(.ui($0)) },
     )
     rootViewMapStore = makeRootMapStore(mapStore: mapStore)
-    mapBottomInset = mapModel.$state.bottomInset.skipRepeats().asObservedVariable()
+    mapBottomInset = mapModel.$state.previews.mapInsets.bottom.skipRepeats().asObservedVariable()
     let colorizationModelStore = ColorizationModelStore(
       downloadPerformer: DownloadPerformer(session: .shared),
       manifest: remotes.colorizationManifest,
@@ -199,6 +203,12 @@ final class AppGraph {
       },
     )
     navigatorRef = navigator
+    horizontalSizeClass.value = navigator.navigationController.traitCollection.horizontalSizeClass
+    navigator.navigationController.registerForTraitChanges(
+      [UITraitHorizontalSizeClass.self]
+    ) { (controller: UINavigationController, _) in
+      horizontalSizeClass.value = controller.traitCollection.horizontalSizeClass
+    }
     floatingMenuStore = makeFloatingMenuStore(
       mapStore: mapStore
     )
@@ -218,9 +228,9 @@ final class AppGraph {
       appModelRef?(.setGradientScheme($0))
     }.dispose(in: disposePool)
     map.future.asSignal().flatMap { [mapModel] _ in
-      mapModel.$state.bottomInset.skipRepeats().currentAndNewValues
+      mapModel.$state.previews.mapInsets.skipRepeats().currentAndNewValues
     }.addObserver {
-      map.value.updateBottomInset($0)
+      map.value.update(insets: $0)
     }.dispose(in: disposePool)
     filters.current = mapModel.$state.filters.skipRepeats()
     navigator.screens.newValues.addObserver {

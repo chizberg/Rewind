@@ -15,7 +15,7 @@ struct RootView: View {
       var selectedImageKind: ImageRequestFilters.ImageKind
       var locationAccessGranted: Bool
       var toolbarKind: MapState.ToolbarKind
-      var sheetDetent: BottomSheet.State.Detent
+      var previewsLayout: MapState.Previews.Layout
       var isLoading: Bool
       var isYearRangeModified: Bool
       var isMapZoomedOut: Bool
@@ -27,6 +27,7 @@ struct RootView: View {
       case locationButtonTapped
       case sheetStateChanged(BottomSheet.State)
       case setSheetDetent(BottomSheet.State.Detent)
+      case sidebarInsetsChanged(NSDirectionalEdgeInsets)
     }
 
     typealias Store = ViewStore<State, Action>
@@ -44,8 +45,6 @@ struct RootView: View {
   private var rootView
   @Environment(\.hostGeometry)
   private var hostGeometry
-  @Environment(\.zoomSourceViews)
-  private var zoomSourceViews
 
   var body: some View {
     content
@@ -66,7 +65,7 @@ struct RootView: View {
       }
 
       Group {
-        if mapStore.toolbarKind == .map {
+        if mapStore.toolbarKind != .fullscreenSheet {
           FloatingMenuOverlay(
             menu: floatingMenu,
             bottomInset: mapBottomInset,
@@ -82,40 +81,12 @@ struct RootView: View {
         }
       }
 
-      if let hostGeometry {
-        ViewControllerRepresentable {
-          BottomSheet(
-            detent: mapStore.state.ov.map(\.sheetDetent).skipRepeats(),
-            height: hostGeometry.size.height,
-          ) { state in
-            let wrapper = RegionImagesSheetController(
-              content: UIHostingController(rootView: RegionImageList(
-                store: regionImageListStore,
-                appStore: appStore,
-                mapStore: mapStore,
-                fullscreenProgress: state.map(\.fullscreenProgress).skipRepeats(),
-                isSheetAtTop: state.map { $0.fullscreenProgress == 1 }.skipRepeats()
-                  .asObservedVariable(),
-                hostGeometry: hostGeometry,
-                zoomSourceViews: zoomSourceViews,
-                namespace: rootView,
-              )),
-              state: state,
-            )
-            state.newValues.addObserver { state in
-              let animation = Animation.interpolatingSpring(
-                BottomSheet.settleSpring,
-                initialVelocity: state.velocity,
-              )
-              withAnimation(UIView.inheritedAnimationDuration > 0 ? animation : nil) {
-                mapStore(.sheetStateChanged(state))
-              }
-            }.dispose(in: wrapper.disposePool)
-            return wrapper
-          }
-        }
-        .ignoresSafeArea()
-      }
+      RegionPreviews(
+        store: regionImageListStore,
+        appStore: appStore,
+        mapStore: mapStore,
+        namespace: rootView,
+      )
     }
     .navigationTitle(mapStore.toolbarKind.title)
     .navigationBarTitleDisplayMode(.inline)
@@ -167,8 +138,26 @@ struct RootView: View {
   @ToolbarContentBuilder
   private var toolbarItems: some ToolbarContent {
     switch mapStore.toolbarKind {
-    case .map: searchAndLocation
-    case .sheet: sheetToolbar
+    case .map:
+      searchAndLocation
+    case .fullscreenSheet:
+      ToolbarItem(placement: .topBarLeading) {
+        Button {
+          mapStore(.setSheetDetent(.normal))
+        } label: {
+          Label("Back", systemImage: "chevron.left")
+        }
+      }
+      loadingItem(placement: .topBarTrailing, keepsPlace: false)
+      sortingItem(placement: .topBarTrailing)
+      fixedSpacer(placement: .topBarTrailing)
+      favoritesAndSettings(placement: .topBarTrailing)
+    case .sidebar:
+      favoritesAndSettings(placement: .topBarLeading)
+      fixedSpacer(placement: .topBarLeading)
+      sortingItem(placement: .topBarLeading)
+      loadingItem(placement: .topBarLeading, keepsPlace: true)
+      searchAndLocation
     }
   }
 
@@ -193,17 +182,15 @@ struct RootView: View {
   }
 
   @ToolbarContentBuilder
-  private var sheetToolbar: some ToolbarContent {
-    ToolbarItem(placement: .topBarLeading) {
-      Button {
-        mapStore(.setSheetDetent(.normal))
-      } label: {
-        Label("Back", systemImage: "chevron.left")
-      }
-    }
-    if mapStore.isLoading {
-      ToolbarItem(placement: .topBarTrailing) {
+  private func loadingItem(
+    placement: ToolbarItemPlacement,
+    keepsPlace: Bool,
+  ) -> some ToolbarContent {
+    if keepsPlace || mapStore.isLoading {
+      ToolbarItem(placement: placement) {
         ProgressView()
+          .opacity(mapStore.isLoading ? 1 : 0)
+          .accessibilityHidden(!mapStore.isLoading)
       }
       .modify {
         if #available(iOS 26, *) {
@@ -213,15 +200,26 @@ struct RootView: View {
         }
       }
     }
+  }
+
+  @ToolbarContentBuilder
+  private func sortingItem(placement: ToolbarItemPlacement) -> some ToolbarContent {
     if let sorting = regionImageListStore.sorting {
-      ToolbarItem(placement: .topBarTrailing) {
+      ToolbarItem(placement: placement) {
         SortingMenu(viewStore: regionImageListStore, sorting: sorting)
       }
     }
+  }
+
+  @ToolbarContentBuilder
+  private func fixedSpacer(placement: ToolbarItemPlacement) -> some ToolbarContent {
     if #available(iOS 26, *) {
-      ToolbarSpacer(.fixed, placement: .topBarTrailing)
+      ToolbarSpacer(.fixed, placement: placement)
     }
-    ToolbarItemGroup(placement: .topBarTrailing) {
+  }
+
+  private func favoritesAndSettings(placement: ToolbarItemPlacement) -> some ToolbarContent {
+    ToolbarItemGroup(placement: placement) {
       Button {
         appStore(.imageList(.presentFavorites(source: .imageList(.favoritesButton))))
       } label: {
@@ -273,7 +271,7 @@ func makeRootMapStore(
         selectedImageKind: mapState.filters.imageKind,
         locationAccessGranted: mapState.locationState.isAccessGranted,
         toolbarKind: mapState.toolbarKind,
-        sheetDetent: mapState.sheetDetent,
+        previewsLayout: mapState.previews.layout,
         isLoading: mapState.isLoading,
         isYearRangeModified: mapState.filters.isRangeModified,
         isMapZoomedOut: mapState.region.span.latitudeDelta > 60,
@@ -290,6 +288,8 @@ func makeRootMapStore(
         .sheet(.stateChanged(state))
       case let .setSheetDetent(detent):
         .sheet(.setDetent(detent))
+      case let .sidebarInsetsChanged(insets):
+        .sidebarInsetsChanged(insets)
       }
     }
   ).skipRepeats()
@@ -314,144 +314,11 @@ private struct FloatingMenuOverlay: View {
   }
 }
 
-// A separate view so the stores are read in body and stay live inside the hosting controller
-private struct RegionImageList: View {
-  var store: ImageListModel.Store
-  var appStore: AppModel.Store
-  var mapStore: RootView.Map.Store
-  var fullscreenProgress: ObservableVariable<CGFloat>
-  var isSheetAtTop: ObservedVariable<Bool>
-  var hostGeometry: HostGeometry
-  var zoomSourceViews: ZoomSourceViews?
-  var namespace: Namespace.ID
-
-  var body: some View {
-    imageList
-      .environment(\.sheetFullscreenProgress, fullscreenProgress)
-      .delayedModifier(
-        value: isSheetAtTop.wrappedValue,
-        delay: isSheetAtTop.wrappedValue ? 0.5 : 0,
-      ) { view, isSheetAtTop in
-        view.scrollIndicators(isSheetAtTop ? .automatic : .hidden)
-      }
-      .overlay(alignment: verticalBarEdge == .leading ? .topLeading : .topTrailing) {
-        ZStack {
-          if mapStore.toolbarKind == .map {
-            favoritesAndSettings
-              .overlay(alignment: verticalBarEdge == .leading ? .topTrailing : .topLeading) {
-                loadingIndicator
-                  .alignmentGuide(.leading) { $0.width + 8 }
-                  .alignmentGuide(.trailing) { _ in -8 }
-              }
-              .animation(.default, value: mapStore.isLoading)
-              .padding(15)
-              .transition(.blurReplace)
-          }
-        }
-        .ignoresSafeArea(edges: verticalBarEdge.map { Edge.Set($0) } ?? [])
-        .animation(.default, value: mapStore.toolbarKind)
-      }
-      .overlay {
-        if mapStore.sheetDetent == .minimized {
-          Color.clear
-            .contentShape(Rectangle())
-            .ignoresSafeArea()
-            .onTapGesture {
-              mapStore(.setSheetDetent(.normal))
-            }
-        }
-      }
-      .environment(\.gradientScheme, appStore.gradientScheme)
-      .environment(\.maxRange, mapStore.selectedImageKind.maxRange)
-      .environment(\.zoomSourceViews, zoomSourceViews)
-      .environment(\.hostGeometry, hostGeometry)
-  }
-
-  private var imageList: some View {
-    ImageList(
-      viewStore: store,
-      padding: 13,
-      placeholders: placeholders,
-      placeholderChange: mapStore.emptyResultCount,
-      hint: emptyHint,
-    )
-  }
-
-  @ViewBuilder
-  private var loadingIndicator: some View {
-    if mapStore.isLoading {
-      ProgressView()
-        .frame(width: 46, height: 46)
-        .transition(.blurReplace)
-    }
-  }
-
-  private var placeholders: [EmptyListPlaceholder] {
-    mapStore.isYearRangeModified ? EmptyListPlaceholder.map : EmptyListPlaceholder.general
-  }
-
-  private var emptyHint: LocalizedStringResource? {
-    if mapStore.isYearRangeModified {
-      return "Try widening the years"
-    }
-    if mapStore.selectedImageKind == .painting {
-      return "Try switching to photos"
-    }
-    if !mapStore.isMapZoomedOut {
-      return "Try moving the map or zooming out"
-    }
-    return nil
-  }
-
-  private var favoritesAndSettings: some View {
-    let isVertical = verticalBarEdge != nil
-    let size = CGSize(width: 52, height: 46)
-    let buttonSize = isVertical ? size.swapped() : size
-    return AxisStack(axis: isVertical ? .vertical : .horizontal, spacing: 0) {
-      Button {
-        appStore(.imageList(.presentFavorites(source: .imageList(.favoritesButton))))
-      } label: {
-        Label("Favorites", systemImage: "star")
-          .labelStyle(.iconOnly)
-          .frame(size: buttonSize)
-      }
-      .accessibilityShowsLargeContentViewer()
-      .zoomTransitionSource(.imageList(.favoritesButton))
-
-      Button {
-        appStore(.settings(.present))
-      } label: {
-        Label("Settings", systemImage: "gearshape")
-          .labelStyle(.iconOnly)
-          .frame(size: buttonSize)
-      }
-      .accessibilityShowsLargeContentViewer()
-      .zoomTransitionSource(.settingsButton, namespace: namespace)
-    }
-    .imageScale(.large)
-    .modify { view in
-      if #available(iOS 26, *) {
-        view.fontWeight(.medium)
-      } else {
-        view
-      }
-    }
-    .dynamicTypeSize(.large)
-    .foregroundStyle(.primary)
-    .padding(isVertical ? .vertical : .horizontal, 2)
-    .blurBackground(in: Capsule())
-  }
-
-  private var verticalBarEdge: Edge? {
-    hostGeometry.verticalBarEdge
-  }
-}
-
 extension MapState.ToolbarKind {
   fileprivate var title: Text {
     switch self {
     case .map: Text("Rewind")
-    case .sheet: Text(verbatim: "")
+    case .fullscreenSheet, .sidebar: Text(verbatim: "")
     }
   }
 }

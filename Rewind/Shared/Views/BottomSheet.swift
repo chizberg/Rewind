@@ -289,7 +289,7 @@ final class BottomSheet: UIViewController, UIGestureRecognizerDelegate {
 }
 
 extension BottomSheet.State {
-  fileprivate init(sheetHeight: CGFloat, offset: CGFloat, detent: Detent, velocity: CGFloat) {
+  init(sheetHeight: CGFloat, offset: CGFloat, detent: Detent, velocity: CGFloat) {
     let normalOffset = Detent.normal.offset(sheetHeight: sheetHeight)
     self.init(
       visibleHeight: sheetHeight - offset,

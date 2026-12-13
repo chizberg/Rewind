@@ -39,7 +39,7 @@ struct Screen: Hashable {
     case let .image(store):
       ImageDetailsView(viewStore: store)
     case let .list(store):
-      ImageList(viewStore: store)
+      ImageListScreen(viewStore: store)
     case let .comparison(deps):
       ComparisonScreen(deps: deps)
     case let .fullscreenPreview(store):
