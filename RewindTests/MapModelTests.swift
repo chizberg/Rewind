@@ -230,23 +230,57 @@ struct MapModelTests {
   @Test func dragMinimizesSheetAndAutoUnfoldsUnlessUserMinimized() async {
     let env = TestEnv()
     let model = env.makeModel()
-    #expect(model.state.controls.minimization == .normal)
+    #expect(model.state.previews.layout.sheet?.minimization == .normal)
 
     let frame = CGRect(origin: .zero, size: env.map.size)
     let bottomTouch = CGPoint(x: 100, y: frame.height - BottomSheet.normalHeight + 1)
     model(.external(.map(.userDragged(bottomTouch, frame))))
-    #expect(model.state.controls.minimization == .minimized(byUser: false))
-    #expect(model.state.sheetDetent == .minimized)
+    #expect(model.state.previews.layout.sheet?.minimization == .minimized(byUser: false))
+    #expect(model.state.previews.layout.sheet?.detent == .minimized)
 
     #expect(await eventually(timeout: .seconds(30)) {
-      model.state.controls.minimization == .normal
+      model.state.previews.layout.sheet?.minimization == .normal
     })
-    #expect(model.state.sheetDetent == .normal)
+    #expect(model.state.previews.layout.sheet?.detent == .normal)
 
     model(.external(.ui(.sheet(.setDetent(.minimized)))))
     model(.external(.map(.userDragged(bottomTouch, frame))))
     await sleep(.seconds(2.3)) // past the unfold debounce: nothing should fire
-    #expect(model.state.controls.minimization == .minimized(byUser: true))
+    #expect(model.state.previews.layout.sheet?.minimization == .minimized(byUser: true))
+  }
+
+  @Test func regionUnderFullscreenSheetLoadsAfterSheetLeavesFullscreen() async {
+    let env = TestEnv()
+    let model = env.makeModel()
+
+    model(.external(.ui(.sheet(.setDetent(.fullscreen)))))
+    model(.external(.map(.regionChanged(env.region()))))
+    #expect(await eventually { model.state.deferredRegion != nil })
+    #expect(env.remote.loadCount == 0)
+
+    model(.external(.ui(.sheet(.stateChanged(sheetReport(.normal))))))
+    #expect(await eventually { env.remote.loadCount == 1 })
+    #expect(model.state.region == env.region())
+  }
+
+  @Test func layoutChangeAppliesDeferredRegionAndResetsSheet() async {
+    let env = TestEnv()
+    let model = env.makeModel()
+
+    model(.external(.ui(.sheet(.setDetent(.fullscreen)))))
+    model(.external(.map(.regionChanged(env.region()))))
+    #expect(await eventually { model.state.deferredRegion != nil })
+    model(.external(.horizontalSizeClassChanged(.regular)))
+    #expect(await eventually { env.remote.loadCount == 1 })
+    #expect(model.state.toolbarKind == .sidebar)
+
+    model(.external(.map(.regionChanged(env.region(latOffset: 1)))))
+    #expect(await eventually { env.remote.loadCount == 2 })
+
+    model(.external(.horizontalSizeClassChanged(.compact)))
+    #expect(model.state.previews == .initialSheet)
+    #expect(model.state.toolbarKind == .map)
+    #expect(model.state.previews.mapInsets.leading == 0)
   }
 
   /// Selection routing: image → details, server cluster → zoom-in (or preview details when
@@ -365,6 +399,7 @@ private final class TestEnv {
       settings: Variable { self.settings },
       annotationStore: AnnotationStore(),
       sorting: Variable { ImageSorting.dateDescending },
+      horizontalSizeClass: .constant(.unspecified),
     )
   }
 }
@@ -467,7 +502,7 @@ private final class FakeMap: RewindMap {
 
   func apply(mapType _: MapType) {}
 
-  func updateBottomInset(_: CGFloat) {}
+  func update(insets _: NSDirectionalEdgeInsets) {}
 
   var imageValues: Set<Model.Image> {
     Set(visibleAnnotations.compactMap { ($0 as? Annotation<Model.Image>)?.value })
@@ -488,6 +523,11 @@ private let mapSize = CGSize(width: 390, height: 844) // matches FakeMap.size
 
 private func region(zoom: Int, center: Coordinate = .zero) -> Region {
   Region(center: center, zoom: zoom, mapSize: mapSize)
+}
+
+private func sheetReport(_ detent: BottomSheet.State.Detent) -> BottomSheet.State {
+  let offset = detent == .fullscreen ? 0 : mapSize.height - BottomSheet.normalHeight
+  return BottomSheet.State(sheetHeight: mapSize.height, offset: offset, detent: detent, velocity: 0)
 }
 
 /// An image at the center of grid cell `(lat, lon)` for `zoom` (mirrors LocalClusteringTests);
