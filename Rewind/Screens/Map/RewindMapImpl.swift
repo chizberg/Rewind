@@ -100,6 +100,7 @@ final class RewindMapImpl: RewindMap {
   }
 
   func update(insets: NSDirectionalEdgeInsets) {
+    let oldLeading = map.directionalLayoutMargins.leading
     map.directionalLayoutMargins = NSDirectionalEdgeInsets(
       top: defaultMargins.top + insets.top,
       leading: defaultMargins.leading + insets.leading,
@@ -107,6 +108,9 @@ final class RewindMapImpl: RewindMap {
       trailing: defaultMargins.trailing + insets.trailing,
     )
     map.layoutIfNeeded()
+    if map.directionalLayoutMargins.leading != oldLeading {
+      Task { @MainActor [map, delegate] in delegate.regionChanged(in: map) }
+    }
   }
 
   private func remove(annotations: [MKAnnotation], completion: @escaping Action) {
@@ -227,7 +231,14 @@ private final class RewindMapDelegate: NSObject, MKMapViewDelegate {
   }
 
   func mapView(_ mapView: MKMapView, regionDidChangeAnimated _: Bool) {
-    pipe.send(.regionChanged(mapView.region))
+    regionChanged(in: mapView)
+  }
+
+  func regionChanged(in mapView: MKMapView) {
+    pipe.send(.regionChanged(mapView.convert(
+      mapView.bounds.inset(by: mapView.layoutMargins),
+      toRegionFrom: mapView,
+    )))
   }
 
   func mapView(_: MKMapView, didSelect view: MKAnnotationView) {

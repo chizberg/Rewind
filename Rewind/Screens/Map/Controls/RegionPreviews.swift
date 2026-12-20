@@ -46,7 +46,8 @@ struct RegionPreviews: View {
         namespace: namespace,
       )
     }
-    let list = UIHostingController(rootView: makeList(in: .sidebar))
+    let sidebarGeometry = HostGeometry(size: .zero, safeAreaInsets: .zero)
+    let list = UIHostingController(rootView: makeList(in: .sidebar(sidebarGeometry)))
     return RegionPreviewsController(
       list: list,
       isSidebar: mapStore.state.ov.map { $0.previewsLayout == .sidebar }.skipRepeats(),
@@ -71,10 +72,15 @@ struct RegionPreviews: View {
         }
       },
       makeSidebar: {
-        list.rootView = makeList(in: .sidebar)
-        return RegionImagesSidebarController(content: list) {
-          mapStore(.sidebarInsetsChanged($0))
-        }
+        list.rootView = makeList(in: .sidebar(sidebarGeometry))
+        return RegionImagesSidebarController(
+          content: list,
+          hostGeometry: sidebarGeometry,
+          initialWidth: mapStore.sidebar.width,
+          visibility: mapStore.state.ov.map(\.sidebar.visibility).skipRepeats(),
+          onResize: { mapStore(.sidebarResized($0)) },
+          onInsetsChange: { mapStore(.sidebarInsetsChanged($0)) },
+        )
       },
     )
   }
@@ -84,7 +90,7 @@ struct RegionPreviews: View {
 private struct RegionImageList: View {
   enum Container {
     case sheet(ObservableVariable<BottomSheet.State>, HostGeometry)
-    case sidebar
+    case sidebar(HostGeometry)
   }
 
   var store: ImageListModel.Store
@@ -198,11 +204,7 @@ private struct RegionImageList: View {
 
   private var hostGeometry: HostGeometry {
     switch container {
-    case let .sheet(_, hostGeometry): hostGeometry
-    case .sidebar: HostGeometry(
-        size: CGSize(width: RegionImagesSidebarController.width, height: 0),
-        safeAreaInsets: .zero,
-      )
+    case let .sheet(_, hostGeometry), let .sidebar(hostGeometry): hostGeometry
     }
   }
 

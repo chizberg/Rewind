@@ -94,7 +94,7 @@ final class RegionImagesSheetController: UIViewController {
 
   private func update(state: BottomSheet.State) {
     let width = view.bounds.width
-    guard width > 0 else { return }
+    guard width > 0, content.parent === self else { return }
     let fullscreenProgress = state.fullscreenProgress
     let offset = view.bounds.height - state.visibleHeight
     let parentInsets = parent?.view.safeAreaInsets ?? .zero

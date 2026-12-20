@@ -13,7 +13,6 @@ final class RegionPreviewsController: UIViewController {
   private let makeSheet: () -> UIViewController
   private let makeSidebar: () -> UIViewController
   private var container: UIViewController?
-  private var isSidebar = false
   private let disposePool = AutodisposePool()
 
   init(
@@ -37,25 +36,7 @@ final class RegionPreviewsController: UIViewController {
   }
 
   override func loadView() {
-    view = PassthroughView()
-  }
-
-  override func viewDidLayoutSubviews() {
-    super.viewDidLayoutSubviews()
-    container?.view.frame = containerFrame
-  }
-
-  private var containerFrame: CGRect {
-    guard isSidebar else { return view.bounds }
-    let isRTL = view.effectiveUserInterfaceLayoutDirection == .rightToLeft
-    let sideInset = isRTL ? view.safeAreaInsets.right : view.safeAreaInsets.left
-    let width = sideInset + RegionImagesSidebarController.width
-    return CGRect(
-      x: isRTL ? view.bounds.width - width : 0,
-      y: 0,
-      width: width,
-      height: view.bounds.height,
-    )
+    view = HitTransparentView()
   }
 
   private func show(sidebar: Bool) {
@@ -66,11 +47,11 @@ final class RegionPreviewsController: UIViewController {
     if let container {
       detach(container)
     }
-    isSidebar = sidebar
     let container = sidebar ? makeSidebar() : makeSheet()
     self.container = container
     addChild(container)
-    container.view.frame = containerFrame
+    container.view.frame = view.bounds
+    container.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
     view.addSubview(container.view)
     container.didMove(toParent: self)
   }
@@ -82,7 +63,7 @@ final class RegionPreviewsController: UIViewController {
   }
 }
 
-private final class PassthroughView: UIView {
+final class HitTransparentView: UIView {
   override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
     let view = super.hitTest(point, with: event)
     return view === self ? nil : view

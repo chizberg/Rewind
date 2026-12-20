@@ -13,7 +13,7 @@ typealias ImageListModel = Reducer<ImageListState, ImageListAction>
 
 struct ImageListState {
   var title: LocalizedStringKey
-  var source: TransitionSource
+  var source: TransitionSource?
   var images: [Model.Image]
   var sorting: ImageSorting?
 }
@@ -26,7 +26,7 @@ enum ImageListAction {
 
 func makeImageListScreen(
   title: LocalizedStringKey,
-  source: TransitionSource,
+  source: TransitionSource?,
   images: [Model.Image],
   listUpdates: Signal<[Model.Image]>,
   imageDetailsFactory: @escaping ImageDetailsFactory,
@@ -50,7 +50,7 @@ func makeImageListScreen(
 
 func makeImageListModel(
   title: LocalizedStringKey,
-  source: TransitionSource,
+  source: TransitionSource?,
   images: [Model.Image],
   listUpdates: Signal<[Model.Image]>,
   imageDetailsFactory: @escaping ImageDetailsFactory,
