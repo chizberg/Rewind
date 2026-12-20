@@ -9,6 +9,11 @@ import UIKit
 import VGSL
 
 final class RegionImagesSidebarController: UIViewController, UIGestureRecognizerDelegate {
+  private enum Posture {
+    case flat
+    case partiallyOpen
+  }
+
   private static let handleWidth: CGFloat = 20
 
   private let content: UIViewController
@@ -21,6 +26,7 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
   private var dragWidth: CGFloat?
   private var visibility: MapState.SidebarVisibility
   private var insets: NSDirectionalEdgeInsets?
+  private var posture = Posture.flat
   private let disposePool = AutodisposePool()
 
   init(
@@ -65,21 +71,22 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
 
     columnView.isHidden = visibility == .hidden
     view.addSubview(columnView)
+    addHingeInteraction()
   }
 
   override func viewDidLayoutSubviews() {
     super.viewDidLayoutSubviews()
     let height = view.bounds.height
-    let sideInset = isRTL ? view.safeAreaInsets.right : view.safeAreaInsets.left
-    let shownWidth = shownWidth
-    let columnWidth = sideInset + shownWidth
+    let leadingSafeAreaInset = leadingSafeAreaInset
+    let shownWidth = foldWidth ?? shownWidth
+    let columnWidth = leadingSafeAreaInset + shownWidth
     let isShown = visibility == .shown
     columnView.frame = mirrored(
       CGRect(x: isShown ? 0 : -columnWidth, y: 0, width: columnWidth, height: height),
       in: view.bounds.width,
     )
     content.view.frame = mirrored(
-      CGRect(x: sideInset, y: 0, width: shownWidth, height: height),
+      CGRect(x: leadingSafeAreaInset, y: 0, width: shownWidth, height: height),
       in: columnWidth,
     )
     hostGeometry.update(from: content.view)
@@ -99,8 +106,48 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
     view.effectiveUserInterfaceLayoutDirection == .rightToLeft
   }
 
+  private var leadingSafeAreaInset: CGFloat {
+    isRTL ? view.safeAreaInsets.right : view.safeAreaInsets.left
+  }
+
   private var shownWidth: CGFloat {
     max(200, min(dragWidth ?? width, 0.6 * view.bounds.width))
+  }
+
+  private var foldWidth: CGFloat? {
+    guard posture == .partiallyOpen, let foldMiddle else { return nil }
+    return foldMiddle - leadingSafeAreaInset
+  }
+
+  private var foldMiddle: CGFloat? {
+    #if canImport(UIKit, _version: 9127.0.85)
+    guard #available(iOS 27.1, *),
+          let fold = view.reservedRegions(kind: .division)
+            .first(where: { $0.frame.height > $0.frame.width })
+    else { return nil }
+    return isRTL ? view.bounds.width - fold.frame.midX : fold.frame.midX
+    #else
+    return nil
+    #endif
+  }
+
+  private func addHingeInteraction() {
+    #if canImport(UIKit, _version: 9127.0.85)
+    guard #available(iOS 27.1, *) else { return }
+    view.addInteraction(UIHingeInteraction { [weak self] _, update in
+      guard let self else { return }
+      let posture: Posture = update.hinge?.status == .partiallyOpen ? .partiallyOpen : .flat
+      guard posture != self.posture else { return }
+      self.posture = posture
+      view.setNeedsLayout()
+      UIView.animate(
+        springDuration: BottomSheet.settleSpring.duration,
+        bounce: BottomSheet.settleSpring.bounce,
+      ) {
+        self.view.layoutIfNeeded()
+      }
+    })
+    #endif
   }
 
   private func mirrored(_ rect: CGRect, in width: CGFloat) -> CGRect {
@@ -130,7 +177,9 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
     let velocity = pan.velocity(in: view)
     let location = CGRect(origin: pan.location(in: columnView), size: .zero)
     let x = mirrored(location, in: columnView.bounds.width).minX
-    return x > columnView.bounds.width - Self.handleWidth && abs(velocity.x) > abs(velocity.y)
+    return foldWidth == nil
+      && x > columnView.bounds.width - Self.handleWidth
+      && abs(velocity.x) > abs(velocity.y)
   }
 
   func gestureRecognizer(
