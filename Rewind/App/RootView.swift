@@ -172,7 +172,7 @@ struct RootView: View {
             title: "On the map",
           )))
         } label: {
-          Label("On the map", systemImage: "list.bullet")
+          Label("On the map", systemImage: "square.grid.3x3")
         }
       }
       favoritesAndSettings(placement: .topBarLeading)
