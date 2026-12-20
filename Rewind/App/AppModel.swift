@@ -28,7 +28,7 @@ enum AppAction {
 
   enum ImageList {
     case presentFavorites(source: TransitionSource)
-    case present([Model.Image], source: TransitionSource, title: LocalizedStringKey)
+    case present([Model.Image], source: TransitionSource?, title: LocalizedStringKey)
   }
 
   enum Settings {

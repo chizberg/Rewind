@@ -16,6 +16,7 @@ struct RootView: View {
       var locationAccessGranted: Bool
       var toolbarKind: MapState.ToolbarKind
       var previewsLayout: MapState.Previews.Layout
+      var sidebar: MapState.Previews.Sidebar
       var isLoading: Bool
       var isYearRangeModified: Bool
       var isMapZoomedOut: Bool
@@ -28,6 +29,8 @@ struct RootView: View {
       case sheetStateChanged(BottomSheet.State)
       case setSheetDetent(BottomSheet.State.Detent)
       case sidebarInsetsChanged(NSDirectionalEdgeInsets)
+      case setSidebarVisibility(MapState.SidebarVisibility)
+      case sidebarResized(CGFloat)
     }
 
     typealias Store = ViewStore<State, Action>
@@ -152,10 +155,31 @@ struct RootView: View {
       sortingItem(placement: .topBarTrailing)
       fixedSpacer(placement: .topBarTrailing)
       favoritesAndSettings(placement: .topBarTrailing)
-    case .sidebar:
+    case let .sidebar(visibility):
+      ToolbarItemGroup(placement: .topBarLeading) {
+        Toggle(isOn: Binding(
+          get: { visibility == .shown },
+          set: { mapStore(.setSidebarVisibility($0 ? .shown : .hidden)) },
+        )) {
+          Label("Sidebar", systemImage: "sidebar.leading")
+        }
+        .toggleStyle(.button)
+
+        Button {
+          appStore(.imageList(.present(
+            regionImageListStore.images,
+            source: nil,
+            title: "On the map",
+          )))
+        } label: {
+          Label("On the map", systemImage: "list.bullet")
+        }
+      }
       favoritesAndSettings(placement: .topBarLeading)
-      fixedSpacer(placement: .topBarLeading)
-      sortingItem(placement: .topBarLeading)
+      if visibility == .shown {
+        fixedSpacer(placement: .topBarLeading)
+        sortingItem(placement: .topBarLeading)
+      }
       loadingItem(placement: .topBarLeading, keepsPlace: true)
       searchAndLocation
     }
@@ -272,6 +296,7 @@ func makeRootMapStore(
         locationAccessGranted: mapState.locationState.isAccessGranted,
         toolbarKind: mapState.toolbarKind,
         previewsLayout: mapState.previews.layout,
+        sidebar: mapState.previews.sidebar,
         isLoading: mapState.isLoading,
         isYearRangeModified: mapState.filters.isRangeModified,
         isMapZoomedOut: mapState.region.span.latitudeDelta > 60,
@@ -290,6 +315,10 @@ func makeRootMapStore(
         .sheet(.setDetent(detent))
       case let .sidebarInsetsChanged(insets):
         .sidebarInsetsChanged(insets)
+      case let .setSidebarVisibility(visibility):
+        .setSidebarVisibility(visibility)
+      case let .sidebarResized(width):
+        .sidebarResized(width)
       }
     }
   ).skipRepeats()

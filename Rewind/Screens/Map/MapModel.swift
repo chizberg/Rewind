@@ -18,10 +18,15 @@ struct MapState {
     var isTimePickerVisible: Bool
   }
 
-  enum ToolbarKind {
+  enum SidebarVisibility {
+    case shown
+    case hidden
+  }
+
+  enum ToolbarKind: Equatable {
     case map
     case fullscreenSheet
-    case sidebar
+    case sidebar(SidebarVisibility)
   }
 
   struct Previews: Equatable {
@@ -36,8 +41,14 @@ struct MapState {
       case sidebar
     }
 
+    struct Sidebar: Equatable {
+      var width: CGFloat
+      var visibility: SidebarVisibility
+    }
+
     var layout: Layout
     var mapInsets: NSDirectionalEdgeInsets
+    var sidebar: Sidebar
   }
 
   var mapType: MapType
@@ -59,7 +70,7 @@ struct MapState {
   var toolbarKind: ToolbarKind {
     switch previews.layout {
     case let .sheet(sheet): sheet.showsToolbar ? .fullscreenSheet : .map
-    case .sidebar: .sidebar
+    case .sidebar: .sidebar(previews.sidebar.visibility)
     }
   }
 }
@@ -88,6 +99,8 @@ enum MapAction {
       }
 
       case sidebarInsetsChanged(NSDirectionalEdgeInsets)
+      case setSidebarVisibility(MapState.SidebarVisibility)
+      case sidebarResized(CGFloat)
 
       case controls(Controls)
       case sheet(Sheet)
@@ -267,6 +280,18 @@ func makeMapModel(
           case let .sidebarInsetsChanged(insets):
             guard state.previews.layout == .sidebar else { return }
             state.previews.mapInsets = insets
+          case let .setSidebarVisibility(visibility):
+            guard state.previews.layout == .sidebar else {
+              assertionFailure("sidebar visibility set without a sidebar")
+              return
+            }
+            state.previews.sidebar.visibility = visibility
+          case let .sidebarResized(width):
+            guard state.previews.layout == .sidebar else {
+              assertionFailure("sidebar resized without a sidebar")
+              return
+            }
+            state.previews.sidebar.width = width
           case .locationButtonTapped:
             let locationZoom = 17
             let mapSize = map.value.size
@@ -319,10 +344,12 @@ func makeMapModel(
         case let .horizontalSizeClassChanged(sizeClass):
           switch (state.previews.layout, sizeClass == .regular) {
           case (.sheet, true):
-            state.previews = .initialSidebar
+            state.previews.layout = .sidebar
+            state.previews.mapInsets = .zero
             applyDeferredRegion()
           case (.sidebar, false):
-            state.previews = .initialSheet
+            state.previews.layout = MapState.Previews.initialSheet.layout
+            state.previews.mapInsets = MapState.Previews.initialSheet.mapInsets
           default:
             break
           }
@@ -488,11 +515,7 @@ extension MapState.Previews {
   static let initialSheet = Self(
     layout: .sheet(Sheet(detent: .normal, showsToolbar: false, minimization: .normal)),
     mapInsets: .init(top: 0, leading: 0, bottom: BottomSheet.normalHeight, trailing: 0),
-  )
-
-  static let initialSidebar = Self(
-    layout: .sidebar,
-    mapInsets: .init(top: 0, leading: RegionImagesSidebarController.width, bottom: 0, trailing: 0),
+    sidebar: Sidebar(width: 400, visibility: .shown),
   )
 }
 

@@ -272,7 +272,7 @@ struct MapModelTests {
     #expect(await eventually { model.state.deferredRegion != nil })
     model(.external(.horizontalSizeClassChanged(.regular)))
     #expect(await eventually { env.remote.loadCount == 1 })
-    #expect(model.state.toolbarKind == .sidebar)
+    #expect(model.state.toolbarKind == .sidebar(.shown))
 
     model(.external(.map(.regionChanged(env.region(latOffset: 1)))))
     #expect(await eventually { env.remote.loadCount == 2 })
@@ -281,6 +281,22 @@ struct MapModelTests {
     #expect(model.state.previews == .initialSheet)
     #expect(model.state.toolbarKind == .map)
     #expect(model.state.previews.mapInsets.leading == 0)
+  }
+
+  @Test func sidebarWidthAndVisibilitySurviveSheetLayout() {
+    let env = TestEnv()
+    let model = env.makeModel()
+
+    model(.external(.horizontalSizeClassChanged(.regular)))
+    model(.external(.ui(.setSidebarVisibility(.hidden))))
+    model(.external(.ui(.sidebarResized(300))))
+    model(.external(.horizontalSizeClassChanged(.compact)))
+    #expect(model.state.previews.layout == MapState.Previews.initialSheet.layout)
+
+    model(.external(.horizontalSizeClassChanged(.regular)))
+    #expect(model.state.previews.layout == .sidebar)
+    #expect(model.state.previews.sidebar == .init(width: 300, visibility: .hidden))
+    #expect(model.state.toolbarKind == .sidebar(.hidden))
   }
 
   /// Selection routing: image → details, server cluster → zoom-in (or preview details when

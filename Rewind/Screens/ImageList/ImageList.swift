@@ -51,7 +51,7 @@ struct ImageList: View {
             LazyVStack(spacing: spacing) {
               ForEach(columns[column]) { cell(image: $0) }
             }
-            .padding(.top, (columnCount - column).isMultiple(of: 2) ? 0 : columnShift)
+            .padding(.top, columnCount > 1 && (columnCount - column) % 2 == 1 ? columnShift : 0)
             .frame(maxWidth: .infinity, alignment: .top)
           }
         }
@@ -100,7 +100,7 @@ struct ImageList: View {
     }
     let width = hostGeometry.size.width - hostGeometry.safeAreaInsets.horizontal.sum
       - padding * 2
-    return max(2, Int(((width + spacing) / (maxCardWidth + spacing)).rounded(.up)))
+    return max(1, Int(((width + spacing) / (maxCardWidth + spacing)).rounded(.up)))
   }
 
   private func cell(image: Model.Image) -> some View {
