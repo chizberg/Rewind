@@ -11,8 +11,14 @@ import VGSL
 
 typealias AppModel = Reducer<AppState, AppAction>
 
+enum AppTab: Hashable {
+  case map
+  case favorites
+  case settings
+}
+
 struct AppState {
-  var settingsStore: Identified<SettingsViewStore>?
+  var selectedTab: AppTab
   var onboardingStore: Identified<OnboardingViewModel.Store>?
   var searchStore: Identified<SearchViewStore>?
   var alertModel: Identified<AlertParams>?
@@ -27,13 +33,7 @@ enum AppAction {
   }
 
   enum ImageList {
-    case presentFavorites(source: TransitionSource)
     case present([Model.Image], source: TransitionSource?, title: LocalizedStringKey)
-  }
-
-  enum Settings {
-    case present
-    case dismiss
   }
 
   enum Onboarding {
@@ -61,7 +61,8 @@ enum AppAction {
 
   case imageDetails(ImageDetails)
   case imageList(ImageList)
-  case settings(Settings)
+  case selectTab(AppTab)
+  case showOnMap(Coordinate)
   case onboarding(Onboarding)
   case search(Search)
   case alert(Alert)
@@ -76,9 +77,7 @@ typealias ImageDetailsFactory = (Model.Image, TransitionSource) -> Screen
 func makeAppModel(
   imageDetailsFactory: @escaping ImageDetailsFactory,
   searchModelFactory: @escaping () -> SearchModel,
-  settingsViewStoreFactory: @escaping () -> SettingsViewStore,
   performMapAction: @escaping (MapAction.External) -> Void,
-  favoritesModel: FavoritesModel,
   onboardingViewModel: OnboardingViewModel?,
   settings: Property<SettingsState>,
   requestAppStoreReview: @escaping () -> Void,
@@ -101,18 +100,6 @@ func makeAppModel(
     case let .imageList(listAction):
       guard openedScreens.value.isEmpty else { return }
       switch listAction {
-      case let .presentFavorites(source):
-        let screen = makeImageListScreen(
-          title: "Favorites",
-          source: source,
-          images: favoritesModel.state.reversed(), // new -> old
-          listUpdates: favoritesModel.$state.newValues,
-          imageDetailsFactory: imageDetailsFactory,
-          sorting: nil,
-          pushScreen: pushScreen,
-          openedScreens: openedScreens,
-        )
-        effect { pushScreen(screen) }
       case let .present(images, source, title):
         let screen = makeImageListScreen(
           title: title,
@@ -126,12 +113,13 @@ func makeAppModel(
         )
         effect { pushScreen(screen) }
       }
-    case let .settings(settingsAction):
-      switch settingsAction {
-      case .present:
-        state.settingsStore = Identified(value: settingsViewStoreFactory())
-      case .dismiss:
-        state.settingsStore = nil
+    case let .selectTab(tab):
+      state.selectedTab = tab
+    case let .showOnMap(coordinate):
+      state.selectedTab = .map
+      effect {
+        popToRoot()
+        performMapAction(.focusOn(coordinate, zoom: 17))
       }
     case let .onboarding(onboardingAction):
       switch onboardingAction {
@@ -236,7 +224,7 @@ extension AppState {
     settingsState: SettingsState,
   ) -> AppState {
     AppState(
-      settingsStore: nil,
+      selectedTab: .map,
       onboardingStore: onboardingViewModel.map {
         Identified(value: $0.viewStore)
       },

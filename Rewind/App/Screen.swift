@@ -15,6 +15,7 @@ struct Screen: Hashable {
     case list(ImageListModel.Store)
     case comparison(ComparisonViewDeps)
     case fullscreenPreview(FullscreenPreviewStore)
+    case colorizationPicker(ColorizationPickerScreenStore)
   }
 
   let value: Value
@@ -44,6 +45,10 @@ struct Screen: Hashable {
       ComparisonScreen(deps: deps)
     case let .fullscreenPreview(store):
       FullscreenPreview(store: store)
+    case let .colorizationPicker(store):
+      ColorizationPickerScreen(store: store)
+        .navigationTitle("Colorization Model")
+        .navigationBarTitleDisplayMode(.inline)
     }
   }
 
@@ -53,12 +58,13 @@ struct Screen: Hashable {
     case let .list(store): store.source
     case let .comparison(deps): deps.store.source
     case let .fullscreenPreview(store): store.source
+    case .colorizationPicker: nil
     }
   }
 
   var statusBarHidden: Bool {
     switch value {
-    case .image, .list: false
+    case .image, .list, .colorizationPicker: false
     case .comparison: true
     case let .fullscreenPreview(store): store.controlsHidden
     }

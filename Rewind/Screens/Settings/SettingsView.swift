@@ -11,9 +11,6 @@ import VGSL
 struct SettingsView: View {
   var store: SettingsViewStore
 
-  @Environment(\.dismiss)
-  private var dismiss
-
   #if DEBUG
   @State
   private var logsShareVC: Identified<UIViewController>?
@@ -22,108 +19,89 @@ struct SettingsView: View {
   #endif
 
   var body: some View {
-    NavigationStack {
-      List {
+    List {
+      Section {
+        makeToggle(
+          "Open big cluster previews on tap",
+          state: \.stored.openClusterPreviews,
+          makeAction: { .setOpenClusterPreviews($0) },
+        )
+      } header: {
+        Text("Map")
+      }
+
+      Section {
+        makeLink("Colorization Model", action: .colorizationPicker(.present))
+      } header: {
+        Text("Image Colorization")
+      }
+
+      if store.ui.supportsAlternateIcons {
         Section {
-          makeToggle(
-            "Open big cluster previews on tap",
-            state: \.stored.openClusterPreviews,
-            makeAction: { .setOpenClusterPreviews($0) },
-          )
+          iconPicker
         } header: {
-          Text("Map")
+          Text("App Icon")
         }
+      }
 
-        Section {
-          makeLink("Colorization Model", action: .colorizationPicker(.present))
-        } header: {
-          Text("Image Colorization")
+      Section {
+        gradientSchemePicker
+      } header: {
+        Text("Gradient Picker")
+      }
+
+      Section {
+        makeButton("View PastVu website", action: .openPastVu)
+        makeButton("PastVu rules", action: .pastVuRules)
+      } header: {
+        Text("PastVu")
+      } footer: {
+        VStack(alignment: .leading) {
+          Text("Rewind uses PastVu API to get the images")
+          Text("This app would not be possible without PastVu")
         }
+      }
 
-        if store.ui.supportsAlternateIcons {
-          Section {
-            iconPicker
-          } header: {
-            Text("App Icon")
-          }
-        }
-
-        Section {
-          gradientSchemePicker
-        } header: {
-          Text("Gradient Picker")
-        }
-
-        Section {
-          makeButton("View PastVu website", action: .openPastVu)
-          makeButton("PastVu rules", action: .pastVuRules)
-        } header: {
-          Text("PastVu")
-        } footer: {
-          VStack(alignment: .leading) {
-            Text("Rewind uses PastVu API to get the images")
-            Text("This app would not be possible without PastVu")
-          }
-        }
-
-        #if DEBUG
-        Section {
-          Button("Export logs") {
-            Task {
-              do {
-                let url = try await Task.detached { try exportDebugLogs() }.value
-                logsExportError = nil
-                logsShareVC = Identified(value: UIActivityViewController(
-                  activityItems: [url],
-                  applicationActivities: nil,
-                ))
-              } catch {
-                logsExportError = "Unable to export logs: \(error.localizedDescription)"
-              }
+      #if DEBUG
+      Section {
+        Button("Export logs") {
+          Task {
+            do {
+              let url = try await Task.detached { try exportDebugLogs() }.value
+              logsExportError = nil
+              logsShareVC = Identified(value: UIActivityViewController(
+                activityItems: [url],
+                applicationActivities: nil,
+              ))
+            } catch {
+              logsExportError = "Unable to export logs: \(error.localizedDescription)"
             }
           }
-          .foregroundStyle(.primary)
-        } header: {
-          Text("Debug")
-        } footer: {
-          if let logsExportError {
-            Text(logsExportError)
-          }
         }
-        #endif
-
-        Section {
-          makeButton("Contact developer", action: .contact)
-          makeButton("View source code", action: .openRepo)
-          makeButton("View in App Store", action: .viewInAppStore)
-        } header: {
-          Text("About")
-        } footer: {
-          credits
+        .foregroundStyle(.primary)
+      } header: {
+        Text("Debug")
+      } footer: {
+        if let logsExportError {
+          Text(logsExportError)
         }
       }
-      .navigationTitle("Settings")
-      .navigationBarTitleDisplayMode(.inline)
-      .toolbar {
-        ToolbarItem(placement: .topBarLeading) {
-          backButton
-        }
-      }
-      .alert(store.binding(\.ui.alert, send: { _ in .alert(.dismiss) }))
-      .navigationDestination(
-        item: store.binding(
-          \.ui.colorizationPicker,
-          send: { _ in .colorizationPicker(.dismiss) }
-        ),
-      ) { picker in
-        ColorizationPickerScreen(store: picker.value)
-          .navigationTitle("Colorization Model")
-          .navigationBarTitleDisplayMode(.inline)
-      }
-      #if DEBUG
-      .sheet($logsShareVC)
       #endif
+
+      Section {
+        makeButton("Contact developer", action: .contact)
+        makeButton("View source code", action: .openRepo)
+        makeButton("View in App Store", action: .viewInAppStore)
+      } header: {
+        Text("About")
+      } footer: {
+        credits
+      }
     }
+    .alert(store.binding(\.ui.alert, send: { _ in .alert(.dismiss) }))
+    #if DEBUG
+    .sheet($logsShareVC)
+    #endif
   }
 
   private var credits: some View {
@@ -188,15 +166,6 @@ struct SettingsView: View {
       title,
       isOn: store.binding(state, send: { makeAction($0) }),
     )
-  }
-
-  private var backButton: some View {
-    Button {
-      dismiss()
-    } label: {
-      Image(systemName: "chevron.left")
-    }
-    .foregroundStyle(.primary)
   }
 
   private var iconPicker: some View {
@@ -301,6 +270,8 @@ private let honorableMentions: [Contributor] = [
     ),
     urlOpener: { _ in },
     makeColorizationPicker: { .mock(.mock) },
+    pushScreen: { _ in },
+    isLastScreen: .constant(true),
   )
 
   SettingsView(

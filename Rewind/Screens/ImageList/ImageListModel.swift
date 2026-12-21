@@ -11,8 +11,15 @@ import VGSL
 
 typealias ImageListModel = Reducer<ImageListState, ImageListAction>
 
+enum ImageListKind: Hashable {
+  case region
+  case favorites
+  case pushed
+}
+
 struct ImageListState {
   var title: LocalizedStringKey
+  var kind: ImageListKind
   var source: TransitionSource?
   var images: [Model.Image]
   var sorting: ImageSorting?
@@ -37,6 +44,7 @@ func makeImageListScreen(
   let id = Screen.ID()
   let model = makeImageListModel(
     title: title,
+    kind: .pushed,
     source: source,
     images: images,
     listUpdates: listUpdates,
@@ -50,6 +58,7 @@ func makeImageListScreen(
 
 func makeImageListModel(
   title: LocalizedStringKey,
+  kind: ImageListKind,
   source: TransitionSource?,
   images: [Model.Image],
   listUpdates: Signal<[Model.Image]>,
@@ -61,6 +70,7 @@ func makeImageListModel(
   ImageListModel(
     initial: ImageListState(
       title: title,
+      kind: kind,
       source: source,
       images: images,
       sorting: sorting?.value,
@@ -69,7 +79,7 @@ func makeImageListModel(
       switch action {
       case let .presentImage(image):
         guard isLastScreen.value else { return }
-        effect { pushScreen(imageDetailsFactory(image, .image(.listRow(image.cid)))) }
+        effect { pushScreen(imageDetailsFactory(image, .image(.listRow(kind, image.cid)))) }
       case let .updateImages(images):
         state.images = images
       case let .setSorting(newSorting):

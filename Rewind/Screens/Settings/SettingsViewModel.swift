@@ -15,7 +15,6 @@ struct SettingsViewState {
     var supportsAlternateIcons: Bool
     var icon: Icon
     var alert: Identified<AlertParams>?
-    var colorizationPicker: Identified<ColorizationPickerScreenStore>?
   }
 
   var stored: SettingsState
@@ -41,7 +40,6 @@ enum SettingsViewAction {
 
     enum ColorizationPicker {
       case present
-      case dismiss
     }
 
     case setOpenClusterPreviews(Bool)
@@ -82,6 +80,8 @@ func makeSettingsViewStore(
   settings: ObservableProperty<SettingsState>,
   urlOpener: @escaping UrlOpener,
   makeColorizationPicker: @escaping () -> ColorizationPickerScreenStore,
+  pushScreen: @escaping (Screen) -> Void,
+  isLastScreen: Variable<Bool>,
 ) -> SettingsViewStore {
   let model = Reducer<SettingsViewState.UI, SettingsViewAction>(
     initial: SettingsViewState.UI(
@@ -90,7 +90,6 @@ func makeSettingsViewStore(
         alternateIconName: UIApplication.shared.alternateIconName,
       ),
       alert: nil,
-      colorizationPicker: nil,
     ),
     reduce: { state, action, effect, asyncEffect in
       switch action {
@@ -137,9 +136,8 @@ func makeSettingsViewStore(
         case let .colorizationPicker(picker):
           switch picker {
           case .present:
-            state.colorizationPicker = Identified(value: makeColorizationPicker())
-          case .dismiss:
-            state.colorizationPicker = nil
+            guard isLastScreen.value else { return }
+            effect { pushScreen(Screen(.colorizationPicker(makeColorizationPicker()))) }
           }
         }
       case let .internal(internalAction):

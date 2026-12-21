@@ -96,7 +96,7 @@ final class RegionImagesSheetController: UIViewController {
     let width = view.bounds.width
     guard width > 0, content.parent === self else { return }
     let fullscreenProgress = state.fullscreenProgress
-    let offset = view.bounds.height - state.visibleHeight
+    let offset = view.bounds.height - state.bottomInset - state.visibleHeight
     let parentInsets = parent?.view.safeAreaInsets ?? .zero
     let windowInsets = view.window?.safeAreaInsets ?? .zero
     if state.showsSheetToolbar, parentInsets.top != lastParentTop {

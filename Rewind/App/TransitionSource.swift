@@ -10,12 +10,11 @@ import SwiftUI
 enum TransitionSource: Hashable {
   enum Image: Hashable {
     case annotation(Int)
-    case listRow(Int)
+    case listRow(ImageListKind, Int)
     case link
   }
 
   enum ImageList: Hashable {
-    case favoritesButton
     case viewAsListButton
 
     case clusterAnnotation
@@ -29,7 +28,6 @@ enum TransitionSource: Hashable {
   case compareCamera
 
   case searchButton
-  case settingsButton
   case colorizeButton
 
   #if DEBUG
