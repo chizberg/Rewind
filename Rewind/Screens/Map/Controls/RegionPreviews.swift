@@ -11,8 +11,7 @@ import VGSL
 struct RegionPreviews: View {
   var store: ImageListModel.Store
   var appStore: AppModel.Store
-  var mapStore: RootView.Map.Store
-  var namespace: Namespace.ID
+  var mapStore: MapView.Map.Store
 
   @Environment(\.hostGeometry)
   private var hostGeometry
@@ -43,7 +42,6 @@ struct RegionPreviews: View {
         isSheetAtTop: (fullscreenProgress?.map { $0 == 1 }.skipRepeats() ?? .constant(true))
           .asObservedVariable(),
         zoomSourceViews: zoomSourceViews,
-        namespace: namespace,
       )
     }
     let sidebarGeometry = HostGeometry(size: .zero, safeAreaInsets: .zero)
@@ -95,12 +93,11 @@ private struct RegionImageList: View {
 
   var store: ImageListModel.Store
   var appStore: AppModel.Store
-  var mapStore: RootView.Map.Store
+  var mapStore: MapView.Map.Store
   var container: Container
   var fullscreenProgress: ObservableVariable<CGFloat>?
   var isSheetAtTop: ObservedVariable<Bool>
   var zoomSourceViews: ZoomSourceViews?
-  var namespace: Namespace.ID
 
   var body: some View {
     ImageList(
@@ -119,8 +116,12 @@ private struct RegionImageList: View {
     }
     .overlay(alignment: verticalBarEdge == .leading ? .topLeading : .topTrailing) {
       ZStack {
-        if mapStore.toolbarKind == .map {
-          favoritesAndSettings
+        if mapStore.toolbarKind == .map, let sorting = store.sorting {
+          SortingMenu(viewStore: store, sorting: sorting)
+            .imageScale(.large)
+            .foregroundStyle(.primary)
+            .frame(width: buttonSize, height: buttonSize)
+            .blurBackground(in: Circle())
             .overlay(alignment: verticalBarEdge == .leading ? .topTrailing : .topLeading) {
               loadingIndicator
                 .alignmentGuide(.leading) { $0.width + 8 }
@@ -131,7 +132,6 @@ private struct RegionImageList: View {
             .transition(.blurReplace)
         }
       }
-      .ignoresSafeArea(edges: verticalBarEdge.map { Edge.Set($0) } ?? [])
       .animation(.default, value: mapStore.toolbarKind)
     }
     .overlay {
@@ -154,48 +154,9 @@ private struct RegionImageList: View {
   private var loadingIndicator: some View {
     if mapStore.isLoading {
       ProgressView()
-        .frame(width: 46, height: 46)
+        .frame(width: buttonSize, height: buttonSize)
         .transition(.blurReplace)
     }
-  }
-
-  private var favoritesAndSettings: some View {
-    let isVertical = verticalBarEdge != nil
-    let size = CGSize(width: 52, height: 46)
-    let buttonSize = isVertical ? size.swapped() : size
-    return AxisStack(axis: isVertical ? .vertical : .horizontal, spacing: 0) {
-      Button {
-        appStore(.imageList(.presentFavorites(source: .imageList(.favoritesButton))))
-      } label: {
-        Label("Favorites", systemImage: "star")
-          .labelStyle(.iconOnly)
-          .frame(size: buttonSize)
-      }
-      .accessibilityShowsLargeContentViewer()
-      .zoomTransitionSource(.imageList(.favoritesButton))
-
-      Button {
-        appStore(.settings(.present))
-      } label: {
-        Label("Settings", systemImage: "gearshape")
-          .labelStyle(.iconOnly)
-          .frame(size: buttonSize)
-      }
-      .accessibilityShowsLargeContentViewer()
-      .zoomTransitionSource(.settingsButton, namespace: namespace)
-    }
-    .imageScale(.large)
-    .modify { view in
-      if #available(iOS 26, *) {
-        view.fontWeight(.medium)
-      } else {
-        view
-      }
-    }
-    .dynamicTypeSize(.large)
-    .foregroundStyle(.primary)
-    .padding(isVertical ? .vertical : .horizontal, 2)
-    .blurBackground(in: Capsule())
   }
 
   private var verticalBarEdge: Edge? {
@@ -226,16 +187,16 @@ private struct RegionImageList: View {
   }
 }
 
+private let buttonSize: CGFloat = 46
+
 #if DEBUG
 #Preview {
   @Previewable @State var graph = AppGraph()
-  @Previewable @Namespace var namespace
 
   RegionPreviews(
     store: graph.regionImageListStore,
     appStore: graph.appStore,
-    mapStore: graph.rootViewMapStore,
-    namespace: namespace,
+    mapStore: graph.mapViewStore,
   )
   .environment(
     \.hostGeometry,

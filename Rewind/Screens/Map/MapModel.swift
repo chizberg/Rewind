@@ -269,6 +269,7 @@ func makeMapModel(
             sheet.showsToolbar = reported.showsSheetToolbar
             state.previews.layout = .sheet(sheet)
             state.previews.mapInsets.bottom = min(reported.visibleHeight, BottomSheet.normalHeight)
+              + reported.bottomInset
           case let .sheet(.setDetent(detent)):
             guard case var .sheet(sheet) = state.previews.layout else {
               assertionFailure("sheet detent set without a sheet")

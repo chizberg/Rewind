@@ -113,7 +113,7 @@ struct ImageList: View {
       )
     }
     .foregroundStyle(.primary)
-    .zoomTransitionSource(.image(.listRow(image.cid)))
+    .zoomTransitionSource(.image(.listRow(viewStore.kind, image.cid)))
     .scrollTransition(.interactive) { content, phase in
       content.scaleEffect(1 - 0.1 * abs(phase.value))
     }
@@ -229,6 +229,7 @@ private let imageDetailsFactoryMock: ImageDetailsFactory = { _, source in
   @Previewable @State
   var store = makeImageListModel(
     title: "Images",
+    kind: .pushed,
     source: .mock,
     images: (0..<10).map { idx in
       modified(.mock) {
@@ -259,6 +260,7 @@ private let imageDetailsFactoryMock: ImageDetailsFactory = { _, source in
   @Previewable @State
   var store = makeImageListModel(
     title: "Images",
+    kind: .pushed,
     source: .mock,
     images: [],
     listUpdates: .empty,

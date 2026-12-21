@@ -543,7 +543,13 @@ private func region(zoom: Int, center: Coordinate = .zero) -> Region {
 
 private func sheetReport(_ detent: BottomSheet.State.Detent) -> BottomSheet.State {
   let offset = detent == .fullscreen ? 0 : mapSize.height - BottomSheet.normalHeight
-  return BottomSheet.State(sheetHeight: mapSize.height, offset: offset, detent: detent, velocity: 0)
+  return BottomSheet.State(
+    sheetHeight: mapSize.height,
+    bottomInset: 0,
+    offset: offset,
+    detent: detent,
+    velocity: 0,
+  )
 }
 
 /// An image at the center of grid cell `(lat, lon)` for `zoom` (mirrors LocalClusteringTests);

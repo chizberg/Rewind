@@ -13,9 +13,11 @@ import VGSL
 @MainActor
 final class AppGraph {
   let floatingMenuStore: FloatingMenu.Store
-  let rootViewMapStore: RootView.Map.Store
+  let mapViewStore: MapView.Map.Store
   let mapBottomInset: ObservedVariable<CGFloat>
   let regionImageListStore: ImageListModel.Store
+  let favoritesStore: ImageListModel.Store
+  let settingsStore: SettingsViewStore
   let appStore: AppModel.Store
   let navigator: Navigator
 
@@ -91,7 +93,7 @@ final class AppGraph {
       state: { $0 },
       action: { .external(.ui($0)) },
     )
-    rootViewMapStore = makeRootMapStore(mapStore: mapStore)
+    mapViewStore = makeMapStore(mapStore: mapStore)
     mapBottomInset = mapModel.$state.previews.mapInsets.bottom.skipRepeats().asObservedVariable()
     let colorizationModelStore = ColorizationModelStore(
       downloadPerformer: DownloadPerformer(session: .shared),
@@ -116,10 +118,7 @@ final class AppGraph {
         cachedDetails: imageDetailsLoader.cached(cid: image.cid),
         source: source,
         favoritesModel: favoritesModel,
-        showOnMap: { coordinate in
-          appModelRef?(.navigation(.popToRoot))
-          mapModelRef?(.external(.focusOn(coordinate, zoom: 17)))
-        },
+        showOnMap: { appModelRef?(.showOnMap($0)) },
         canOpenURL: { UIApplication.shared.canOpenURL($0) },
         urlOpener: urlOpener,
         streetViewAvailability: remotes.streetViewAvailability,
@@ -141,6 +140,7 @@ final class AppGraph {
     }
     regionImageListStore = makeImageListModel(
       title: "On the map",
+      kind: .region,
       source: .imageList(.viewAsListButton),
       images: mapModel.state.currentRegionImages,
       listUpdates: mapModel.$state.currentRegionImages.skipRepeats().newValues,
@@ -149,6 +149,24 @@ final class AppGraph {
       pushScreen: pushScreen,
       isLastScreen: openedScreens.map(\.isEmpty),
     ).viewStore
+    favoritesStore = makeImageListModel(
+      title: "Favorites",
+      kind: .favorites,
+      source: nil,
+      images: favoritesModel.state.reversed(),
+      listUpdates: favoritesModel.$state.newValues.map { Array($0.reversed()) },
+      imageDetailsFactory: makeImageDetailsScreen,
+      sorting: nil,
+      pushScreen: pushScreen,
+      isLastScreen: openedScreens.map(\.isEmpty),
+    ).viewStore
+    settingsStore = makeSettingsViewStore(
+      settings: settings,
+      urlOpener: urlOpener,
+      makeColorizationPicker: { makeColorizationPicker(nil) },
+      pushScreen: pushScreen,
+      isLastScreen: openedScreens.map(\.isEmpty),
+    )
     let searchModelFactory = {
       makeSearchModel(onLocationFound: { location in
         appModelRef?(.search(.dismiss))
@@ -166,15 +184,7 @@ final class AppGraph {
     let appModel = makeAppModel(
       imageDetailsFactory: makeImageDetailsScreen,
       searchModelFactory: searchModelFactory,
-      settingsViewStoreFactory: {
-        makeSettingsViewStore(
-          settings: settings,
-          urlOpener: urlOpener,
-          makeColorizationPicker: { makeColorizationPicker(nil) },
-        )
-      },
       performMapAction: { mapModelRef?(.external($0)) },
-      favoritesModel: favoritesModel,
       onboardingViewModel: onboardingViewModel,
       settings: settings.asProperty(),
       requestAppStoreReview: { storeReview.request() },
@@ -192,10 +202,10 @@ final class AppGraph {
         default: nil
         }
       },
-      content: { [appStore, rootViewMapStore] screen in
+      content: { [appStore, mapViewStore] screen in
         screen.view()
           .environment(\.gradientScheme, appStore.gradientScheme)
-          .environment(\.maxRange, rootViewMapStore.selectedImageKind.maxRange)
+          .environment(\.maxRange, mapViewStore.selectedImageKind.maxRange)
           .environment(\.openURL, OpenURLAction {
             urlOpener($0)
             return .handled

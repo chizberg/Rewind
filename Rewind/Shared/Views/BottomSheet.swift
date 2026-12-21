@@ -23,6 +23,7 @@ final class BottomSheet: UIViewController, UIGestureRecognizerDelegate {
     var detent: Detent
     var fullscreenProgress: CGFloat
     var velocity: CGFloat
+    var bottomInset: CGFloat
 
     fileprivate var offset: CGFloat
   }
@@ -49,6 +50,7 @@ final class BottomSheet: UIViewController, UIGestureRecognizerDelegate {
   ) {
     let state = ObservableProperty(initialValue: State(
       sheetHeight: height,
+      bottomInset: 0,
       offset: detent.value.offset(sheetHeight: height),
       detent: detent.value,
       velocity: 0,
@@ -93,7 +95,8 @@ final class BottomSheet: UIViewController, UIGestureRecognizerDelegate {
 
   override func viewDidLayoutSubviews() {
     super.viewDidLayoutSubviews()
-    if sheetView.bounds.size != view.bounds.size {
+    if sheetView.bounds.size != view.bounds.size
+      || state.bottomInset != view.safeAreaInsets.bottom {
       sheetView.bounds.size = view.bounds.size
       sheetView.center = CGPoint(x: view.bounds.midX, y: view.bounds.midY)
       move(to: state.detent, velocity: 0)
@@ -256,7 +259,8 @@ final class BottomSheet: UIViewController, UIGestureRecognizerDelegate {
   private func apply(offset: CGFloat, detent: State.Detent, velocity: CGFloat) {
     sheetView.transform = CGAffineTransform(translationX: 0, y: offset)
     state = State(
-      sheetHeight: sheetView.bounds.height,
+      sheetHeight: detentHeight,
+      bottomInset: view.safeAreaInsets.bottom,
       offset: offset,
       detent: detent,
       velocity: velocity,
@@ -267,7 +271,11 @@ final class BottomSheet: UIViewController, UIGestureRecognizerDelegate {
   }
 
   private func offset(for detent: State.Detent) -> CGFloat {
-    detent.offset(sheetHeight: sheetView.bounds.height)
+    detent.offset(sheetHeight: detentHeight)
+  }
+
+  private var detentHeight: CGFloat {
+    sheetView.bounds.height - view.safeAreaInsets.bottom
   }
 
   private func detent(releasedWith velocity: CGFloat) -> State.Detent {
@@ -289,13 +297,20 @@ final class BottomSheet: UIViewController, UIGestureRecognizerDelegate {
 }
 
 extension BottomSheet.State {
-  init(sheetHeight: CGFloat, offset: CGFloat, detent: Detent, velocity: CGFloat) {
+  init(
+    sheetHeight: CGFloat,
+    bottomInset: CGFloat,
+    offset: CGFloat,
+    detent: Detent,
+    velocity: CGFloat,
+  ) {
     let normalOffset = Detent.normal.offset(sheetHeight: sheetHeight)
     self.init(
       visibleHeight: sheetHeight - offset,
       detent: detent,
       fullscreenProgress: (1 - offset / normalOffset).clamp(0...1),
       velocity: velocity,
+      bottomInset: bottomInset,
       offset: offset,
     )
   }

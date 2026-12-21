@@ -21,9 +21,11 @@ struct RewindApp: App {
           RootView(
             rawMap: graph.map.value.view,
             regionImageListStore: graph.regionImageListStore,
+            favoritesStore: graph.favoritesStore,
+            settingsStore: graph.settingsStore,
             floatingMenuStore: graph.floatingMenuStore,
             appStore: graph.appStore,
-            mapStore: graph.rootViewMapStore,
+            mapStore: graph.mapViewStore,
             mapBottomInset: graph.mapBottomInset,
           )
           .environment(\.openURL, OpenURLAction {
