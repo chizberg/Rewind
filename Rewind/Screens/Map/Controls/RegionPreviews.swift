@@ -109,9 +109,8 @@ private struct RegionImageList: View {
       scrollResetKey: ScrollResetKey(imageIDs: Set(store.images.map(\.cid)), isSidebar: isSidebar),
     )
     .onScrollGeometryChange(for: MapState.Previews.ListPosition.self) { geometry in
-      let top = -geometry.contentInsets.top
-      return geometry.contentOffset.y
-        .isApproximatelyGreaterThan(top, withAccuracy: 1) ? .scrolled : .top
+      geometry.contentOffset.y
+        .isApproximatelyGreaterThan(-geometry.contentInsets.top, withAccuracy: 1) ? .scrolled : .top
     } action: { _, position in
       mapStore(.listPositionChanged(position))
     }
