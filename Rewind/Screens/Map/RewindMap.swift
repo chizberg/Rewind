@@ -18,6 +18,7 @@ protocol RewindMap {
   var events: Signal<Event> { get }
   var view: UIView { get }
   var size: CGSize { get }
+  var fullWidthRegion: Region { get }
   var visibleAnnotations: [MKAnnotation] { get }
 
   func annotationView(cid: Int) -> UIView?

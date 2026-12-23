@@ -23,10 +23,10 @@ struct AnnotationLoadingParams {
 
   init(
     region: Region,
+    zoom: Int,
     filters: ImageRequestFilters,
-    mapSize: CGSize,
   ) {
-    self.zoom = Rewind.zoom(region: region, mapSize: mapSize)
+    self.zoom = zoom
     self.coordinates = region.geoJSONCoordinates
     self.startAt = Date().timeIntervalSince1970
     self.filters = filters

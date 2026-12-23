@@ -388,8 +388,8 @@ private func params(
   // (Avoid Region.zero — its zero span makes zoom(region:) divide by zero.)
   AnnotationLoadingParams(
     region: Region(center: .zero, zoom: zoom, mapSize: mapSize),
+    zoom: zoom,
     filters: filters,
-    mapSize: mapSize,
   )
 }
 
