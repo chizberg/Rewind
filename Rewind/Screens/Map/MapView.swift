@@ -73,6 +73,7 @@ struct MapView: View {
           ZStack { view }
         }
       }
+      .animation(.default, value: mapStore.toolbarKind)
 
       RegionPreviews(
         store: regionImageListStore,
@@ -80,7 +81,6 @@ struct MapView: View {
         mapStore: mapStore,
       )
     }
-    .animation(.default, value: mapStore.toolbarKind)
   }
 
   var floatingMenu: FloatingMenu {

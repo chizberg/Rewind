@@ -75,6 +75,7 @@ final class RegionImagesSheetController: UIViewController {
 
   override func viewDidLayoutSubviews() {
     super.viewDidLayoutSubviews()
+    guard content.parent === self else { return }
     minimizedScaleView.bounds.size = view.bounds.size
     minimizedScaleView.center = CGPoint(x: view.bounds.midX, y: 0)
     cardView.bounds.size = view.bounds.size

@@ -76,6 +76,7 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
 
   override func viewDidLayoutSubviews() {
     super.viewDidLayoutSubviews()
+    guard content.parent === self else { return }
     let height = view.bounds.height
     let leadingSafeAreaInset = leadingSafeAreaInset
     let shownWidth = foldWidth ?? shownWidth
