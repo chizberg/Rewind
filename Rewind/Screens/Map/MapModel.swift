@@ -42,13 +42,19 @@ struct MapState {
     }
 
     struct Sidebar: Equatable {
-      var width: CGFloat
+      var widthFraction: CGFloat
       var visibility: SidebarVisibility
+    }
+
+    enum ListPosition {
+      case top
+      case scrolled
     }
 
     var layout: Layout
     var mapInsets: NSDirectionalEdgeInsets
     var sidebar: Sidebar
+    var listPosition: ListPosition
   }
 
   var mapType: MapType
@@ -100,7 +106,8 @@ enum MapAction {
 
       case sidebarInsetsChanged(NSDirectionalEdgeInsets)
       case setSidebarVisibility(MapState.SidebarVisibility)
-      case sidebarResized(CGFloat)
+      case sidebarResized(widthFraction: CGFloat)
+      case listPositionChanged(MapState.Previews.ListPosition)
 
       case controls(Controls)
       case sheet(Sheet)
@@ -147,6 +154,13 @@ func makeMapModel(
         guard let region = state.deferredRegion else { return }
         state.deferredRegion = nil
         asyncEffect(.anotherAction(.internal(.regionChanged(region))))
+      }
+      func deferLoading() {
+        guard state.isLoading else { return }
+        state.isLoading = false
+        state.deferredRegion = state.region
+        asyncEffect(.cancel(id: EffectID.loadAnnotations))
+        asyncEffect(.cancel(debouncedAction: .updateRegionImages))
       }
       switch action {
       case let .external(externalAction):
@@ -288,12 +302,14 @@ func makeMapModel(
               return
             }
             state.previews.sidebar.visibility = visibility
-          case let .sidebarResized(width):
+          case let .sidebarResized(widthFraction: widthFraction):
             guard state.previews.layout == .sidebar else {
               assertionFailure("sidebar resized without a sidebar")
               return
             }
-            state.previews.sidebar.width = width
+            state.previews.sidebar.widthFraction = widthFraction
+          case let .listPositionChanged(position):
+            state.previews.listPosition = position
           case .locationButtonTapped:
             let locationZoom = 17
             let mapSize = map.value.size
@@ -350,7 +366,13 @@ func makeMapModel(
             state.previews.mapInsets = .zero
             applyDeferredRegion()
           case (.sidebar, false):
-            state.previews.layout = MapState.Previews.initialSheet.layout
+            let listPosition = state.previews.sidebar.visibility == .shown
+              ? state.previews.listPosition : .top
+            let sheet = MapState.Previews.Sheet(listPosition: listPosition)
+            state.previews.layout = .sheet(sheet)
+            if sheet.detent == .fullscreen {
+              deferLoading()
+            }
             state.previews.mapInsets = MapState.Previews.initialSheet.mapInsets
           default:
             break
@@ -380,6 +402,7 @@ func makeMapModel(
           asyncEffect(.perform(id: EffectID.loadAnnotations) { anotherAction in
             do {
               let (images, clusters) = try await annotationsRemote.load(params)
+              try Task.checkCancellation()
               await anotherAction(.internal(.loaded(params, images, clusters)))
             } catch {
               await anotherAction(.internal(.loadingFailed(error)))
@@ -515,15 +538,26 @@ enum MinimizationState: Equatable {
 
 extension MapState.Previews {
   static let initialSheet = Self(
-    layout: .sheet(Sheet(detent: .normal, showsToolbar: false, minimization: .normal)),
+    layout: .sheet(Sheet(listPosition: .top)),
     mapInsets: .init(top: 0, leading: 0, bottom: BottomSheet.normalHeight, trailing: 0),
-    sidebar: Sidebar(width: 400, visibility: .shown),
+    sidebar: Sidebar(widthFraction: 0.35, visibility: .shown),
+    listPosition: .top,
   )
 }
 
 extension MapState.Previews.Layout {
   var sheet: MapState.Previews.Sheet? {
     if case let .sheet(sheet) = self { sheet } else { nil }
+  }
+}
+
+extension MapState.Previews.Sheet {
+  fileprivate init(listPosition: MapState.Previews.ListPosition) {
+    let detent: BottomSheet.State.Detent = switch listPosition {
+    case .top: .normal
+    case .scrolled: .fullscreen
+    }
+    self.init(detent: detent, showsToolbar: detent == .fullscreen, minimization: .normal)
   }
 }
 

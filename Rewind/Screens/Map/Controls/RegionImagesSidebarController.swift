@@ -14,7 +14,7 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
     case partiallyOpen
   }
 
-  private static let handleWidth: CGFloat = 20
+  private static let handleWidth: CGFloat = 32
 
   private let content: UIViewController
   private let hostGeometry: HostGeometry
@@ -22,7 +22,7 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
   private let onInsetsChange: (NSDirectionalEdgeInsets) -> Void
   private let columnView = UIVisualEffectView(effect: .makeGlass())
   private let pan = UIPanGestureRecognizer()
-  private var width: CGFloat
+  private var widthFraction: CGFloat
   private var dragWidth: CGFloat?
   private var visibility: MapState.SidebarVisibility
   private var insets: NSDirectionalEdgeInsets?
@@ -32,7 +32,7 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
   init(
     content: UIViewController,
     hostGeometry: HostGeometry,
-    initialWidth: CGFloat,
+    initialWidthFraction: CGFloat,
     visibility: ObservableVariable<MapState.SidebarVisibility>,
     onResize: @escaping (CGFloat) -> Void,
     onInsetsChange: @escaping (NSDirectionalEdgeInsets) -> Void,
@@ -41,7 +41,7 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
     self.hostGeometry = hostGeometry
     self.onResize = onResize
     self.onInsetsChange = onInsetsChange
-    width = initialWidth
+    widthFraction = initialWidthFraction
     self.visibility = visibility.value
     super.init(nibName: nil, bundle: nil)
     visibility.newValues.delay(0).addObserver { [weak self] in
@@ -111,7 +111,7 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
   }
 
   private var shownWidth: CGFloat {
-    max(200, min(dragWidth ?? width, 0.6 * view.bounds.width))
+    max(200, min(dragWidth ?? widthFraction * view.bounds.width, 0.6 * view.bounds.width))
   }
 
   private var foldWidth: CGFloat? {
@@ -203,9 +203,9 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
       recognizer.setTranslation(.zero, in: view)
       self.dragWidth = dragWidth + (isRTL ? -translation : translation)
     case .ended:
-      width = shownWidth
+      widthFraction = shownWidth / view.bounds.width
       dragWidth = nil
-      onResize(width)
+      onResize(widthFraction)
     case .cancelled:
       dragWidth = nil
     default:

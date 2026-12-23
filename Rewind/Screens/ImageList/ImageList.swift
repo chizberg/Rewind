@@ -14,6 +14,7 @@ struct ImageList: View {
   var placeholders = EmptyListPlaceholder.general
   var placeholderChange = 0
   var hint: LocalizedStringResource?
+  var scrollResetKey: AnyHashable?
 
   @State
   private var scrollPosition = ScrollPosition()
@@ -58,11 +59,8 @@ struct ImageList: View {
         .padding(padding)
       }
       .scrollPosition($scrollPosition)
-      .onChange(of: viewStore.sorting) { _, _ in
-        withAnimation {
-          scrollPosition.scrollTo(edge: .top)
-        }
-      }
+      .onChange(of: viewStore.sorting, scrollToTop)
+      .onChange(of: scrollResetKey, scrollToTop)
     } else {
       ScrollView {
         HStack(spacing: 0) {
@@ -90,6 +88,12 @@ struct ImageList: View {
           Spacer(minLength: 0)
         }
       }
+    }
+  }
+
+  private func scrollToTop() {
+    withAnimation {
+      scrollPosition.scrollTo(edge: .top)
     }
   }
 
