@@ -268,26 +268,15 @@ private struct FloatingMenuOverlay: View {
     }
     .ignoresSafeArea(edges: .bottom)
   }
-}
-
-extension FloatingMenuOverlay {
-  private static let margin: CGFloat = 25
-  private static let verticalBarMargin: CGFloat = 24
 
   private var padding: SwiftUI.EdgeInsets {
-    let barEdge = layout == .sidebar ? hostGeometry?.verticalBarEdge : nil
-    return switch barEdge {
+    switch layout == .sidebar ? hostGeometry?.verticalBarEdge : nil {
     case .leading:
-      EdgeInsets(top: 0, leading: 0, bottom: Self.verticalBarMargin, trailing: Self.margin)
+      EdgeInsets(top: 0, leading: 0, bottom: 24, trailing: 25)
     case .trailing:
-      EdgeInsets(top: 0, leading: Self.margin, bottom: Self.verticalBarMargin, trailing: 0)
+      EdgeInsets(top: 0, leading: 25, bottom: 24, trailing: 0)
     case .top, .bottom, nil:
-      EdgeInsets(
-        top: 0,
-        leading: Self.margin,
-        bottom: bottomInset.wrappedValue + 10,
-        trailing: Self.margin
-      )
+      EdgeInsets(top: 0, leading: 25, bottom: bottomInset.wrappedValue + 10, trailing: 25)
     }
   }
 }

@@ -111,7 +111,7 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
   }
 
   private var shownWidth: CGFloat {
-    max(200, min(dragWidth ?? widthFraction * view.bounds.width, 0.6 * view.bounds.width))
+    (dragWidth ?? widthFraction * view.bounds.width).clamp(200...max(200, 0.6 * view.bounds.width))
   }
 
   private var foldWidth: CGFloat? {
