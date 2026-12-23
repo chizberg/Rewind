@@ -27,7 +27,7 @@ struct AnnotationLoadingParams {
     filters: ImageRequestFilters,
   ) {
     self.zoom = zoom
-    self.coordinates = region.geoJSONCoordinates
+    self.coordinates = region.paddedForClusterGrid(zoom: zoom).geoJSONCoordinates
     self.startAt = Date().timeIntervalSince1970
     self.filters = filters
   }
