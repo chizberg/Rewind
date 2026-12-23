@@ -47,7 +47,7 @@ struct RewindAsyncImage<Content: View, Placeholder: View>: View {
         placeholder
       }
     }
-    .task(priority: .background) {
+    .task {
       do {
         let fetchedImage = try await getter()
         await MainActor.run {
