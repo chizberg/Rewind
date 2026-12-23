@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import MapKit
 
 struct RewindRemotes {
   var annotations: Remote<AnnotationLoadingParams, ([Model.Image], [Model.Cluster])>
@@ -78,3 +79,21 @@ extension RewindRemotes {
     }.exponentialBackoff()
   }
 }
+
+extension Region {
+  fileprivate func paddedForClusterGrid(zoom: Int) -> Region {
+    guard !isLocalWork(zoom: zoom) else { return self }
+    let cell = clusterCellSize * 360 / (256 * pow(2, Double(zoom)))
+    let top = min(center.latitude + span.latitudeDelta / 2 + cell, 89)
+    let bottom = center.latitude - span.latitudeDelta / 2
+    let left = center.longitude - span.longitudeDelta / 2
+    let paddedLeft = left < -180 ? left : max(left - cell, -180)
+    let right = center.longitude + span.longitudeDelta / 2
+    return Region(
+      center: Coordinate(latitude: (top + bottom) / 2, longitude: (paddedLeft + right) / 2),
+      span: MKCoordinateSpan(latitudeDelta: top - bottom, longitudeDelta: right - paddedLeft),
+    )
+  }
+}
+
+private let clusterCellSize = 105.0
