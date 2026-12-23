@@ -203,6 +203,7 @@ func makeMapModel(
                 .imageList(
                   .present(
                     listToPresent,
+                    kind: .cluster,
                     source: .imageList(listSource ?? .clusterAnnotation),
                     title: "Cluster"
                   ),

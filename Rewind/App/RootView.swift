@@ -73,7 +73,7 @@ struct RootView: View {
 
   private var tabs: some View {
     TabView(selection: appStore.binding(\.selectedTab, send: { .selectTab($0) })) {
-      Tab("Map", systemImage: "map", value: AppTab.map) {
+      Tab("Map", systemImage: "map", value: AppState.Tab.map) {
         MapView(
           rawMap: rawMap,
           regionImageListStore: regionImageListStore,
@@ -83,10 +83,10 @@ struct RootView: View {
           mapBottomInset: mapBottomInset,
         )
       }
-      Tab("Favorites", systemImage: "star", value: AppTab.favorites) {
+      Tab("Favorites", systemImage: "star", value: AppState.Tab.favorites) {
         ImageList(viewStore: favoritesStore)
       }
-      Tab("Settings", systemImage: "gearshape", value: AppTab.settings) {
+      Tab("Settings", systemImage: "gearshape", value: AppState.Tab.settings) {
         SettingsView(store: settingsStore)
       }
     }

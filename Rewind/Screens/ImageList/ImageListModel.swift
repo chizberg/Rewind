@@ -14,7 +14,8 @@ typealias ImageListModel = Reducer<ImageListState, ImageListAction>
 enum ImageListKind: Hashable {
   case region
   case favorites
-  case pushed
+  case cluster
+  case regionFullscreenSnapshot
 }
 
 struct ImageListState {
@@ -33,6 +34,7 @@ enum ImageListAction {
 
 func makeImageListScreen(
   title: LocalizedStringKey,
+  kind: ImageListKind,
   source: TransitionSource?,
   images: [Model.Image],
   listUpdates: Signal<[Model.Image]>,
@@ -44,7 +46,7 @@ func makeImageListScreen(
   let id = Screen.ID()
   let model = makeImageListModel(
     title: title,
-    kind: .pushed,
+    kind: kind,
     source: source,
     images: images,
     listUpdates: listUpdates,

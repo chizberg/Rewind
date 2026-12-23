@@ -229,7 +229,7 @@ private let imageDetailsFactoryMock: ImageDetailsFactory = { _, source in
   @Previewable @State
   var store = makeImageListModel(
     title: "Images",
-    kind: .pushed,
+    kind: .cluster,
     source: .mock,
     images: (0..<10).map { idx in
       modified(.mock) {
@@ -260,7 +260,7 @@ private let imageDetailsFactoryMock: ImageDetailsFactory = { _, source in
   @Previewable @State
   var store = makeImageListModel(
     title: "Images",
-    kind: .pushed,
+    kind: .cluster,
     source: .mock,
     images: [],
     listUpdates: .empty,

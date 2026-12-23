@@ -131,6 +131,7 @@ extension MapView {
           Button {
             appStore(.imageList(.present(
               regionImageListStore.images,
+              kind: .regionFullscreenSnapshot,
               source: nil,
               title: "On the map",
             )))

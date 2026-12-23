@@ -391,7 +391,7 @@ private final class TestEnv {
   }
 
   var lastPresentedList: [Model.Image]? {
-    if case let .imageList(.present(images, _, _)) = appActions.last { images } else { nil }
+    if case let .imageList(.present(images, _, _, _)) = appActions.last { images } else { nil }
   }
 
   func region(latOffset: Double = 0) -> Region {

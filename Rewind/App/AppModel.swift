@@ -11,14 +11,14 @@ import VGSL
 
 typealias AppModel = Reducer<AppState, AppAction>
 
-enum AppTab: Hashable {
-  case map
-  case favorites
-  case settings
-}
-
 struct AppState {
-  var selectedTab: AppTab
+  enum Tab: Hashable {
+    case map
+    case favorites
+    case settings
+  }
+
+  var selectedTab: Tab
   var onboardingStore: Identified<OnboardingViewModel.Store>?
   var searchStore: Identified<SearchViewStore>?
   var alertModel: Identified<AlertParams>?
@@ -33,7 +33,12 @@ enum AppAction {
   }
 
   enum ImageList {
-    case present([Model.Image], source: TransitionSource?, title: LocalizedStringKey)
+    case present(
+      [Model.Image],
+      kind: ImageListKind,
+      source: TransitionSource?,
+      title: LocalizedStringKey,
+    )
   }
 
   enum Onboarding {
@@ -61,7 +66,7 @@ enum AppAction {
 
   case imageDetails(ImageDetails)
   case imageList(ImageList)
-  case selectTab(AppTab)
+  case selectTab(AppState.Tab)
   case showOnMap(Coordinate)
   case onboarding(Onboarding)
   case search(Search)
@@ -100,9 +105,10 @@ func makeAppModel(
     case let .imageList(listAction):
       guard openedScreens.value.isEmpty else { return }
       switch listAction {
-      case let .present(images, source, title):
+      case let .present(images, kind, source, title):
         let screen = makeImageListScreen(
           title: title,
+          kind: kind,
           source: source,
           images: images,
           listUpdates: .empty,
