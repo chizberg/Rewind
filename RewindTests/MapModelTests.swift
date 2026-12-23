@@ -23,7 +23,7 @@ struct MapModelTests {
     let model = env.makeModel()
 
     for i in 0..<5 {
-      model(.external(.map(.regionChanged(env.region(latOffset: Double(i) * 0.01)))))
+      model(env.mapMoved(env.region(latOffset: Double(i) * 0.01)))
     }
     #expect(await eventually { env.remote.loadCount == 1 })
     await sleep(.milliseconds(250)) // ≥2× the 100ms debounce: confirm no extra load fires
@@ -37,10 +37,10 @@ struct MapModelTests {
     env.remote.hangFirstCall = true
     let model = env.makeModel()
 
-    model(.external(.map(.regionChanged(env.region(latOffset: 0)))))
+    model(env.mapMoved(env.region(latOffset: 0)))
     #expect(await eventually { env.remote.loadCount == 1 }) // first load started, hanging
 
-    model(.external(.map(.regionChanged(env.region(latOffset: 5)))))
+    model(env.mapMoved(env.region(latOffset: 5)))
     #expect(await eventually { env.remote.loadCount == 2 }) // second load cancels the first
 
     #expect(await eventually { model.state.lastLoadedParams != nil })
@@ -48,6 +48,31 @@ struct MapModelTests {
     #expect(model.state.lastLoadedParams?.coordinates == env.remote.receivedParams[1].coordinates)
     #expect(model.state.lastLoadedParams?.coordinates != env.remote.receivedParams[0].coordinates)
     #expect(!env.presentedNonNilAlert) // cancellation is silent
+  }
+
+  @Test func visibleAreaChangeKeepsWindowZoomAndAnnotations() async {
+    let env = TestEnv()
+    let model = env.makeModel()
+    model(.external(.ui(.mapViewLoaded)))
+    let window = region(zoom: 12)
+    env.map.fullWidthRegion = window
+    let visible = modified(window) {
+      $0.span.latitudeDelta /= 2
+      $0.span.longitudeDelta /= 2
+    }
+
+    let images = (0..<3).map { img($0 + 1, cell: $0, 0, zoom: 12, year: 1900 + $0) }
+    env.remote.response = (images, [])
+    model(.external(.map(.regionChanged(visible))))
+    #expect(await eventually { env.map.imageValues == Set(images) })
+
+    env.remote.response = ([], [])
+    model(.external(.map(.regionChanged(window))))
+    #expect(await eventually { env.remote.loadCount == 2 })
+    #expect(await eventually { !model.state.isLoading })
+    #expect(env.remote.receivedParams.map(\.zoom) == [12, 12])
+    #expect(env.remote.receivedParams[0].coordinates != env.remote.receivedParams[1].coordinates)
+    #expect(env.map.imageValues == Set(images))
   }
 
   /// Map loads at zoom 10 and region images assemble; zooming in keeps the old annotations and
@@ -61,7 +86,7 @@ struct MapModelTests {
     // 12 images in distinct cells (below the local-cluster threshold) + a server cluster
     let imagesA = (0..<12).map { img($0 + 1, cell: $0, 0, zoom: 10, year: 1900 + $0) }
     env.remote.response = (imagesA, [serverCluster(41)])
-    model(.external(.map(.regionChanged(region(zoom: 10)))))
+    model(env.mapMoved(region(zoom: 10)))
     #expect(await eventually { env.map.imageValues == Set(imagesA) })
     #expect(env.map.clusterValues == [serverCluster(41)])
     #expect(model.state.lastLoadedParams?.zoom == 10)
@@ -76,7 +101,7 @@ struct MapModelTests {
     let imagesB = (0..<3).map { img($0 + 100, cell: $0, 0, zoom: 12, year: 2000 + $0) }
     env.remote.gateNextCall = true
     env.remote.response = (imagesB, [serverCluster(42)])
-    model(.external(.map(.regionChanged(region(zoom: 12)))))
+    model(env.mapMoved(region(zoom: 12)))
     #expect(await eventually { env.remote.loadCount == 2 })
     #expect(model.state.isLoading)
     await sleep(.milliseconds(250)) // past the updateRegionImages debounce: isLoading must gate it
@@ -95,9 +120,9 @@ struct MapModelTests {
     // pan at the same zoom: nothing is removed, new images append
     let imagesC = (0..<2).map { img($0 + 200, cell: $0 + 10, 5, zoom: 12, year: 2010 + $0) }
     env.remote.response = (imagesC, [])
-    model(.external(.map(.regionChanged(
+    model(env.mapMoved(
       region(zoom: 12, center: Coordinate(latitude: 1, longitude: 1)),
-    ))))
+    ))
     #expect(await eventually { env.map.imageValues == Set(imagesB + imagesC) })
     #expect(env.map.clusterValues == [serverCluster(42)])
     #expect(model.state.lastLoadedParams?.zoom == 12)
@@ -112,7 +137,7 @@ struct MapModelTests {
     // 3 loose images; the server cluster's preview duplicates cid 2
     let images = (1...3).map { img($0, cell: $0, 0, zoom: 10, year: 1900 + $0) }
     env.remote.response = (images, [serverCluster(2)])
-    model(.external(.map(.regionChanged(region(zoom: 10)))))
+    model(env.mapMoved(region(zoom: 10)))
 
     #expect(await eventually { !model.state.currentRegionImages.isEmpty })
     // 4 model values arrive (3 images + the cluster preview), 3 unique cids remain
@@ -125,7 +150,7 @@ struct MapModelTests {
     let model = env.makeModel()
 
     env.remote.response = ([img(1, cell: 0, 0, zoom: 10, year: 1900)], [])
-    model(.external(.map(.regionChanged(region(zoom: 10)))))
+    model(env.mapMoved(region(zoom: 10)))
     #expect(await eventually { model.state.currentRegionImages.map(\.cid) == [1] })
 
     env.remote.response = ([], [])
@@ -138,14 +163,14 @@ struct MapModelTests {
     let model = env.makeModel()
 
     env.remote.response = ([], [])
-    model(.external(.map(.regionChanged(region(zoom: 10)))))
+    model(env.mapMoved(region(zoom: 10)))
     #expect(await eventually { model.state.emptyResultCount == 1 })
 
     env.remote.response = ([img(1, cell: 0, 0, zoom: 10, year: 1900)], [])
-    model(.external(.map(.regionChanged(region(
+    model(env.mapMoved(region(
       zoom: 10,
       center: Coordinate(latitude: 1, longitude: 1)
-    )))))
+    )))
     #expect(await eventually { model.state.currentRegionImages.map(\.cid) == [1] })
     #expect(model.state.emptyResultCount == 1)
   }
@@ -169,7 +194,7 @@ struct MapModelTests {
 
     // the map reacts with a region change → annotations load for the new region
     env.remote.response = ([img(1, cell: 0, 0, zoom: 15, year: 1900)], [])
-    model(.external(.map(.regionChanged(call.region))))
+    model(env.mapMoved(call.region))
     #expect(await eventually { model.state.lastLoadedParams?.zoom == 15 })
 
     // a second fix updates state but leaves the map alone
@@ -187,6 +212,29 @@ struct MapModelTests {
     #expect(model.state.locationState.location?.coordinate == second.coordinate)
   }
 
+  @Test func locationButtonZoomsInByWindowZoom() async throws {
+    let env = TestEnv()
+    let model = env.makeModel()
+    let location = CLLocation(latitude: 55.75, longitude: 37.61)
+    model(.external(.newLocationState(
+      LocationState(location: location, errorMessage: nil, isAccessGranted: true),
+    )))
+    let window = region(zoom: 16)
+    env.map.fullWidthRegion = window
+    let visible = modified(window) {
+      $0.span.latitudeDelta /= 1.6
+      $0.span.longitudeDelta /= 1.6
+    }
+    model(.external(.map(.regionChanged(visible))))
+    let visibleSpan = visible.span.latitudeDelta
+    #expect(await eventually { model.state.region.span.latitudeDelta == visibleSpan })
+
+    model(.external(.ui(.locationButtonTapped)))
+    let call = try #require(env.map.setRegionCalls.last)
+    #expect(call.region.center == location.coordinate)
+    #expect(call.region.span.latitudeDelta == delta(zoom: 17, mapSize: env.map.size))
+  }
+
   /// A filter change resets a narrowed year range immediately, clears the map before the reload
   /// response arrives, and the new load lands with the new filters applied.
   @Test func filterChangeResetsYearRangeClearsAndReloads() async {
@@ -200,7 +248,7 @@ struct MapModelTests {
       [survivor] + (2...3).map { img($0, cell: $0, 0, zoom: 10, year: 1900 + $0) },
       [serverCluster(41)],
     )
-    model(.external(.map(.regionChanged(region(zoom: 10)))))
+    model(env.mapMoved(region(zoom: 10)))
     #expect(await eventually { !env.map.visibleAnnotations.isEmpty })
 
     // switching imageKind discards the narrowed year range immediately
@@ -254,7 +302,7 @@ struct MapModelTests {
     let model = env.makeModel()
 
     model(.external(.ui(.sheet(.setDetent(.fullscreen)))))
-    model(.external(.map(.regionChanged(env.region()))))
+    model(env.mapMoved(env.region()))
     #expect(await eventually { model.state.deferredRegion != nil })
     #expect(env.remote.loadCount == 0)
 
@@ -268,13 +316,13 @@ struct MapModelTests {
     let model = env.makeModel()
 
     model(.external(.ui(.sheet(.setDetent(.fullscreen)))))
-    model(.external(.map(.regionChanged(env.region()))))
+    model(env.mapMoved(env.region()))
     #expect(await eventually { model.state.deferredRegion != nil })
     model(.external(.horizontalSizeClassChanged(.regular)))
     #expect(await eventually { env.remote.loadCount == 1 })
     #expect(model.state.toolbarKind == .sidebar(.shown))
 
-    model(.external(.map(.regionChanged(env.region(latOffset: 1)))))
+    model(env.mapMoved(env.region(latOffset: 1)))
     #expect(await eventually { env.remote.loadCount == 2 })
 
     model(.external(.horizontalSizeClassChanged(.compact)))
@@ -309,7 +357,7 @@ struct MapModelTests {
     #expect(model.state.previews.layout.sheet?.detent == .fullscreen)
     #expect(model.state.toolbarKind == .fullscreenSheet)
 
-    model(.external(.map(.regionChanged(env.region()))))
+    model(env.mapMoved(env.region()))
     #expect(await eventually { model.state.deferredRegion != nil })
 
     model(.external(.horizontalSizeClassChanged(.regular)))
@@ -326,13 +374,13 @@ struct MapModelTests {
 
     let imagesA = (0..<3).map { img($0 + 1, cell: $0, 0, zoom: 10, year: 1900 + $0) }
     env.remote.response = (imagesA, [])
-    model(.external(.map(.regionChanged(region(zoom: 10)))))
+    model(env.mapMoved(region(zoom: 10)))
     #expect(await eventually { model.state.currentRegionImages.count == 3 })
     let shownImages = model.state.currentRegionImages
 
     env.remote.gateNextCall = true
     env.remote.response = ((0..<2).map { img($0 + 100, cell: $0, 0, zoom: 12, year: 2000) }, [])
-    model(.external(.map(.regionChanged(region(zoom: 12)))))
+    model(env.mapMoved(region(zoom: 12)))
     #expect(await eventually { env.remote.loadCount == 2 })
     model(.external(.ui(.listPositionChanged(.scrolled))))
     model(.external(.horizontalSizeClassChanged(.compact)))
@@ -354,7 +402,7 @@ struct MapModelTests {
     let single = img(1, cell: 10, 10, zoom: 10, year: 1901)
     let clustered = (2...6).map { img($0, cell: 0, 0, zoom: 10, year: 1900 + $0) }
     env.remote.response = ([single] + clustered, [serverCluster(42)])
-    model(.external(.map(.regionChanged(region(zoom: 10)))))
+    model(env.mapMoved(region(zoom: 10)))
     // one individual image + a server cluster + five same-cell images merged into a local cluster
     #expect(await eventually { env.map.visibleAnnotations.count == 3 })
 
@@ -395,7 +443,7 @@ struct MapModelTests {
 
     let old = [img(1, cell: 0, 0, zoom: 10, year: 1900)]
     env.remote.response = (old, [])
-    model(.external(.map(.regionChanged(region(zoom: 10)))))
+    model(env.mapMoved(region(zoom: 10)))
     #expect(await eventually { env.map.imageValues == Set(old) })
 
     let target = Coordinate(latitude: 48.85, longitude: 2.35)
@@ -408,7 +456,7 @@ struct MapModelTests {
     // the map answers with a region change → reload at the new zoom replaces annotations
     let new = [img(2, cell: 0, 0, zoom: 17, year: 1900)]
     env.remote.response = (new, [])
-    model(.external(.map(.regionChanged(call.region))))
+    model(env.mapMoved(call.region))
     #expect(await eventually { env.map.imageValues == Set(new) })
     #expect(model.state.lastLoadedParams?.zoom == 17)
   }
@@ -437,6 +485,11 @@ private final class TestEnv {
 
   var lastPresentedList: [Model.Image]? {
     if case let .imageList(.present(images, _, _, _)) = appActions.last { images } else { nil }
+  }
+
+  func mapMoved(_ region: Region) -> MapAction {
+    map.fullWidthRegion = region
+    return .external(.map(.regionChanged(region)))
   }
 
   func region(latOffset: Double = 0) -> Region {
@@ -528,6 +581,7 @@ private final class FakeMap: RewindMap {
   var events: Signal<Event> { .empty }
   var view: UIView { UIView() }
   var size = CGSize(width: 390, height: 844)
+  var fullWidthRegion = Region(center: .zero, zoom: 10, mapSize: mapSize)
   var visibleAnnotations: [MKAnnotation] = []
   private(set) var setRegionCalls: [SetRegionCall] = []
   private(set) var deselectCount = 0
@@ -559,6 +613,7 @@ private final class FakeMap: RewindMap {
 
   func set(region: Region, animated: Bool) {
     setRegionCalls.append(SetRegionCall(region: region, animated: animated))
+    fullWidthRegion = region
   }
 
   func apply(mapType _: MapType) {}

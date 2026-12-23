@@ -18,6 +18,13 @@ final class RewindMapImpl: RewindMap {
   }
 
   var size: CGSize { view.bounds.size }
+  var fullWidthRegion: Region {
+    let margins = modified(map.layoutMargins) {
+      $0.left = 0
+      $0.right = 0
+    }
+    return map.convert(map.bounds.inset(by: margins), toRegionFrom: map)
+  }
 
   var visibleAnnotations: [MKAnnotation] {
     map.annotations.filter {

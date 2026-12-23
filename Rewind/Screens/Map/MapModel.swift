@@ -320,7 +320,7 @@ func makeMapModel(
                     $0.center = location.coordinate
 
                     // region.zoom = max(region.zoom, locationZoom)
-                    if zoom(region: region, mapSize: mapSize) < locationZoom {
+                    if zoom(region: map.value.fullWidthRegion, mapSize: mapSize) < locationZoom {
                       let delta = delta(zoom: locationZoom, mapSize: mapSize)
                       $0.span = MKCoordinateSpan(
                         latitudeDelta: delta, longitudeDelta: delta,
@@ -395,8 +395,8 @@ func makeMapModel(
           state.isLoading = true
           let params = AnnotationLoadingParams(
             region: state.region,
+            zoom: zoom(region: map.value.fullWidthRegion, mapSize: map.value.size),
             filters: state.filters,
-            mapSize: map.value.size,
           )
           debugLog("map load: zoom \(params.zoom)")
           asyncEffect(.perform(id: EffectID.loadAnnotations) { anotherAction in
