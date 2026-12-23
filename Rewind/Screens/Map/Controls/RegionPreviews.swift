@@ -74,9 +74,9 @@ struct RegionPreviews: View {
         return RegionImagesSidebarController(
           content: list,
           hostGeometry: sidebarGeometry,
-          initialWidth: mapStore.sidebar.width,
+          initialWidthFraction: mapStore.sidebar.widthFraction,
           visibility: mapStore.state.ov.map(\.sidebar.visibility).skipRepeats(),
-          onResize: { mapStore(.sidebarResized($0)) },
+          onResize: { mapStore(.sidebarResized(widthFraction: $0)) },
           onInsetsChange: { mapStore(.sidebarInsetsChanged($0)) },
         )
       },
@@ -106,7 +106,15 @@ private struct RegionImageList: View {
       placeholders: placeholders,
       placeholderChange: mapStore.emptyResultCount,
       hint: emptyHint,
+      scrollResetKey: ScrollResetKey(imageIDs: Set(store.images.map(\.cid)), isSidebar: isSidebar),
     )
+    .onScrollGeometryChange(for: MapState.Previews.ListPosition.self) { geometry in
+      let top = -geometry.contentInsets.top
+      return geometry.contentOffset.y
+        .isApproximatelyGreaterThan(top, withAccuracy: 1) ? .scrolled : .top
+    } action: { _, position in
+      mapStore(.listPositionChanged(position))
+    }
     .environment(\.sheetFullscreenProgress, fullscreenProgress)
     .delayedModifier(
       value: isSheetAtTop.wrappedValue,
@@ -163,6 +171,10 @@ private struct RegionImageList: View {
     hostGeometry.verticalBarEdge
   }
 
+  private var isSidebar: Bool {
+    if case .sidebar = container { true } else { false }
+  }
+
   private var hostGeometry: HostGeometry {
     switch container {
     case let .sheet(_, hostGeometry), let .sidebar(hostGeometry): hostGeometry
@@ -204,3 +216,10 @@ private let buttonSize: CGFloat = 46
   )
 }
 #endif
+
+extension RegionImageList {
+  private struct ScrollResetKey: Hashable {
+    var imageIDs: Set<Int>
+    var isSidebar: Bool
+  }
+}

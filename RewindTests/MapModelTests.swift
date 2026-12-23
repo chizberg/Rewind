@@ -289,14 +289,59 @@ struct MapModelTests {
 
     model(.external(.horizontalSizeClassChanged(.regular)))
     model(.external(.ui(.setSidebarVisibility(.hidden))))
-    model(.external(.ui(.sidebarResized(300))))
+    model(.external(.ui(.sidebarResized(widthFraction: 0.3))))
     model(.external(.horizontalSizeClassChanged(.compact)))
     #expect(model.state.previews.layout == MapState.Previews.initialSheet.layout)
 
     model(.external(.horizontalSizeClassChanged(.regular)))
     #expect(model.state.previews.layout == .sidebar)
-    #expect(model.state.previews.sidebar == .init(width: 300, visibility: .hidden))
+    #expect(model.state.previews.sidebar == .init(widthFraction: 0.3, visibility: .hidden))
     #expect(model.state.toolbarKind == .sidebar(.hidden))
+  }
+
+  @Test func scrolledSidebarBecomesFullscreenSheetThatKeepsRegion() async {
+    let env = TestEnv()
+    let model = env.makeModel()
+
+    model(.external(.horizontalSizeClassChanged(.regular)))
+    model(.external(.ui(.listPositionChanged(.scrolled))))
+    model(.external(.horizontalSizeClassChanged(.compact)))
+    #expect(model.state.previews.layout.sheet?.detent == .fullscreen)
+    #expect(model.state.toolbarKind == .fullscreenSheet)
+
+    model(.external(.map(.regionChanged(env.region()))))
+    #expect(await eventually { model.state.deferredRegion != nil })
+
+    model(.external(.horizontalSizeClassChanged(.regular)))
+    model(.external(.ui(.setSidebarVisibility(.hidden))))
+    model(.external(.horizontalSizeClassChanged(.compact)))
+    #expect(model.state.previews.layout.sheet?.detent == .normal)
+  }
+
+  @Test func loadCancelledByScrolledSidebarRunsAfterSheetLeavesFullscreen() async {
+    let env = TestEnv()
+    let model = env.makeModel()
+    model(.external(.ui(.mapViewLoaded)))
+    model(.external(.horizontalSizeClassChanged(.regular)))
+
+    let imagesA = (0..<3).map { img($0 + 1, cell: $0, 0, zoom: 10, year: 1900 + $0) }
+    env.remote.response = (imagesA, [])
+    model(.external(.map(.regionChanged(region(zoom: 10)))))
+    #expect(await eventually { model.state.currentRegionImages.count == 3 })
+    let shownImages = model.state.currentRegionImages
+
+    env.remote.gateNextCall = true
+    env.remote.response = ((0..<2).map { img($0 + 100, cell: $0, 0, zoom: 12, year: 2000) }, [])
+    model(.external(.map(.regionChanged(region(zoom: 12)))))
+    #expect(await eventually { env.remote.loadCount == 2 })
+    model(.external(.ui(.listPositionChanged(.scrolled))))
+    model(.external(.horizontalSizeClassChanged(.compact)))
+    #expect(!model.state.isLoading)
+    #expect(model.state.currentRegionImages == shownImages)
+
+    model(.external(.ui(.sheet(.stateChanged(sheetReport(.normal))))))
+    #expect(await eventually { env.remote.loadCount == 3 })
+    #expect(env.remote.receivedParams[2].zoom == 12)
   }
 
   /// Selection routing: image → details, server cluster → zoom-in (or preview details when

@@ -30,7 +30,8 @@ struct MapView: View {
       case setSheetDetent(BottomSheet.State.Detent)
       case sidebarInsetsChanged(NSDirectionalEdgeInsets)
       case setSidebarVisibility(MapState.SidebarVisibility)
-      case sidebarResized(CGFloat)
+      case sidebarResized(widthFraction: CGFloat)
+      case listPositionChanged(MapState.Previews.ListPosition)
     }
 
     typealias Store = ViewStore<State, Action>
@@ -61,6 +62,7 @@ struct MapView: View {
           FloatingMenuOverlay(
             menu: floatingMenu,
             bottomInset: mapBottomInset,
+            layout: mapStore.previewsLayout,
           )
         }
       }
@@ -238,8 +240,10 @@ func makeMapStore(
         .sidebarInsetsChanged(insets)
       case let .setSidebarVisibility(visibility):
         .setSidebarVisibility(visibility)
-      case let .sidebarResized(width):
-        .sidebarResized(width)
+      case let .sidebarResized(widthFraction):
+        .sidebarResized(widthFraction: widthFraction)
+      case let .listPositionChanged(position):
+        .listPositionChanged(position)
       }
     }
   ).skipRepeats()
@@ -248,18 +252,43 @@ func makeMapStore(
 private struct FloatingMenuOverlay: View {
   var menu: FloatingMenu
   var bottomInset: ObservedVariable<CGFloat>
+  var layout: MapState.Previews.Layout
+
+  @Environment(\.hostGeometry)
+  private var hostGeometry
 
   var body: some View {
     VStack(spacing: 0) {
       Spacer(minLength: 0)
       menu
     }
-    .padding(.horizontal, 25)
-    .padding(.bottom, bottomInset.wrappedValue + 10)
+    .padding(padding)
     .transaction(value: bottomInset.wrappedValue) {
       if $0.animation == nil { $0.disablesAnimations = true }
     }
     .ignoresSafeArea(edges: .bottom)
+  }
+}
+
+extension FloatingMenuOverlay {
+  private static let margin: CGFloat = 25
+  private static let verticalBarMargin: CGFloat = 24
+
+  private var padding: SwiftUI.EdgeInsets {
+    let barEdge = layout == .sidebar ? hostGeometry?.verticalBarEdge : nil
+    return switch barEdge {
+    case .leading:
+      EdgeInsets(top: 0, leading: 0, bottom: Self.verticalBarMargin, trailing: Self.margin)
+    case .trailing:
+      EdgeInsets(top: 0, leading: Self.margin, bottom: Self.verticalBarMargin, trailing: 0)
+    case .top, .bottom, nil:
+      EdgeInsets(
+        top: 0,
+        leading: Self.margin,
+        bottom: bottomInset.wrappedValue + 10,
+        trailing: Self.margin
+      )
+    }
   }
 }
 
