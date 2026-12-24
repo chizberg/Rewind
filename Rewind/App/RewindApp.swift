@@ -22,7 +22,7 @@ struct RewindApp: App {
             rawMap: graph.map.value.view,
             regionImageListStore: graph.regionImageListStore,
             favoritesStore: graph.favoritesStore,
-            settingsStore: graph.settingsStore,
+            settingsStore: graph.settingsStore.value,
             floatingMenuStore: graph.floatingMenuStore,
             appStore: graph.appStore,
             mapStore: graph.mapViewStore,
