@@ -17,7 +17,7 @@ final class AppGraph {
   let mapBottomInset: ObservedVariable<CGFloat>
   let regionImageListStore: ImageListModel.Store
   let favoritesStore: ImageListModel.Store
-  let settingsStore: SettingsViewStore
+  let settingsStore: Lazy<SettingsViewStore>
   let appStore: AppModel.Store
   let navigator: Navigator
 
@@ -160,13 +160,15 @@ final class AppGraph {
       pushScreen: pushScreen,
       isLastScreen: openedScreens.map(\.isEmpty),
     ).viewStore
-    settingsStore = makeSettingsViewStore(
-      settings: settings,
-      urlOpener: urlOpener,
-      makeColorizationPicker: { makeColorizationPicker(nil) },
-      pushScreen: pushScreen,
-      isLastScreen: openedScreens.map(\.isEmpty),
-    )
+    settingsStore = Lazy(onMainThreadGetter: {
+      makeSettingsViewStore(
+        settings: settings,
+        urlOpener: urlOpener,
+        makeColorizationPicker: { makeColorizationPicker(nil) },
+        pushScreen: pushScreen,
+        isLastScreen: openedScreens.map(\.isEmpty),
+      )
+    })
     let searchModelFactory = {
       makeSearchModel(onLocationFound: { location in
         appModelRef?(.search(.dismiss))
