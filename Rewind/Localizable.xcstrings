@@ -1268,91 +1268,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine große Gruppe von Bildern. Um alle anzuzeigen, musst du hineinzoomen"
+            "value" : "Eine große Gruppe von Bildern. Um alle anzuzeigen, musst du hineinzoomen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A large group of images. To view them all, you need to zoom in"
+            "value" : "A large group of images. To view them all, you need to zoom in."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un grupo grande de imágenes. Para verlas todas, necesitas acercarte"
+            "value" : "Un grupo grande de imágenes. Para verlas todas, necesitas acercarte."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un grand groupe d’images. Pour toutes les voir, vous devez zoomer"
+            "value" : "Un grand groupe d’images. Pour toutes les voir, vous devez zoomer."
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Суреттердің үлкен тобы. Олардың барлығын көру үшін жақындату қажет"
+            "value" : "Суреттердің үлкен тобы. Олардың барлығын көру үшін жақындату қажет."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Большая группа изображений. Нужно приблизить, чтобы увидеть все"
+            "value" : "Большая группа изображений. Нужно приблизить, чтобы увидеть все."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Velika grupa slika. Da biste ih sve videli, potrebno je da zumirate"
+            "value" : "Velika grupa slika. Da biste ih sve videli, potrebno je da zumirate."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Велика група зображень. Щоб переглянути їх усі, потрібно наблизити"
+            "value" : "Велика група зображень. Щоб переглянути їх усі, потрібно наблизити."
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rasmlarning katta guruhi. Ularning barchasini koʻrish uchun yaqinlashtirish kerak"
+            "value" : "Rasmlarning katta guruhi. Ularning barchasini koʻrish uchun yaqinlashtirish kerak."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "大量图片的聚合。要查看全部，请放大地图"
+            "value" : "大量图片的聚合。要查看全部，请放大地图。"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un gruppo molto grande di immagini. Per vederle tutte devi ingrandire la mappa"
+            "value" : "Un gruppo molto grande di immagini. Per vederle tutte devi ingrandire la mappa."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Een grote groep afbeeldingen. Zoom in om ze allemaal te zien"
+            "value" : "Een grote groep afbeeldingen. Zoom in om ze allemaal te zien."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En stor gruppe billeder. Hvis du vil se dem alle, skal du zoome ind"
+            "value" : "En stor gruppe billeder. Hvis du vil se dem alle, skal du zoome ind."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duża grupa obrazów. Aby zobaczyć wszystkie, przybliż mapę"
+            "value" : "Duża grupa obrazów. Aby zobaczyć wszystkie, przybliż mapę."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Velká skupina obrázků. Abyste viděli všechny, přibližte mapu"
+            "value" : "Velká skupina obrázků. Abyste viděli všechny, přibližte mapu."
           }
         }
       }
@@ -4693,91 +4693,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mehrere Bilder, die nahe beieinander liegen. Öffnet beim Antippen eine vollständige Liste"
+            "value" : "Mehrere Bilder, die nahe beieinander liegen. Öffnet beim Antippen eine vollständige Liste."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Several images that are close to each other. Opens a full list when tapped"
+            "value" : "Several images that are close to each other. Opens a full list when tapped."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Varias imágenes que están cerca unas de otras. Abre una lista completa al tocar"
+            "value" : "Varias imágenes que están cerca unas de otras. Abre una lista completa al tocar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plusieurs images proches les unes des autres. Ouvre une liste complète lorsqu’on appuie dessus"
+            "value" : "Plusieurs images proches les unes des autres. Ouvre une liste complète lorsqu’on appuie dessus."
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Бір-біріне жақын орналасқан бірнеше сурет. Түрткенде толық тізім ашылады"
+            "value" : "Бір-біріне жақын орналасқан бірнеше сурет. Түрткенде толық тізім ашылады."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Несколько изображений, которые находятся рядом. По касанию откроется список"
+            "value" : "Несколько изображений, которые находятся рядом. По касанию откроется список."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nekoliko slika koje se nalaze blizu jedna druge. Otvara punu listu kada se dodirne"
+            "value" : "Nekoliko slika koje se nalaze blizu jedna druge. Otvara punu listu kada se dodirne."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Декілька зображень, які знаходяться поруч. Відкриває повний список при дотику"
+            "value" : "Декілька зображень, які знаходяться поруч. Відкриває повний список при дотику."
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bir-biriga yaqin joylashgan bir nechta rasm. Bosilganda toʻliq roʻyxat ochiladi"
+            "value" : "Bir-biriga yaqin joylashgan bir nechta rasm. Bosilganda toʻliq roʻyxat ochiladi."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "彼此靠近的几张图片。轻点即可打开完整列表"
+            "value" : "彼此靠近的几张图片。轻点即可打开完整列表。"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diverse immagini vicine tra loro. Toccandole si apre l’elenco completo"
+            "value" : "Diverse immagini vicine tra loro. Toccandole si apre l’elenco completo."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meerdere afbeeldingen die dicht bij elkaar liggen. Opent een volledige lijst als je erop tikt"
+            "value" : "Meerdere afbeeldingen die dicht bij elkaar liggen. Opent een volledige lijst als je erop tikt."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flere billeder tæt på hinanden. Åbner hele listen ved tryk"
+            "value" : "Flere billeder tæt på hinanden. Åbner hele listen ved tryk."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kilka obrazów blisko siebie. Po stuknięciu otwiera pełną listę"
+            "value" : "Kilka obrazów blisko siebie. Po stuknięciu otwiera pełną listę."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Několik obrázků blízko sebe. Klepnutím se otevře celý seznam"
+            "value" : "Několik obrázků blízko sebe. Klepnutím se otevře celý seznam."
           }
         }
       }
@@ -6723,91 +6723,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jedes Bild hat einen Standort und ein Datum. Dem Datum entspricht eine Farbe"
+            "value" : "Jedes Bild hat einen Standort und ein Datum. Dem Datum entspricht eine Farbe."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Everything has a location and date. Each date has a corresponding color"
+            "value" : "Everything has a location and date. Each date has a corresponding color."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada imagen tiene ubicación y fecha. La fecha tiene un color correspondiente"
+            "value" : "Cada imagen tiene ubicación y fecha. La fecha tiene un color correspondiente."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chaque image a une localisation et une date. La date a une couleur correspondante"
+            "value" : "Chaque image a une localisation et une date. La date a une couleur correspondante."
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Әр суреттің орны мен күні бар. Күнге сәйкес түс тағайындалған"
+            "value" : "Әр суреттің орны мен күні бар. Күнге сәйкес түс тағайындалған."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У всего есть локация и дата. Дате соответствует цвет"
+            "value" : "У всего есть локация и дата. Дате соответствует цвет."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Svaka slika ima lokaciju i datum. Datumu odgovara boja"
+            "value" : "Svaka slika ima lokaciju i datum. Datumu odgovara boja."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Кожне зображення має локацію та дату. Даті відповідає колір"
+            "value" : "Кожне зображення має локацію та дату. Даті відповідає колір."
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Har bir rasmning joylashuvi va sanasi bor. Sanaga mos rang tayinlangan"
+            "value" : "Har bir rasmning joylashuvi va sanasi bor. Sanaga mos rang tayinlangan."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每张图片都有地点和日期。每个日期对应一种颜色"
+            "value" : "每张图片都有地点和日期。每个日期对应一种颜色。"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ogni immagine ha una posizione e una data. A ogni data corrisponde un colore"
+            "value" : "Ogni immagine ha una posizione e una data. A ogni data corrisponde un colore."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elke afbeelding heeft een locatie en een datum. Bij elke datum hoort een kleur"
+            "value" : "Elke afbeelding heeft een locatie en een datum. Bij elke datum hoort een kleur."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alt har en lokalitet og en dato. Hver dato har sin egen farve"
+            "value" : "Alt har en lokalitet og en dato. Hver dato har sin egen farve."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wszystko ma lokalizację i datę. Każdej dacie odpowiada kolor"
+            "value" : "Wszystko ma lokalizację i datę. Każdej dacie odpowiada kolor."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Všechno má polohu a datum. Každému datu odpovídá určitá barva"
+            "value" : "Všechno má polohu a datum. Každému datu odpovídá určitá barva."
           }
         }
       }
@@ -6818,91 +6818,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind benötigt deinen Standort, um Fotos und Gemälde in deiner Nähe anzuzeigen. Ohne diese Berechtigung kannst du die App trotzdem nutzen"
+            "value" : "Rewind benötigt deinen Standort, um Fotos und Gemälde in deiner Nähe anzuzeigen. Ohne diese Berechtigung kannst du die App trotzdem nutzen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind needs your location to show photos and paintings near you. Without it you can still use the app"
+            "value" : "Rewind needs your location to show photos and paintings near you. Without it you can still use the app."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind necesita tu ubicación para mostrar fotos y pinturas cerca de ti. Sin ella aún puedes usar la app"
+            "value" : "Rewind necesita tu ubicación para mostrar fotos y pinturas cerca de ti. Sin ella aún puedes usar la app."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind a besoin de votre position pour afficher les photos et peintures près de vous. Sans cela, vous pouvez quand même utiliser l’app"
+            "value" : "Rewind a besoin de votre position pour afficher les photos et peintures près de vous. Sans cela, vous pouvez quand même utiliser l’app."
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind сізге жақын жердегі фотосуреттер мен картиналарды көрсету үшін орналасқан жеріңізді қажет етеді. Онсыз да қолданбаны пайдалана аласыз"
+            "value" : "Rewind сізге жақын жердегі фотосуреттер мен картиналарды көрсету үшін орналасқан жеріңізді қажет етеді. Онсыз да қолданбаны пайдалана аласыз."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind нужна ваша локация, чтобы показывать фотографии и картины рядом. Без этого доступа приложение тоже можно использовать"
+            "value" : "Rewind нужна ваша локация, чтобы показывать фотографии и картины рядом. Без этого доступа приложение тоже можно использовать."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind treba vašu lokaciju da bi prikazivao fotografije i slike u vašoj blizini. Bez toga i dalje možete koristiti aplikaciju"
+            "value" : "Rewind treba vašu lokaciju da bi prikazivao fotografije i slike u vašoj blizini. Bez toga i dalje možete koristiti aplikaciju."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind потребує вашу локацію, щоб показувати фотографії та картини поблизу. Без цього доступу застосунок теж можна використовувати"
+            "value" : "Rewind потребує вашу локацію, щоб показувати фотографії та картини поблизу. Без цього доступу застосунок теж можна використовувати."
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind sizga yaqin joylardagi fotosuratlar va rasmlarni koʻrsatish uchun joylashuvingizni bilishi kerak. Busiz ham ilovadan foydalanishingiz mumkin"
+            "value" : "Rewind sizga yaqin joylardagi fotosuratlar va rasmlarni koʻrsatish uchun joylashuvingizni bilishi kerak. Busiz ham ilovadan foydalanishingiz mumkin."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind需要访问你的位置，以显示附近的照片和画作。即使不允许，也仍然可以使用App"
+            "value" : "Rewind需要访问你的位置，以显示附近的照片和画作。即使不允许，也仍然可以使用App。"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind ha bisogno della tua posizione per mostrarti foto e dipinti vicino a te. Senza di essa puoi comunque usare l’app"
+            "value" : "Rewind ha bisogno della tua posizione per mostrarti foto e dipinti vicino a te. Senza di essa puoi comunque usare l’app."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind heeft je locatie nodig om foto's en schilderijen bij je in de buurt te laten zien. Zonder locatie kun je de app ook gebruiken"
+            "value" : "Rewind heeft je locatie nodig om foto's en schilderijen bij je in de buurt te laten zien. Zonder locatie kun je de app ook gebruiken."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind skal bruge din lokalitet for at vise fotos og malerier i nærheden af dig. Uden den kan du stadig bruge appen"
+            "value" : "Rewind skal bruge din lokalitet for at vise fotos og malerier i nærheden af dig. Uden den kan du stadig bruge appen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind potrzebuje Twojej lokalizacji, aby pokazywać zdjęcia i obrazy w pobliżu. Bez niej też możesz korzystać z aplikacji"
+            "value" : "Rewind potrzebuje Twojej lokalizacji, aby pokazywać zdjęcia i obrazy w pobliżu. Bez niej też możesz korzystać z aplikacji."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind potřebuje vaši polohu, aby vám mohl ukazovat fotografie a obrazy v okolí. I bez ní můžete aplikaci používat"
+            "value" : "Rewind potřebuje vaši polohu, aby vám mohl ukazovat fotografie a obrazy v okolí. I bez ní můžete aplikaci používat."
           }
         }
       }
@@ -9263,91 +9263,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeigt die Richtung an. Tippe darauf, um die Bilddetails anzuzeigen"
+            "value" : "Zeigt die Richtung an. Tippe darauf, um die Bilddetails anzuzeigen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shows direction. You can view image details when you tap it"
+            "value" : "Shows direction. You can view image details when you tap it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muestra la dirección. Puedes ver los detalles de la imagen al tocarla"
+            "value" : "Muestra la dirección. Puedes ver los detalles de la imagen al tocarla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indique la direction. Vous pouvez voir les détails de l’image en appuyant dessus"
+            "value" : "Indique la direction. Vous pouvez voir les détails de l’image en appuyant dessus."
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Бағытты көрсетеді. Сурет мәліметтерін көру үшін оны түртіңіз"
+            "value" : "Бағытты көрсетеді. Сурет мәліметтерін көру үшін оны түртіңіз."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показывает направление. По касанию открывает детали изображения"
+            "value" : "Показывает направление. По касанию открывает детали изображения."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pokazuje smer. Dodirnite da biste videli detalje slike"
+            "value" : "Pokazuje smer. Dodirnite da biste videli detalje slike."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показує напрямок. Щоб переглянути деталі зображення, торкніться його"
+            "value" : "Показує напрямок. Щоб переглянути деталі зображення, торкніться його."
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yoʻnalishni koʻrsatadi. Rasm tafsilotlarini koʻrish uchun unga bosing"
+            "value" : "Yoʻnalishni koʻrsatadi. Rasm tafsilotlarini koʻrish uchun unga bosing."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "显示拍摄方向。轻点即可查看图片详情"
+            "value" : "显示拍摄方向。轻点即可查看图片详情。"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indica la direzione. Tocca per vedere i dettagli dell’immagine"
+            "value" : "Indica la direzione. Tocca per vedere i dettagli dell’immagine."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toont de richting. Tik erop om de details van de afbeelding te bekijken"
+            "value" : "Toont de richting. Tik erop om de details van de afbeelding te bekijken."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Viser retningen. Åbner oplysninger om billedet ved tryk"
+            "value" : "Viser retningen. Åbner oplysninger om billedet ved tryk."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pokazuje kierunek. Stuknij, aby zobaczyć szczegóły obrazu"
+            "value" : "Pokazuje kierunek. Stuknij, aby zobaczyć szczegóły obrazu."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ukazuje směr. Klepnutím zobrazíte detaily obrázku"
+            "value" : "Ukazuje směr. Klepnutím zobrazíte detaily obrázku."
           }
         }
       }
@@ -13199,91 +13199,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kannst dies in den Einstellungen ändern.\nGehe zu Apps -> Rewind -> Standort -> Beim Verwenden der App"
+            "value" : "Du kannst dies in den Einstellungen ändern.\nGehe zu Apps -> Rewind -> Standort -> Beim Verwenden der App."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You can change it in Settings.\nGo to Apps -> Rewind -> Location -> While Using the App"
+            "value" : "You can change it in Settings.\nGo to Apps -> Rewind -> Location -> While Using the App."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Puedes cambiarlo en Ajustes.\nVe a Aplicaciones -> Rewind -> Ubicación -> Cuando se use la app"
+            "value" : "Puedes cambiarlo en Ajustes.\nVe a Aplicaciones -> Rewind -> Ubicación -> Cuando se use la app."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous pouvez modifier cela dans Réglages.\nAllez dans Applications -> Rewind -> Localisation -> Lorsque l’app est active"
+            "value" : "Vous pouvez modifier cela dans Réglages.\nAllez dans Applications -> Rewind -> Localisation -> Lorsque l’app est active."
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Мұны Параметрлерде өзгертуге болады.\nҚолданбалар -> Rewind -> Орналасқан жер -> Қолданба пайдаланылып жатқанда бөліміне өтіңіз"
+            "value" : "Мұны Параметрлерде өзгертуге болады.\nҚолданбалар -> Rewind -> Орналасқан жер -> Қолданба пайдаланылып жатқанда бөліміне өтіңіз."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вы можете изменить это в Настройках.\nПерейдите в Приложения -> Rewind -> Геопозиция -> При использовании приложения"
+            "value" : "Вы можете изменить это в Настройках.\nПерейдите в Приложения -> Rewind -> Геопозиция -> При использовании приложения."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Možete to promeniti u Podešavanjima.\nIdite na Aplikacije -> Rewind -> Lokacija -> Dok se koristi"
+            "value" : "Možete to promeniti u Podešavanjima.\nIdite na Aplikacije -> Rewind -> Lokacija -> Dok se koristi."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ви можете змінити це в Параметрах.\nПерейдіть до Програми -> Rewind -> Геопозиція -> За використання програми"
+            "value" : "Ви можете змінити це в Параметрах.\nПерейдіть до Програми -> Rewind -> Геопозиція -> За використання програми."
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buni Sozlamalardan oʻzgartirishingiz mumkin.\nIlovalar -> Rewind -> Joylashuv -> Ilova ishlatilayotganda boʻlimiga oʻting"
+            "value" : "Buni Sozlamalardan oʻzgartirishingiz mumkin.\nIlovalar -> Rewind -> Joylashuv -> Ilova ishlatilayotganda boʻlimiga oʻting."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可以在“设置”中更改。\n前往“App”->“Rewind”->“位置”->“使用App期间”"
+            "value" : "可以在“设置”中更改。\n前往“App”->“Rewind”->“位置”->“使用App期间”。"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Puoi modificarlo in Impostazioni.\nVai in App -> Rewind -> Posizione -> Mentre usi l’app"
+            "value" : "Puoi modificarlo in Impostazioni.\nVai in App -> Rewind -> Posizione -> Mentre usi l’app."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je kunt dit wijzigen in Instellingen.\nGa naar Apps -> Rewind -> Locatie -> Bij gebruik van app"
+            "value" : "Je kunt dit wijzigen in Instellingen.\nGa naar Apps -> Rewind -> Locatie -> Bij gebruik van app."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kan ændre det i Indstillinger.\nGå til Apps -> Rewind -> Lokalitet -> Ved brug af appen"
+            "value" : "Du kan ændre det i Indstillinger.\nGå til Apps -> Rewind -> Lokalitet -> Ved brug af appen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Możesz to zmienić w Ustawieniach.\nOtwórz Aplikacje -> Rewind -> Położenie -> Gdy używam aplikacji"
+            "value" : "Możesz to zmienić w Ustawieniach.\nOtwórz Aplikacje -> Rewind -> Położenie -> Gdy używam aplikacji."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Změnit to můžete v Nastavení.\nPřejděte na Aplikace -> Rewind -> Poloha -> Při používání aplikace"
+            "value" : "Změnit to můžete v Nastavení.\nPřejděte na Aplikace -> Rewind -> Poloha -> Při používání aplikace."
           }
         }
       }
