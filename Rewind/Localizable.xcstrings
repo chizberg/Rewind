@@ -1209,13 +1209,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una app de viajes en el tiempo"
+            "value" : "Una app de viajes en el tiempo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Une app de voyage dans le temps"
+            "value" : "Une app de voyage dans le temps"
           }
         },
         "kk" : {
@@ -1227,19 +1227,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Приложение для путешествий во времени"
+            "value" : "Приложение для путешествий во времени"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikacija za putovanje kroz vreme"
+            "value" : "Aplikacija za putovanje kroz vreme"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Застосунок для подорожей у часі"
+            "value" : "Застосунок для подорожей у часі"
           }
         },
         "uz" : {
@@ -1257,7 +1257,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un’app per viaggiare nel tempo"
+            "value" : "Un’app per viaggiare nel tempo"
           }
         },
         "nl" : {
@@ -1275,13 +1275,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikacja do podróży w czasie"
+            "value" : "Aplikacja do podróży w czasie"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikace pro cestování v čase"
+            "value" : "Aplikace pro cestování v čase"
           }
         }
       }
@@ -1304,7 +1304,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "À propos"
+            "value" : "À propos"
           }
         },
         "kk" : {
@@ -1316,19 +1316,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О приложении"
+            "value" : "О приложении"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O aplikaciji"
+            "value" : "O aplikaciji"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Про застосунок"
+            "value" : "Про застосунок"
           }
         },
         "uz" : {
@@ -1488,7 +1488,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todo tranquilo por aquí"
+            "value" : "Todo tranquilo por aquí"
           }
         },
         "fr" : {
@@ -1565,13 +1565,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Icono de la app"
+            "value" : "Icono de la app"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Icône de l’app"
+            "value" : "Icône de l’app"
           }
         },
         "kk" : {
@@ -2099,7 +2099,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grupo de imágenes"
+            "value" : "Grupo de imágenes"
           }
         },
         "fr" : {
@@ -2182,25 +2182,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine große Gruppe von Bildern. Um alle anzuzeigen, musst du hineinzoomen"
+            "value" : "Eine große Gruppe von Bildern. Um alle anzuzeigen, musst du hineinzoomen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A large group of images. To view them all, you need to zoom in"
+            "value" : "A large group of images. To view them all, you need to zoom in"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un grupo grande de imágenes. Para verlas todas, necesitas acercarte"
+            "value" : "Un grupo grande de imágenes. Para verlas todas, necesitas acercarte"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un grand groupe d’images. Pour toutes les voir, vous devez zoomer"
+            "value" : "Un grand groupe d’images. Pour toutes les voir, vous devez zoomer"
           }
         },
         "kk" : {
@@ -2242,7 +2242,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un gruppo molto grande di immagini. Per vederle tutte devi ingrandire la mappa"
+            "value" : "Un gruppo molto grande di immagini. Per vederle tutte devi ingrandire la mappa"
           }
         },
         "nl" : {
@@ -2283,13 +2283,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cluster of images"
+            "value" : "Cluster of images"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grupo de imágenes"
+            "value" : "Grupo de imágenes"
           }
         },
         "fr" : {
@@ -2337,13 +2337,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cluster di immagini"
+            "value" : "Cluster di immagini"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cluster met afbeeldingen"
+            "value" : "Cluster met afbeeldingen"
           }
         },
         "da" : {
@@ -2378,13 +2378,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelo de colorización"
+            "value" : "Modelo de colorización"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modèle de colorisation"
+            "value" : "Modèle de colorisation"
           }
         },
         "kk" : {
@@ -2426,7 +2426,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modello di colorizzazione"
+            "value" : "Modello di colorizzazione"
           }
         },
         "nl" : {
@@ -2461,25 +2461,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bring Farbe in Schwarz-Weiß-Fotos – direkt auf deinem Gerät. Kostenlos, kein Konto nötig."
+            "value" : "Bring Farbe in Schwarz-Weiß-Fotos – direkt auf deinem Gerät. Kostenlos, kein Konto nötig."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add color to black-and-white photos right on your device. Free, no account needed."
+            "value" : "Add color to black-and-white photos right on your device. Free, no account needed."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añade color a las fotos en blanco y negro en tu dispositivo. Gratis, sin registro."
+            "value" : "Añade color a las fotos en blanco y negro en tu dispositivo. Gratis, sin registro."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajoutez de la couleur aux photos en noir et blanc directement sur votre appareil. Gratuit, sans inscription."
+            "value" : "Ajoutez de la couleur aux photos en noir et blanc directement sur votre appareil. Gratuit, sans inscription."
           }
         },
         "kk" : {
@@ -2491,19 +2491,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Добавьте цвет чёрно-белым фотографиям прямо на устройстве. Бесплатно, аккаунт не нужен."
+            "value" : "Добавьте цвет чёрно-белым фотографиям прямо на устройстве. Бесплатно, аккаунт не нужен."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dodajte boju crno-belim fotografijama direktno na uređaju. Besplatno, bez naloga."
+            "value" : "Dodajte boju crno-belim fotografijama direktno na uređaju. Besplatno, bez naloga."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Додайте колір чорно-білим фотографіям просто на пристрої. Безкоштовно, акаунт не потрібен."
+            "value" : "Додайте колір чорно-білим фотографіям просто на пристрої. Безкоштовно, акаунт не потрібен."
           }
         },
         "uz" : {
@@ -2521,31 +2521,31 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aggiungi colore alle foto in bianco e nero direttamente sul tuo dispositivo. Gratis, senza account."
+            "value" : "Aggiungi colore alle foto in bianco e nero direttamente sul tuo dispositivo. Gratis, senza account."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geef zwart-witfoto's kleur, direct op je apparaat. Gratis, geen account nodig."
+            "value" : "Geef zwart-witfoto's kleur, direct op je apparaat. Gratis, geen account nodig."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Farvelæg sort-hvide fotos direkte på din enhed. Gratis og uden konto."
+            "value" : "Farvelæg sort-hvide fotos direkte på din enhed. Gratis og uden konto."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dodawaj kolor czarno-białym zdjęciom bezpośrednio na urządzeniu. Bezpłatnie, bez konta."
+            "value" : "Dodawaj kolor czarno-białym zdjęciom bezpośrednio na urządzeniu. Bezpłatnie, bez konta."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Barvu do černobílých fotografií přidáte přímo v zařízení. Zdarma a bez účtu."
+            "value" : "Barvu do černobílých fotografií přidáte přímo v zařízení. Zdarma a bez účtu."
           }
         }
       }
@@ -2616,7 +2616,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Colorizzazione delle immagini"
+            "value" : "Colorizzazione delle immagini"
           }
         },
         "nl" : {
@@ -2628,7 +2628,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Farvelægning af billeder"
+            "value" : "Farvelægning af billeder"
           }
         },
         "pl" : {
@@ -2681,7 +2681,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Удалить модель можно в любой момент"
+            "value" : "Удалить модель можно в любой момент"
           }
         },
         "sr-Latn" : {
@@ -2853,13 +2853,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratis, sin registro"
+            "value" : "Gratis, sin registro"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratuit, sans inscription"
+            "value" : "Gratuit, sans inscription"
           }
         },
         "kk" : {
@@ -2877,7 +2877,7 @@
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Besplatno, bez naloga"
+            "value" : "Besplatno, bez naloga"
           }
         },
         "uk" : {
@@ -2901,7 +2901,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratis, senza account"
+            "value" : "Gratis, senza account"
           }
         },
         "nl" : {
@@ -2913,19 +2913,19 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratis og uden konto"
+            "value" : "Gratis og uden konto"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bezpłatnie, bez konta"
+            "value" : "Bezpłatnie, bez konta"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zdarma a bez účtu"
+            "value" : "Zdarma a bez účtu"
           }
         }
       }
@@ -2936,91 +2936,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bring Farbe in jedes Schwarz-Weiß-Foto – in Sekunden."
+            "value" : "Bring Farbe in jedes Schwarz-Weiß-Foto – in Sekunden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bring color to any black-and-white photo in seconds."
+            "value" : "Bring color to any black-and-white photo in seconds"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añade color a cualquier foto en blanco y negro en segundos."
+            "value" : "Añade color a cualquier foto en blanco y negro en segundos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajoutez de la couleur à n’importe quelle photo en noir et blanc en quelques secondes."
+            "value" : "Ajoutez de la couleur à n’importe quelle photo en noir et blanc en quelques secondes"
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Кез келген ақ-қара суретке бірнеше секундта түс беріңіз."
+            "value" : "Кез келген ақ-қара суретке бірнеше секундта түс беріңіз"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Добавьте цвет любому чёрно-белому фото за считанные секунды."
+            "value" : "Добавьте цвет любому чёрно-белому фото за считанные секунды"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obojite bilo koju crno-belu fotografiju za nekoliko sekundi."
+            "value" : "Obojite bilo koju crno-belu fotografiju za nekoliko sekundi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Додайте колір будь-якому чорно-білому фото за лічені секунди."
+            "value" : "Додайте колір будь-якому чорно-білому фото за лічені секунди"
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Istalgan oq-qora fotosuratni soniyalar ichida rangli qiling."
+            "value" : "Istalgan oq-qora fotosuratni soniyalar ichida rangli qiling"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "几秒钟就能为任意黑白照片上色。"
+            "value" : "几秒钟就能为任意黑白照片上色"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dai colore a qualsiasi foto in bianco e nero in pochi secondi."
+            "value" : "Dai colore a qualsiasi foto in bianco e nero in pochi secondi"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geef elke zwart-witfoto kleur in enkele seconden."
+            "value" : "Geef elke zwart-witfoto kleur in enkele seconden"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Farvelæg ethvert sort-hvidt foto på få sekunder."
+            "value" : "Farvelæg ethvert sort-hvidt foto på få sekunder"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dodaj kolor dowolnemu czarno-białemu zdjęciu w kilka sekund."
+            "value" : "Dodaj kolor dowolnemu czarno-białemu zdjęciu w kilka sekund"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kolorizujte černobílé fotografie v řádu sekund."
+            "value" : "Kolorizujte černobílé fotografie v řádu sekund"
           }
         }
       }
@@ -3031,25 +3031,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "kostenlos | auf dem Gerät | Open Source"
+            "value" : "kostenlos | auf dem Gerät | Open Source"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "free | on device | open source"
+            "value" : "free | on device | open source"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "gratis | en el dispositivo | código abierto"
+            "value" : "gratis | en el dispositivo | código abierto"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "gratuit | sur l’appareil | open source"
+            "value" : "gratuit | sur l’appareil | open source"
           }
         },
         "kk" : {
@@ -3061,19 +3061,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "бесплатно | на устройстве | открытый код"
+            "value" : "бесплатно | на устройстве | открытый код"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "besplatno | na uređaju | otvoreni kod"
+            "value" : "besplatno | na uređaju | otvoreni kod"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "безкоштовно | на пристрої | відкритий код"
+            "value" : "безкоштовно | на пристрої | відкритий код"
           }
         },
         "uz" : {
@@ -3091,25 +3091,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "gratis | sul dispositivo | open source"
+            "value" : "gratis | sul dispositivo | open source"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "gratis | op je apparaat | open source"
+            "value" : "gratis | op je apparaat | open source"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "gratis | på enheden | open source"
+            "value" : "gratis | på enheden | open source"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "bezpłatnie | na urządzeniu | open source"
+            "value" : "bezpłatnie | na urządzeniu | open source"
           }
         },
         "cs" : {
@@ -3138,13 +3138,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada foto tarda entre 3 y 10 segundos"
+            "value" : "Cada foto tarda entre 3 y 10 segundos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chaque photo prend environ 3 à 10 secondes"
+            "value" : "Chaque photo prend environ 3 à 10 secondes"
           }
         },
         "kk" : {
@@ -3156,19 +3156,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Одно фото раскрашивается за 3–10 секунд"
+            "value" : "Одно фото раскрашивается за 3–10 секунд"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jedna fotografija traje oko 3–10 sekundi"
+            "value" : "Jedna fotografija traje oko 3–10 sekundi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Одне фото розфарбовується за 3–10 секунд"
+            "value" : "Одне фото розфарбовується за 3–10 секунд"
           }
         },
         "uz" : {
@@ -3186,7 +3186,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ogni foto richiede da 3 a 10 secondi"
+            "value" : "Ogni foto richiede da 3 a 10 secondi"
           }
         },
         "nl" : {
@@ -3204,7 +3204,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jedno zdjęcie zajmuje około 3–10 sekund"
+            "value" : "Jedno zdjęcie zajmuje około 3–10 sekund"
           }
         },
         "cs" : {
@@ -3227,19 +3227,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It looks like the model couldn’t add color. Models make mistakes, you can try another one."
+            "value" : "It looks like the model couldn’t add color. Models make mistakes. You can try another one."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Parece que el modelo no ha podido añadir color. Los modelos se equivocan, puedes probar con otro."
+            "value" : "Parece que el modelo no ha podido añadir color. Los modelos se equivocan, puedes probar con otro."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il semble que le modèle n’ait pas réussi à ajouter de la couleur. Les modèles font des erreurs, vous pouvez en essayer un autre."
+            "value" : "Il semble que le modèle n’ait pas réussi à ajouter de la couleur. Les modèles font des erreurs, vous pouvez en essayer un autre."
           }
         },
         "kk" : {
@@ -3251,7 +3251,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Кажется, у модели не получилось добавить цвет. Модели могут совершать ошибки, можете попробовать другую."
+            "value" : "Кажется, у модели не получилось добавить цвет. Модели могут совершать ошибки, можете попробовать другую."
           }
         },
         "sr-Latn" : {
@@ -3281,7 +3281,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sembra che il modello non sia riuscito ad aggiungere colore. I modelli sbagliano, puoi provarne un altro."
+            "value" : "Sembra che il modello non sia riuscito ad aggiungere colore. I modelli sbagliano, puoi provarne un altro."
           }
         },
         "nl" : {
@@ -3299,7 +3299,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wygląda na to, że model nie dodał koloru. Modele się mylą — możesz spróbować innego."
+            "value" : "Wygląda na to, że model nie dodał koloru. Modele się mylą — możesz spróbować innego."
           }
         },
         "cs" : {
@@ -3322,13 +3322,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It looks like the picture didn’t get any more colorful. Models make mistakes, you can try another one."
+            "value" : "It looks like the picture didn’t get any more colorful. Models make mistakes. You can try another one."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Parece que la imagen no ha ganado color. Los modelos se equivocan, puedes probar con otro."
+            "value" : "Parece que la imagen no ha ganado color. Los modelos se equivocan, puedes probar con otro."
           }
         },
         "fr" : {
@@ -3346,7 +3346,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выглядит, как будто картинка не стала насыщеннее. Модели могут совершать ошибки, можете попробовать другую."
+            "value" : "Выглядит как будто картинка не стала насыщеннее. Модели могут совершать ошибки, можете попробовать другую."
           }
         },
         "sr-Latn" : {
@@ -3394,7 +3394,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wygląda na to, że obraz nie stał się bardziej kolorowy. Modele się mylą — możesz spróbować innego."
+            "value" : "Wygląda na to, że obraz nie stał się bardziej kolorowy. Modele się mylą — możesz spróbować innego."
           }
         },
         "cs" : {
@@ -3678,19 +3678,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit Google Street View vergleichen"
+            "value" : "Mit Google Street View vergleichen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare with Google Street View"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comparar con Google Street View"
+            "value" : "Comparar con Google Street View"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comparer avec Google Street View"
+            "value" : "Comparer avec Google Street View"
           }
         },
         "kk" : {
@@ -3702,19 +3708,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сравнить с панорамами Google"
+            "value" : "Сравнить с панорамами Google"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uporedi sa Google Street View"
+            "value" : "Uporedi sa Google Street View"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Порівняти з панорамами Google"
+            "value" : "Порівняти з панорамами Google"
           }
         },
         "uz" : {
@@ -3732,25 +3738,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confronta con Google Street View"
+            "value" : "Confronta con Google Street View"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vergelijk met Google Street View"
+            "value" : "Vergelijk met Google Street View"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sammenlign med Google Street View"
+            "value" : "Sammenlign med Google Street View"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Porównaj ze Street View"
+            "value" : "Porównaj ze Street View"
           }
         },
         "cs" : {
@@ -3767,7 +3773,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nutze deine Kamera, um denselben Ort im Laufe der Zeit zu vergleichen"
+            "value" : "Nutze deine Kamera, um denselben Ort im Laufe der Zeit zu vergleichen"
           }
         },
         "en" : {
@@ -3779,13 +3785,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usa tu cámara para comparar el mismo lugar a lo largo del tiempo"
+            "value" : "Usa tu cámara para comparar el mismo lugar a lo largo del tiempo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilisez votre caméra pour comparer le même endroit au fil du temps"
+            "value" : "Utilisez votre caméra pour comparer le même endroit au fil du temps"
           }
         },
         "kk" : {
@@ -3797,19 +3803,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Используйте камеру, чтобы сравнить место спустя годы"
+            "value" : "Используйте камеру, чтобы сравнить место спустя годы"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koristite kameru da uporedite isto mesto tokom vremena"
+            "value" : "Koristite kameru da uporedite isto mesto tokom vremena"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Використовуйте камеру, щоб порівняти те саме місце з плином часу"
+            "value" : "Використовуйте камеру, щоб порівняти те саме місце з плином часу"
           }
         },
         "uz" : {
@@ -3827,19 +3833,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usa la fotocamera per confrontare lo stesso luogo nel tempo"
+            "value" : "Usa la fotocamera per confrontare lo stesso luogo nel tempo"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gebruik je camera om dezelfde plek door de tijd te vergelijken"
+            "value" : "Gebruik je camera om dezelfde plek door de tijd te vergelijken"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Brug dit kamera til at sammenligne det samme sted over tid"
+            "value" : "Brug dit kamera til at sammenligne det samme sted over tid"
           }
         },
         "pl" : {
@@ -3892,7 +3898,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сравните прошлое с настоящим"
+            "value" : "Сравните прошлое с настоящим"
           }
         },
         "sr-Latn" : {
@@ -3904,7 +3910,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Порівняйте минуле з сьогоденням"
+            "value" : "Порівняйте минуле з сьогоденням"
           }
         },
         "uz" : {
@@ -3963,7 +3969,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contactar al desarrollador"
+            "value" : "Contactar al desarrollador"
           }
         },
         "fr" : {
@@ -3981,7 +3987,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Связаться с разработчиком"
+            "value" : "Связаться с разработчиком"
           }
         },
         "sr-Latn" : {
@@ -3993,7 +3999,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Звʼязатися з розробником"
+            "value" : "Звʼязатися з розробником"
           }
         },
         "uz" : {
@@ -4046,19 +4052,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In die Zwischenablage kopieren"
+            "value" : "In die Zwischenablage kopieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy to clipboard"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copiar al portapapeles"
+            "value" : "Copiar al portapapeles"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copier dans le presse-papiers"
+            "value" : "Copier dans le presse-papiers"
           }
         },
         "kk" : {
@@ -4070,19 +4082,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скопировать в буфер обмена"
+            "value" : "Скопировать в буфер обмена"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kopiraj u privremenu memoriju"
+            "value" : "Kopiraj u privremenu memoriju"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скопіювати до буфера обміну"
+            "value" : "Скопіювати до буфера обміну"
           }
         },
         "uz" : {
@@ -4100,31 +4112,31 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copia negli appunti"
+            "value" : "Copia negli appunti"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kopieer naar klembord"
+            "value" : "Kopieer naar klembord"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kopier til udklipsholder"
+            "value" : "Kopier til udklipsholder"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skopiuj do schowka"
+            "value" : "Skopiuj do schowka"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kopírovat do schránky"
+            "value" : "Kopírovat do schránky"
           }
         }
       }
@@ -4207,13 +4219,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Od najstarszych"
+            "value" : "Od najstarszych"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Od nejstarších"
+            "value" : "Od nejstarších"
           }
         }
       }
@@ -4254,7 +4266,7 @@
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Od novijeg ka starijem"
+            "value" : "Od novijeg ka starijem"
           }
         },
         "uk" : {
@@ -4296,13 +4308,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Od najnowszych"
+            "value" : "Od najnowszych"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Od nejnovějších"
+            "value" : "Od nejnovějších"
           }
         }
       }
@@ -4316,25 +4328,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lebendige, natürliche Farben. Gut geeignet für die meisten Fotos."
+            "value" : "Lebendige, natürliche Farben. Gut geeignet für die meisten Fotos."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vivid, natural colors. Works well for most photos."
+            "value" : "Vivid, natural colors. Works well for most photos."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Colores vivos y naturales. Funciona bien con la mayoría de las fotos."
+            "value" : "Colores vivos y naturales. Funciona bien con la mayoría de las fotos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couleurs vives et naturelles. Fonctionne bien pour la plupart des photos."
+            "value" : "Couleurs vives et naturelles. Fonctionne bien pour la plupart des photos."
           }
         },
         "kk" : {
@@ -4346,19 +4358,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Яркие, естественные цвета. Хорошо подходит для большинства фото."
+            "value" : "Яркие, естественные цвета. Хорошо подходит для большинства фото."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Žive, prirodne boje. Dobro radi za većinu fotografija."
+            "value" : "Žive, prirodne boje. Dobro radi za većinu fotografija."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Яскраві, природні кольори. Добре підходить для більшості фото."
+            "value" : "Яскраві, природні кольори. Добре підходить для більшості фото."
           }
         },
         "uz" : {
@@ -4370,25 +4382,25 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "色彩鲜艳自然，适用于大多数照片。"
+            "value" : "色彩鲜艳自然，适用于大多数照片"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Colori vivaci e naturali. Funziona bene con la maggior parte delle foto."
+            "value" : "Colori vivaci e naturali. Funziona bene con la maggior parte delle foto."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Levendige, natuurlijke kleuren. Werkt goed voor de meeste foto's."
+            "value" : "Levendige, natuurlijke kleuren. Werkt goed voor de meeste foto's."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Levende, naturlige farver. Fungerer godt til de fleste fotos."
+            "value" : "Levende, naturlige farver. Fungerer godt til de fleste fotos."
           }
         },
         "pl" : {
@@ -4423,7 +4435,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Par défaut"
+            "value" : "Par défaut"
           }
         },
         "kk" : {
@@ -4435,7 +4447,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "По умолчанию"
+            "value" : "По умолчанию"
           }
         },
         "sr-Latn" : {
@@ -4447,7 +4459,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "За замовчуванням"
+            "value" : "За замовчуванням"
           }
         },
         "uz" : {
@@ -4693,7 +4705,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tomt indtil videre"
+            "value" : "Tomt indtil videre"
           }
         },
         "de" : {
@@ -4702,22 +4714,28 @@
             "value" : "Vorerst leer"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empty for now"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vacío por ahora"
+            "value" : "Vacío por ahora"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vide pour l’instant"
+            "value" : "Vide pour l’instant"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vuoto per ora"
+            "value" : "Vuoto per ora"
           }
         },
         "kk" : {
@@ -4735,7 +4753,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na razie pusto"
+            "value" : "Na razie pusto"
           }
         },
         "ru" : {
@@ -4747,7 +4765,7 @@
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Za sada prazno"
+            "value" : "Za sada prazno"
           }
         },
         "uk" : {
@@ -5103,13 +5121,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aan de slag"
+            "value" : "Aan de slag"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kom i gang"
+            "value" : "Kom i gang"
           }
         },
         "pl" : {
@@ -5135,10 +5153,16 @@
             "value" : "Einstellungen öffnen"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to Settings"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ir a Ajustes"
+            "value" : "Ir a Ajustes"
           }
         },
         "fr" : {
@@ -5310,85 +5334,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Google Street View ist für diesen Standort nicht verfügbar."
+            "value" : "Google Street View ist für diesen Standort nicht verfügbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google Street View is not available for this location"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Google Street View no está disponible para esta ubicación."
+            "value" : "Google Street View no está disponible para esta ubicación"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Google Street View n’est pas disponible pour ce lieu."
+            "value" : "Google Street View n’est pas disponible pour ce lieu"
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Google Street View бұл орын үшін қолжетімсіз."
+            "value" : "Google Street View бұл орын үшін қолжетімсіз"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Панорамы Google недоступны для этого места."
+            "value" : "Панорамы Google недоступны для этого места"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Google Street View nije dostupan za ovu lokaciju."
+            "value" : "Google Street View nije dostupan za ovu lokaciju"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Панорами Google недоступні для цього місця."
+            "value" : "Панорами Google недоступні для цього місця"
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Google Street View bu joy uchun mavjud emas."
+            "value" : "Google Street View bu joy uchun mavjud emas"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此地点没有Google街景。"
+            "value" : "此地点没有Google街景"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Google Street View non è disponibile per questo luogo."
+            "value" : "Google Street View non è disponibile per questo luogo"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Google Street View is niet beschikbaar voor deze locatie."
+            "value" : "Google Street View is niet beschikbaar voor deze locatie"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Google Street View er ikke tilgængelig for denne lokalitet."
+            "value" : "Google Street View er ikke tilgængelig for denne lokalitet"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Google Street View jest niedostępny w tym miejscu."
+            "value" : "Google Street View jest niedostępny w tym miejscu"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Google Street View není pro toto místo k dispozici."
+            "value" : "Google Street View není pro toto místo k dispozici"
           }
         }
       }
@@ -5494,13 +5524,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selector de degradado"
+            "value" : "Selector de degradado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sélecteur de dégradé"
+            "value" : "Sélecteur de dégradé"
           }
         },
         "kk" : {
@@ -5542,7 +5572,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selettore del gradiente"
+            "value" : "Selettore del gradiente"
           }
         },
         "nl" : {
@@ -5577,19 +5607,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mehrere Bilder, die nahe beieinander liegen. Öffnet beim Antippen eine vollständige Liste"
+            "value" : "Mehrere Bilder, die nahe beieinander liegen. Öffnet beim Antippen eine vollständige Liste"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Several images that are close to each other. Opens a full list when tapped"
+            "value" : "Several images that are close to each other. Opens a full list when tapped"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Varias imágenes que están cerca unas de otras. Abre una lista completa al tocar"
+            "value" : "Varias imágenes que están cerca unas de otras. Abre una lista completa al tocar"
           }
         },
         "fr" : {
@@ -5607,19 +5637,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Несколько изображений, которые находятся рядом. По касанию откроется список"
+            "value" : "Несколько изображений, которые находятся рядом. По касанию откроется список"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nekoliko slika koje se nalaze blizu jedna druge. Otvara punu listu kada se dodirne"
+            "value" : "Nekoliko slika koje se nalaze blizu jedna druge. Otvara punu listu kada se dodirne"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Декілька зображень, які знаходяться поруч. Відкриває повний список при дотику"
+            "value" : "Декілька зображень, які знаходяться поруч. Відкриває повний список при дотику"
           }
         },
         "uz" : {
@@ -5637,25 +5667,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diverse immagini vicine tra loro. Toccandole si apre l’elenco completo"
+            "value" : "Diverse immagini vicine tra loro. Toccandole si apre l’elenco completo"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meerdere afbeeldingen die dicht bij elkaar liggen. Opent een volledige lijst als je erop tikt"
+            "value" : "Meerdere afbeeldingen die dicht bij elkaar liggen. Opent een volledige lijst als je erop tikt"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flere billeder tæt på hinanden. Åbner hele listen ved tryk"
+            "value" : "Flere billeder tæt på hinanden. Åbner hele listen ved tryk"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kilka obrazów blisko siebie. Po stuknięciu otwiera pełną listę"
+            "value" : "Kilka obrazów blisko siebie. Po stuknięciu otwiera pełną listę"
           }
         },
         "cs" : {
@@ -5678,13 +5708,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Group of images"
+            "value" : "Group of images"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grupo de imágenes"
+            "value" : "Grupo de imágenes"
           }
         },
         "fr" : {
@@ -5732,7 +5762,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gruppo di immagini"
+            "value" : "Gruppo di immagini"
           }
         },
         "nl" : {
@@ -5856,25 +5886,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geschichte auf einer Karte"
+            "value" : "Geschichte auf einer Karte"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "History on a map"
+            "value" : "History on a map"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Historia en un mapa"
+            "value" : "Historia en un mapa"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Histoire sur une carte"
+            "value" : "Histoire sur une carte"
           }
         },
         "kk" : {
@@ -5886,19 +5916,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "История на карте"
+            "value" : "История на карте"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Istorija na mapi"
+            "value" : "Istorija na mapi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Історія на карті"
+            "value" : "Історія на карті"
           }
         },
         "uz" : {
@@ -5916,31 +5946,31 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La storia su una mappa"
+            "value" : "La storia su una mappa"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geschiedenis op de kaart"
+            "value" : "Geschiedenis op de kaart"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Historie på et kort"
+            "value" : "Historie på et kort"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Historia na mapie"
+            "value" : "Historia na mapie"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Historie na mapě"
+            "value" : "Historie na mapě"
           }
         }
       }
@@ -5981,7 +6011,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Просматривайте старые фотографии и картины мест на карте"
+            "value" : "Просматривайте старые фотографии и картины мест на карте"
           }
         },
         "sr-Latn" : {
@@ -6023,19 +6053,19 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se gamle fotos og malerier af steder på kortet"
+            "value" : "Se gamle fotos og malerier af steder på kortet"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przeglądaj na mapie dawne zdjęcia i obrazy miejsc"
+            "value" : "Przeglądaj na mapie dawne zdjęcia i obrazy miejsc"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na mapě si můžete prohlížet staré fotografie a obrazy míst"
+            "value" : "Na mapě si můžete prohlížet staré fotografie a obrazy míst"
           }
         }
       }
@@ -6046,25 +6076,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geschichte in deiner Nähe"
+            "value" : "Geschichte in deiner Nähe"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "History near you"
+            "value" : "History near you"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Historia cerca de ti"
+            "value" : "Historia cerca de ti"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’histoire près de chez vous"
+            "value" : "L’histoire près de chez vous"
           }
         },
         "kk" : {
@@ -6076,19 +6106,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "История вокруг вас"
+            "value" : "История вокруг вас"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Istorija u vašoj blizini"
+            "value" : "Istorija u vašoj blizini"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Історія поруч із вами"
+            "value" : "Історія поруч із вами"
           }
         },
         "uz" : {
@@ -6106,19 +6136,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La storia vicino a te"
+            "value" : "La storia vicino a te"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geschiedenis in de buurt"
+            "value" : "Geschiedenis in de buurt"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Historie i nærheden"
+            "value" : "Historie i nærheden"
           }
         },
         "pl" : {
@@ -6130,7 +6160,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Historie ve vašem okolí"
+            "value" : "Historie ve vašem okolí"
           }
         }
       }
@@ -6147,7 +6177,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Colorización de imágenes"
+            "value" : "Colorización de imágenes"
           }
         },
         "fr" : {
@@ -6195,7 +6225,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Colorizzazione delle immagini"
+            "value" : "Colorizzazione delle immagini"
           }
         },
         "nl" : {
@@ -6207,7 +6237,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Farvelægning af billeder"
+            "value" : "Farvelægning af billeder"
           }
         },
         "pl" : {
@@ -6302,7 +6332,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kan lave en samling af dine mest spektakulære øjeblikke og steder"
+            "value" : "Du kan lave en samling af dine mest spektakulære øjeblikke og steder"
           }
         },
         "pl" : {
@@ -6515,19 +6545,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erstellt von "
+            "value" : "Erstellt von "
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Made by "
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hecho por "
+            "value" : "Hecho por "
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Créé par "
+            "value" : "Créé par "
           }
         },
         "kk" : {
@@ -6545,7 +6581,7 @@
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Od "
+            "value" : "Od "
           }
         },
         "uk" : {
@@ -6569,19 +6605,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Realizzata da "
+            "value" : "Realizzata da "
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gemaakt door "
+            "value" : "Gemaakt door "
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lavet af "
+            "value" : "Lavet af "
           }
         },
         "pl" : {
@@ -6806,7 +6842,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune trace pour l’instant"
+            "value" : "Aucune trace pour l’instant"
           }
         },
         "it" : {
@@ -6830,7 +6866,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na razie brak śladów"
+            "value" : "Na razie brak śladów"
           }
         },
         "ru" : {
@@ -6895,7 +6931,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rien trouvé pour l’instant"
+            "value" : "Rien trouvé pour l’instant"
           }
         },
         "it" : {
@@ -6919,7 +6955,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na razie nic nie znaleziono"
+            "value" : "Na razie nic nie znaleziono"
           }
         },
         "ru" : {
@@ -6960,37 +6996,43 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Z této doby tu nic není"
+            "value" : "Z této doby tu nic není"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Intet fra denne periode"
+            "value" : "Intet fra denne periode"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nichts aus dieser Zeit"
+            "value" : "Nichts aus dieser Zeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing from this time"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nada de esta época"
+            "value" : "Nada de esta época"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rien de cette époque"
+            "value" : "Rien de cette époque"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Niente di quest’epoca"
+            "value" : "Niente di quest’epoca"
           }
         },
         "kk" : {
@@ -7002,31 +7044,31 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Niets uit deze tijd"
+            "value" : "Niets uit deze tijd"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nic z tego okresu"
+            "value" : "Nic z tego okresu"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Из этого времени ничего нет"
+            "value" : "Из этого времени ничего нет"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ništa iz tog perioda"
+            "value" : "Ništa iz tog perioda"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "З цього часу нічого немає"
+            "value" : "З цього часу нічого немає"
           }
         },
         "uz" : {
@@ -7061,7 +7103,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rien ici pour l’instant"
+            "value" : "Rien ici pour l’instant"
           }
         },
         "kk" : {
@@ -7138,31 +7180,37 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nic v dohledu"
+            "value" : "Nic v dohledu"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Intet i sigte"
+            "value" : "Intet i sigte"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nichts in Sicht"
+            "value" : "Nichts in Sicht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing in sight"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nada a la vista"
+            "value" : "Nada a la vista"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rien en vue"
+            "value" : "Rien en vue"
           }
         },
         "it" : {
@@ -7186,7 +7234,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nic na horyzoncie"
+            "value" : "Nic na horyzoncie"
           }
         },
         "ru" : {
@@ -7198,7 +7246,7 @@
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ništa na vidiku"
+            "value" : "Ništa na vidiku"
           }
         },
         "uk" : {
@@ -7251,13 +7299,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rien à afficher pour l’instant"
+            "value" : "Rien à afficher pour l’instant"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ancora niente da mostrare"
+            "value" : "Ancora niente da mostrare"
           }
         },
         "kk" : {
@@ -7275,7 +7323,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na razie nie ma nic do pokazania"
+            "value" : "Na razie nie ma nic do pokazania"
           }
         },
         "ru" : {
@@ -7494,19 +7542,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auf der Karte"
+            "value" : "Auf der Karte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the map"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En el mapa"
+            "value" : "En el mapa"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sur la carte"
+            "value" : "Sur la carte"
           }
         },
         "kk" : {
@@ -7518,19 +7572,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На карте"
+            "value" : "На карте"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na karti"
+            "value" : "Na karti"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На карті"
+            "value" : "На карті"
           }
         },
         "uz" : {
@@ -7548,31 +7602,31 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sulla mappa"
+            "value" : "Sulla mappa"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Op de kaart"
+            "value" : "Op de kaart"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "På kortet"
+            "value" : "På kortet"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na mapie"
+            "value" : "Na mapie"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na mapě"
+            "value" : "Na mapě"
           }
         }
       }
@@ -7613,7 +7667,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У всего есть локация и дата. Дате соответствует цвет"
+            "value" : "У всего есть локация и дата. Дате соответствует цвет"
           }
         },
         "sr-Latn" : {
@@ -7643,13 +7697,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ogni immagine ha una posizione e una data. A ogni data corrisponde un colore"
+            "value" : "Ogni immagine ha una posizione e una data. A ogni data corrisponde un colore"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elke afbeelding heeft een locatie en een datum. Bij elke datum hoort een kleur"
+            "value" : "Elke afbeelding heeft een locatie en een datum. Bij elke datum hoort een kleur"
           }
         },
         "da" : {
@@ -7678,25 +7732,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind benötigt deinen Standort, um Fotos und Gemälde in deiner Nähe anzuzeigen. Ohne diese Berechtigung kannst du die App trotzdem nutzen"
+            "value" : "Rewind benötigt deinen Standort, um Fotos und Gemälde in deiner Nähe anzuzeigen. Ohne diese Berechtigung kannst du die App trotzdem nutzen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind needs your location to show photos and paintings near you. Without it you can still use the app"
+            "value" : "Rewind needs your location to show photos and paintings near you. Without it you can still use the app"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind necesita tu ubicación para mostrar fotos y pinturas cerca de ti. Sin ella aún puedes usar la app"
+            "value" : "Rewind necesita tu ubicación para mostrar fotos y pinturas cerca de ti. Sin ella aún puedes usar la app"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind a besoin de votre position pour afficher les photos et peintures près de vous. Sans cela, vous pouvez quand même utiliser l’app"
+            "value" : "Rewind a besoin de votre position pour afficher les photos et peintures près de vous. Sans cela, vous pouvez quand même utiliser l’app"
           }
         },
         "kk" : {
@@ -7708,19 +7762,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind нужна ваша локация чтобы показывать фотографии и картины рядом. Без этого доступа приложение тоже можно использовать"
+            "value" : "Rewind нужна ваша локация, чтобы показывать фотографии и картины рядом. Без этого доступа приложение тоже можно использовать"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind treba vašu lokaciju da bi prikazivao fotografije i slike u vašoj blizini. Bez toga i dalje možete koristiti aplikaciju"
+            "value" : "Rewind treba vašu lokaciju da bi prikazivao fotografije i slike u vašoj blizini. Bez toga i dalje možete koristiti aplikaciju"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind потребує вашу локацію, щоб показувати фотографії та картини поблизу. Без цього доступу застосунок теж можна використовувати"
+            "value" : "Rewind потребує вашу локацію, щоб показувати фотографії та картини поблизу. Без цього доступу застосунок теж можна використовувати"
           }
         },
         "uz" : {
@@ -7738,31 +7792,31 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind ha bisogno della tua posizione per mostrarti foto e dipinti vicino a te. Senza di essa puoi comunque usare l’app"
+            "value" : "Rewind ha bisogno della tua posizione per mostrarti foto e dipinti vicino a te. Senza di essa puoi comunque usare l’app"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind heeft je locatie nodig om foto's en schilderijen bij je in de buurt te laten zien. Zonder locatie kun je de app ook gebruiken"
+            "value" : "Rewind heeft je locatie nodig om foto's en schilderijen bij je in de buurt te laten zien. Zonder locatie kun je de app ook gebruiken"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind skal bruge din lokalitet for at vise fotos og malerier i nærheden af dig. Uden den kan du stadig bruge appen"
+            "value" : "Rewind skal bruge din lokalitet for at vise fotos og malerier i nærheden af dig. Uden den kan du stadig bruge appen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind potrzebuje Twojej lokalizacji, aby pokazywać zdjęcia i obrazy w pobliżu. Bez niej też możesz korzystać z aplikacji"
+            "value" : "Rewind potrzebuje Twojej lokalizacji, aby pokazywać zdjęcia i obrazy w pobliżu. Bez niej też możesz korzystać z aplikacji"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind potřebuje vaši polohu, aby vám mohl ukazovat fotografie a obrazy v okolí. I bez ní můžete aplikaci používat"
+            "value" : "Rewind potřebuje vaši polohu, aby vám mohl ukazovat fotografie a obrazy v okolí. I bez ní můžete aplikaci používat"
           }
         }
       }
@@ -7773,91 +7827,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind verwendet die PastVu-API, um alle historischen Fotos, Gemälde und die zugehörigen Daten abzurufen."
+            "value" : "Rewind verwendet die PastVu-API, um alle historischen Fotos, Gemälde und die zugehörigen Daten abzurufen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind uses the PastVu API to obtain all historical photos, paintings, and their associated data."
+            "value" : "Rewind uses the PastVu API to obtain all historical photos, paintings, and their associated data"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind utiliza la API de PastVu para obtener todas las fotos históricas, pinturas y sus datos asociados."
+            "value" : "Rewind utiliza la API de PastVu para obtener todas las fotos históricas, pinturas y sus datos asociados"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind utilise l’API PastVu pour obtenir toutes les photos historiques, peintures et leurs données associées."
+            "value" : "Rewind utilise l’API PastVu pour obtenir toutes les photos historiques, peintures et leurs données associées"
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind барлық тарихи фотосуреттерді, картиналарды және олармен байланысты деректерді алу үшін PastVu API пайдаланады."
+            "value" : "Rewind барлық тарихи фотосуреттерді, картиналарды және олармен байланысты деректерді алу үшін PastVu API пайдаланады"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind использует PastVu API для получения всех исторических фотографий, картин и данных о них"
+            "value" : "Rewind использует PastVu API для получения всех исторических фотографий, картин и данных о них"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind koristi PastVu API za dobijanje svih istorijskih fotografija, slika i njihovih pratećih podataka."
+            "value" : "Rewind koristi PastVu API za dobijanje svih istorijskih fotografija, slika i njihovih pratećih podataka"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind використовує PastVu API для отримання всіх історичних фотографій, картин та повʼязаних з ними даних."
+            "value" : "Rewind використовує PastVu API для отримання всіх історичних фотографій, картин та повʼязаних з ними даних"
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind barcha tarixiy fotosuratlar, rasmlar va ular bilan bogʻliq maʼlumotlarni olish uchun PastVu API dan foydalanadi."
+            "value" : "Rewind barcha tarixiy fotosuratlar, rasmlar va ular bilan bogʻliq maʼlumotlarni olish uchun PastVu API dan foydalanadi"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind使用PastVu API获取所有历史照片、画作及相关数据。"
+            "value" : "Rewind使用PastVu API获取所有历史照片、画作及相关数据"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind usa l’API di PastVu per ottenere tutte le foto storiche, i dipinti e i dati associati."
+            "value" : "Rewind usa l’API di PastVu per ottenere tutte le foto storiche, i dipinti e i dati associati"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind gebruikt de PastVu-API om alle historische foto's, schilderijen en bijbehorende gegevens op te halen."
+            "value" : "Rewind gebruikt de PastVu-API om alle historische foto's, schilderijen en bijbehorende gegevens op te halen"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind bruger PastVu-API’et til at hente alle historiske fotos, malerier og tilhørende data."
+            "value" : "Rewind bruger PastVu-API’et til at hente alle historiske fotos, malerier og tilhørende data"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind korzysta z API PastVu, aby pozyskiwać wszystkie historyczne zdjęcia, obrazy i powiązane z nimi dane."
+            "value" : "Rewind korzysta z API PastVu, aby pozyskiwać wszystkie historyczne zdjęcia, obrazy i powiązane z nimi dane"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind získává všechny historické fotografie, obrazy a související data přes API PastVu."
+            "value" : "Rewind získává všechny historické fotografie, obrazy a související data přes API PastVu"
           }
         }
       }
@@ -7868,19 +7922,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Große Cluster-Vorschauen durch Antippen öffnen"
+            "value" : "Große Cluster-Vorschauen durch Antippen öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open big cluster previews on tap"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir vistas previas de clústeres grandes al tocar"
+            "value" : "Abrir vistas previas de clústeres grandes al tocar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrir les grands aperçus de cluster au toucher"
+            "value" : "Ouvrir les grands aperçus de cluster au toucher"
           }
         },
         "kk" : {
@@ -7892,7 +7952,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Открывать превью больших кластеров по тапу"
+            "value" : "Открывать превью больших кластеров по тапу"
           }
         },
         "sr-Latn" : {
@@ -7922,25 +7982,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri le anteprime grandi dei cluster al tocco"
+            "value" : "Apri le anteprime grandi dei cluster al tocco"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grote voorvertoning openen bij tikken op een cluster"
+            "value" : "Grote voorvertoning openen bij tikken op een cluster"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbn store forhåndsvisninger af klynger ved tryk"
+            "value" : "Åbn store forhåndsvisninger af klynger ved tryk"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwieraj duże podglądy klastrów po stuknięciu"
+            "value" : "Otwieraj duże podglądy klastrów po stuknięciu"
           }
         },
         "cs" : {
@@ -8141,13 +8201,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reglas de PastVu"
+            "value" : "Reglas de PastVu"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Règles de PastVu"
+            "value" : "Règles de PastVu"
           }
         },
         "kk" : {
@@ -8189,7 +8249,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Regole di PastVu"
+            "value" : "Regole di PastVu"
           }
         },
         "nl" : {
@@ -8515,7 +8575,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Метки на карте"
+            "value" : "Метки на карте"
           }
         },
         "sr-Latn" : {
@@ -8527,7 +8587,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Мітки на карті"
+            "value" : "Мітки на карті"
           }
         },
         "uz" : {
@@ -8586,7 +8646,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Por favor, inténtelo de nuevo más tarde"
+            "value" : "Por favor, inténtelo de nuevo más tarde"
           }
         },
         "fr" : {
@@ -8859,13 +8919,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind usa la API de PastVu para obtener fotos y pinturas"
+            "value" : "Rewind usa la API de PastVu para obtener fotos y pinturas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind utilise l’API PastVu pour obtenir des photos et des peintures"
+            "value" : "Rewind utilise l’API PastVu pour obtenir des photos et des peintures"
           }
         },
         "kk" : {
@@ -8877,19 +8937,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind использует PastVu API для получения фотографий и картин"
+            "value" : "Rewind использует PastVu API для получения фотографий и картин"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind koristi PastVu API za preuzimanje fotografija i slika"
+            "value" : "Rewind koristi PastVu API za preuzimanje fotografija i slika"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind використовує PastVu API для отримання фотографій та картин"
+            "value" : "Rewind використовує PastVu API для отримання фотографій та картин"
           }
         },
         "uz" : {
@@ -8907,7 +8967,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind usa l’API di PastVu per ottenere foto e dipinti"
+            "value" : "Rewind usa l’API di PastVu per ottenere foto e dipinti"
           }
         },
         "nl" : {
@@ -8919,7 +8979,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind bruger PastVu-API’et til at hente fotos og malerier"
+            "value" : "Rewind bruger PastVu-API’et til at hente fotos og malerier"
           }
         },
         "pl" : {
@@ -8931,7 +8991,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rewind získává fotografie a obrazy přes API PastVu"
+            "value" : "Rewind získává fotografie a obrazy přes API PastVu"
           }
         }
       }
@@ -9120,19 +9180,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Fotos gesichert"
+            "value" : "In Fotos gesichert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved to Photos"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guardado en Fotos"
+            "value" : "Guardado en Fotos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enregistré dans Photos"
+            "value" : "Enregistré dans Photos"
           }
         },
         "kk" : {
@@ -9144,19 +9210,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сохранено в Фото"
+            "value" : "Сохранено в Фото"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sačuvano u Fotografije"
+            "value" : "Sačuvano u Fotografije"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Збережено у Фото"
+            "value" : "Збережено у Фото"
           }
         },
         "uz" : {
@@ -9174,19 +9240,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Immagine salvata in Foto"
+            "value" : "Immagine salvata in Foto"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewaard in Foto's"
+            "value" : "Bewaard in Foto's"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gemt i Fotos"
+            "value" : "Gemt i Fotos"
           }
         },
         "pl" : {
@@ -9198,7 +9264,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uloženo do Fotek"
+            "value" : "Uloženo do Fotek"
           }
         }
       }
@@ -9390,6 +9456,12 @@
             "value" : "Standort suchen"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for location"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9453,7 +9525,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Søg efter et sted"
+            "value" : "Søg efter et sted"
           }
         },
         "pl" : {
@@ -9476,19 +9548,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle eine Karten-App zum Finden der Route"
+            "value" : "Wähle eine Karten-App zum Finden der Route"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecciona la app de mapas para buscar la ruta"
+            "value" : "Selecciona la app de mapas para buscar la ruta"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sélectionnez l’app de cartes pour trouver l’itinéraire"
+            "value" : "Sélectionnez l’app de cartes pour trouver l’itinéraire"
           }
         },
         "kk" : {
@@ -9500,19 +9572,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите приложение для построения маршрута"
+            "value" : "Выберите приложение для построения маршрута"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Izaberite aplikaciju za pronalaženje rute"
+            "value" : "Izaberite aplikaciju za pronalaženje rute"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виберіть застосунок для прокладання маршруту"
+            "value" : "Виберіть застосунок для прокладання маршруту"
           }
         },
         "uz" : {
@@ -9530,7 +9602,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scegli l’app di mappe per le indicazioni"
+            "value" : "Scegli l’app di mappe per le indicazioni"
           }
         },
         "nl" : {
@@ -9542,19 +9614,19 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vælg en kortapp til at finde ruten"
+            "value" : "Vælg en kortapp til at finde ruten"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wybierz aplikację do wyznaczenia trasy"
+            "value" : "Wybierz aplikację do wyznaczenia trasy"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyberte aplikaci pro nalezení trasy"
+            "value" : "Vyberte aplikaci pro nalezení trasy"
           }
         }
       }
@@ -9743,19 +9815,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auf Karte anzeigen"
+            "value" : "Auf Karte anzeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show on map"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostrar en el mapa"
+            "value" : "Mostrar en el mapa"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afficher sur la carte"
+            "value" : "Afficher sur la carte"
           }
         },
         "kk" : {
@@ -9767,19 +9845,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показать на карте"
+            "value" : "Показать на карте"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prikaži na karti"
+            "value" : "Prikaži na karti"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показати на карті"
+            "value" : "Показати на карті"
           }
         },
         "uz" : {
@@ -9797,31 +9875,31 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostra sulla mappa"
+            "value" : "Mostra sulla mappa"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toon op de kaart"
+            "value" : "Toon op de kaart"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vis på kort"
+            "value" : "Vis på kort"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pokaż na mapie"
+            "value" : "Pokaż na mapie"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zobrazit na mapě"
+            "value" : "Zobrazit na mapě"
           }
         }
       }
@@ -10111,13 +10189,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muestra la dirección. Puedes ver los detalles de la imagen al tocarla"
+            "value" : "Muestra la dirección. Puedes ver los detalles de la imagen al tocarla"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indique la direction. Vous pouvez voir les détails de l’image en appuyant dessus"
+            "value" : "Indique la direction. Vous pouvez voir les détails de l’image en appuyant dessus"
           }
         },
         "kk" : {
@@ -10129,7 +10207,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показывает направление. По касанию открывает детали изображения"
+            "value" : "Показывает направление. По касанию открывает детали изображения"
           }
         },
         "sr-Latn" : {
@@ -10159,19 +10237,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indica la direzione. Tocca per vedere i dettagli dell’immagine"
+            "value" : "Indica la direzione. Tocca per vedere i dettagli dell’immagine"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toont de richting. Tik erop om de details van de afbeelding te bekijken"
+            "value" : "Toont de richting. Tik erop om de details van de afbeelding te bekijken"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Viser retningen. Åbner oplysninger om billedet ved tryk"
+            "value" : "Viser retningen. Åbner oplysninger om billedet ved tryk"
           }
         },
         "pl" : {
@@ -10289,19 +10367,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bei der Suche ist ein Fehler aufgetreten"
+            "value" : "Bei der Suche ist ein Fehler aufgetreten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something went wrong during the search"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Algo salió mal durante la búsqueda"
+            "value" : "Algo salió mal durante la búsqueda"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un problème est survenu lors de la recherche"
+            "value" : "Un problème est survenu lors de la recherche"
           }
         },
         "kk" : {
@@ -10313,19 +10397,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Что-то пошло не так во время поиска"
+            "value" : "Что-то пошло не так во время поиска"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nešto je pošlo po zlu tokom pretrage"
+            "value" : "Nešto je pošlo po zlu tokom pretrage"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Щось пішло не так під час пошуку"
+            "value" : "Щось пішло не так під час пошуку"
           }
         },
         "uz" : {
@@ -10343,31 +10427,31 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si è verificato un problema durante la ricerca"
+            "value" : "Si è verificato un problema durante la ricerca"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Er is iets misgegaan bij het zoeken"
+            "value" : "Er is iets misgegaan bij het zoeken"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der gik noget galt under søgningen"
+            "value" : "Der gik noget galt under søgningen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Coś poszło nie tak podczas wyszukiwania"
+            "value" : "Coś poszło nie tak podczas wyszukiwania"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Při hledání došlo k chybě"
+            "value" : "Při hledání došlo k chybě"
           }
         }
       }
@@ -10562,7 +10646,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escribe para buscar"
+            "value" : "Escribe para buscar"
           }
         },
         "fr" : {
@@ -10610,13 +10694,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inizia a scrivere"
+            "value" : "Inizia a scrivere"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Begin met typen"
+            "value" : "Begin met typen"
           }
         },
         "da" : {
@@ -10651,7 +10735,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Error de Street View"
+            "value" : "Error de Street View"
           }
         },
         "fr" : {
@@ -10699,7 +10783,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Errore di Street View"
+            "value" : "Errore di Street View"
           }
         },
         "nl" : {
@@ -10734,7 +10818,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schau dir an, wie der Ort heute aussieht – mit Google Street View"
+            "value" : "Schau dir an, wie der Ort heute aussieht – mit Google Street View"
           }
         },
         "en" : {
@@ -10746,13 +10830,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vea cómo se ve el lugar hoy con Google Street View"
+            "value" : "Vea cómo se ve el lugar hoy con Google Street View"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Découvrez à quoi ressemble le lieu aujourd’hui grâce à Google Street View"
+            "value" : "Découvrez à quoi ressemble le lieu aujourd’hui grâce à Google Street View"
           }
         },
         "kk" : {
@@ -10764,7 +10848,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Посмотрите, как место выглядит сейчас, с помощью Google Street View"
+            "value" : "Посмотрите, как место выглядит сейчас, с помощью Google Street View"
           }
         },
         "sr-Latn" : {
@@ -10776,7 +10860,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подивіться, як місце виглядає сьогодні, за допомогою Google Street View"
+            "value" : "Подивіться, як місце виглядає сьогодні, за допомогою Google Street View"
           }
         },
         "uz" : {
@@ -10794,7 +10878,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scopri com’è il luogo oggi con Google Street View"
+            "value" : "Scopri com’è il luogo oggi con Google Street View"
           }
         },
         "nl" : {
@@ -10806,13 +10890,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se, hvordan stedet ser ud i dag, med Google Street View"
+            "value" : "Se, hvordan stedet ser ud i dag, med Google Street View"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sprawdź, jak miejsce wygląda dziś, dzięki Google Street View"
+            "value" : "Sprawdź, jak miejsce wygląda dziś, dzięki Google Street View"
           }
         },
         "cs" : {
@@ -10924,19 +11008,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die App hat keinen Zugriff auf deinen Standort"
+            "value" : "Die App hat keinen Zugriff auf deinen Standort"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app has no access to your location"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La app no tiene acceso a tu ubicación"
+            "value" : "La app no tiene acceso a tu ubicación"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’app n’a pas accès à votre position"
+            "value" : "L’app n’a pas accès à votre position"
           }
         },
         "kk" : {
@@ -10948,7 +11038,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У приложения нет доступа к геолокации"
+            "value" : "У приложения нет доступа к геолокации"
           }
         },
         "sr-Latn" : {
@@ -10960,7 +11050,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Застосунок не має доступу до вашої геолокації"
+            "value" : "Застосунок не має доступу до вашої геолокації"
           }
         },
         "uz" : {
@@ -10978,25 +11068,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’app non ha accesso alla tua posizione"
+            "value" : "L’app non ha accesso alla tua posizione"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De app heeft geen toegang tot je locatie"
+            "value" : "De app heeft geen toegang tot je locatie"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appen har ikke adgang til din lokalitet"
+            "value" : "Appen har ikke adgang til din lokalitet"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikacja nie ma dostępu do Twojej lokalizacji"
+            "value" : "Aplikacja nie ma dostępu do Twojej lokalizacji"
           }
         },
         "cs" : {
@@ -11013,19 +11103,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese App wäre ohne PastVu nicht möglich"
+            "value" : "Diese App wäre ohne PastVu nicht möglich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This app would not be possible without PastVu"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta aplicación no sería posible sin PastVu"
+            "value" : "Esta aplicación no sería posible sin PastVu"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette application n’aurait pas été possible sans PastVu"
+            "value" : "Cette application n’aurait pas été possible sans PastVu"
           }
         },
         "kk" : {
@@ -11037,19 +11133,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Это приложение было бы невозможно без PastVu"
+            "value" : "Это приложение было бы невозможно без PastVu"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ova aplikacija ne bi bila moguća bez PastVu"
+            "value" : "Ova aplikacija ne bi bila moguća bez PastVu"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Цей додаток був би неможливий без PastVu"
+            "value" : "Цей додаток був би неможливий без PastVu"
           }
         },
         "uz" : {
@@ -11067,31 +11163,31 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questa app non esisterebbe senza PastVu"
+            "value" : "Questa app non esisterebbe senza PastVu"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deze app zou niet bestaan zonder PastVu"
+            "value" : "Deze app zou niet bestaan zonder PastVu"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Denne app ville ikke findes uden PastVu"
+            "value" : "Denne app ville ikke findes uden PastVu"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta aplikacja nie powstałaby bez PastVu"
+            "value" : "Ta aplikacja nie powstałaby bez PastVu"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bez PastVu by tato aplikace nemohla vzniknout"
+            "value" : "Bez PastVu by tato aplikace nemohla vzniknout"
           }
         }
       }
@@ -11280,25 +11376,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beschreibungen in einer Fremdsprache können mit einem Fingertipp in deine Sprache übersetzt werden"
+            "value" : "Beschreibungen in einer Fremdsprache können mit einem Fingertipp in deine Sprache übersetzt werden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Descriptions in a foreign language can be translated into yours with one tap"
+            "value" : "Descriptions in a foreign language can be translated into yours with one tap"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las descripciones en un idioma extranjero se pueden traducir al tuyo con un solo toque"
+            "value" : "Las descripciones en un idioma extranjero se pueden traducir al tuyo con un solo toque"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les descriptions dans une langue étrangère peuvent être traduites dans la vôtre en un seul geste"
+            "value" : "Les descriptions dans une langue étrangère peuvent être traduites dans la vôtre en un seul geste"
           }
         },
         "kk" : {
@@ -11310,19 +11406,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Описания на иностранном языке можно перевести на ваш одним нажатием"
+            "value" : "Описания на иностранном языке можно перевести на ваш одним нажатием"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opisi na stranom jeziku mogu se prevesti na vaš jednim dodirom"
+            "value" : "Opisi na stranom jeziku mogu se prevesti na vaš jednim dodirom"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Описи іноземною мовою можна перекласти на вашу одним дотиком"
+            "value" : "Описи іноземною мовою можна перекласти на вашу одним дотиком"
           }
         },
         "uz" : {
@@ -11340,25 +11436,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le descrizioni in lingua straniera possono essere tradotte nella tua con un solo tocco"
+            "value" : "Le descrizioni in lingua straniera possono essere tradotte nella tua con un solo tocco"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beschrijvingen in een andere taal vertaal je met één tik naar je eigen taal"
+            "value" : "Beschrijvingen in een andere taal vertaal je met één tik naar je eigen taal"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beskrivelser på et fremmedsprog kan oversættes til dit eget sprog med et enkelt tryk"
+            "value" : "Beskrivelser på et fremmedsprog kan oversættes til dit eget sprog med et enkelt tryk"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opisy w obcym języku przetłumaczysz na swój jednym stuknięciem"
+            "value" : "Opisy w obcym języku przetłumaczysz na swój jednym stuknięciem"
           }
         },
         "cs" : {
@@ -11494,13 +11590,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Essayez de déplacer la carte ou de dézoomer"
+            "value" : "Essayez de déplacer la carte ou de dézoomer"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prova a spostare la mappa o a ridurre lo zoom"
+            "value" : "Prova a spostare la mappa o a ridurre lo zoom"
           }
         },
         "kk" : {
@@ -11559,37 +11655,43 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zkuste přepnout na fotografie"
+            "value" : "Zkuste přepnout na fotografie"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prøv at skifte til fotos"
+            "value" : "Prøv at skifte til fotos"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Versuche, zu Fotos zu wechseln"
+            "value" : "Versuche, zu Fotos zu wechseln"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try switching to photos"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Intenta cambiar a fotos"
+            "value" : "Intenta cambiar a fotos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Essayez de passer aux photos"
+            "value" : "Essayez de passer aux photos"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prova a passare alle foto"
+            "value" : "Prova a passare alle foto"
           }
         },
         "kk" : {
@@ -11601,31 +11703,31 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Probeer over te schakelen naar foto's"
+            "value" : "Probeer over te schakelen naar foto's"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spróbuj przełączyć na zdjęcia"
+            "value" : "Spróbuj przełączyć na zdjęcia"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Попробуйте переключиться на фото"
+            "value" : "Попробуйте переключиться на фото"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pokušajte da pređete na fotografije"
+            "value" : "Pokušajte da pređete na fotografije"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Спробуйте перемкнутися на фото"
+            "value" : "Спробуйте перемкнутися на фото"
           }
         },
         "uz" : {
@@ -11654,13 +11756,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Intenta modificar la búsqueda e inténtalo de nuevo"
+            "value" : "Intenta modificar la búsqueda e inténtalo de nuevo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Essayez de modifier la requête de recherche et réessayez"
+            "value" : "Essayez de modifier la requête de recherche et réessayez"
           }
         },
         "kk" : {
@@ -11702,7 +11804,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prova a modificare la ricerca e riprova"
+            "value" : "Prova a modificare la ricerca e riprova"
           }
         },
         "nl" : {
@@ -11755,7 +11857,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Intenta ampliar el rango de años"
+            "value" : "Intenta ampliar el rango de años"
           }
         },
         "fr" : {
@@ -11767,7 +11869,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prova ad ampliare l’intervallo di anni"
+            "value" : "Prova ad ampliare l’intervallo di anni"
           }
         },
         "kk" : {
@@ -11838,7 +11940,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de coloriser l’image"
+            "value" : "Impossible de coloriser l’image"
           }
         },
         "kk" : {
@@ -11927,7 +12029,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de déterminer la position"
+            "value" : "Impossible de déterminer la position"
           }
         },
         "kk" : {
@@ -12016,7 +12118,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de trouver ce que vous cherchez"
+            "value" : "Impossible de trouver ce que vous cherchez"
           }
         },
         "kk" : {
@@ -12105,13 +12207,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se han podido cargar los datos de la imagen"
+            "value" : "No se han podido cargar los datos de la imagen"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de charger les données de l’image"
+            "value" : "Impossible de charger les données de l’image"
           }
         },
         "kk" : {
@@ -12188,19 +12290,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bild kann nicht in hoher Auflösung geladen werden"
+            "value" : "Bild kann nicht in hoher Auflösung geladen werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to load image in high resolution"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se puede cargar la imagen en alta resolución"
+            "value" : "No se puede cargar la imagen en alta resolución"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de charger l’image en haute résolution"
+            "value" : "Impossible de charger l’image en haute résolution"
           }
         },
         "kk" : {
@@ -12212,19 +12320,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не удалось загрузить изображение в полном разрешении"
+            "value" : "Не удалось загрузить изображение в полном разрешении"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nije moguće učitati sliku u visokoj rezoluciji"
+            "value" : "Nije moguće učitati sliku u visokoj rezoluciji"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не вдалося завантажити зображення у високій роздільній здатності"
+            "value" : "Не вдалося завантажити зображення у високій роздільній здатності"
           }
         },
         "uz" : {
@@ -12242,19 +12350,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossibile caricare l’immagine in alta risoluzione"
+            "value" : "Impossibile caricare l’immagine in alta risoluzione"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kan de afbeelding niet in hoge resolutie laden"
+            "value" : "Kan de afbeelding niet in hoge resolutie laden"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kan ikke indlæse billedet i høj opløsning"
+            "value" : "Kan ikke indlæse billedet i høj opløsning"
           }
         },
         "pl" : {
@@ -12266,7 +12374,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obrázek nelze načíst ve vysokém rozlišení"
+            "value" : "Obrázek nelze načíst ve vysokém rozlišení"
           }
         }
       }
@@ -12283,13 +12391,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se pudo cargar la información de la imagen"
+            "value" : "No se pudo cargar la información de la imagen"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de charger les informations de l’image"
+            "value" : "Impossible de charger les informations de l’image"
           }
         },
         "kk" : {
@@ -12301,19 +12409,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не удалось загрузить информацию об изображении"
+            "value" : "Не удалось загрузить информацию об изображении"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nije moguće učitati informacije o slici"
+            "value" : "Nije moguće učitati informacije o slici"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не вдалося завантажити інформацію про зображення"
+            "value" : "Не вдалося завантажити інформацію про зображення"
           }
         },
         "uz" : {
@@ -12372,13 +12480,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se pueden cargar las anotaciones del mapa"
+            "value" : "No se pueden cargar las anotaciones del mapa"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de charger les annotations de la carte"
+            "value" : "Impossible de charger les annotations de la carte"
           }
         },
         "kk" : {
@@ -12390,19 +12498,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не удалось загрузить метки на карте"
+            "value" : "Не удалось загрузить метки на карте"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nije moguće učitati oznake na mapi"
+            "value" : "Nije moguće učitati oznake na mapi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не вдалося завантажити позначки на карті"
+            "value" : "Не вдалося завантажити позначки на карті"
           }
         },
         "uz" : {
@@ -12420,7 +12528,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossibile caricare i segnaposto della mappa"
+            "value" : "Impossibile caricare i segnaposto della mappa"
           }
         },
         "nl" : {
@@ -12438,13 +12546,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie można wczytać pinezek na mapie"
+            "value" : "Nie można wczytać pinezek na mapie"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Značky na mapě nelze načíst"
+            "value" : "Značky na mapě nelze načíst"
           }
         }
       }
@@ -12455,19 +12563,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vorschläge für diese Anfrage konnten nicht geladen werden"
+            "value" : "Vorschläge für diese Anfrage konnten nicht geladen werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to load suggests for this query"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se pueden cargar sugerencias para esta consulta"
+            "value" : "No se pueden cargar sugerencias para esta consulta"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de charger les suggestions pour cette requête"
+            "value" : "Impossible de charger les suggestions pour cette requête"
           }
         },
         "kk" : {
@@ -12479,19 +12593,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не удалось загрузить подсказки для вашего запроса"
+            "value" : "Не удалось загрузить подсказки для вашего запроса"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nije moguće učitati predloge za ovaj upit"
+            "value" : "Nije moguće učitati predloge za ovaj upit"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не вдалося завантажити підказки для цього запиту"
+            "value" : "Не вдалося завантажити підказки для цього запиту"
           }
         },
         "uz" : {
@@ -12509,31 +12623,31 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossibile caricare i suggerimenti per questa ricerca"
+            "value" : "Impossibile caricare i suggerimenti per questa ricerca"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kan geen suggesties laden voor deze zoekopdracht"
+            "value" : "Kan geen suggesties laden voor deze zoekopdracht"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kan ikke indlæse forslag til denne søgning"
+            "value" : "Kan ikke indlæse forslag til denne søgning"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie można wczytać podpowiedzi dla tego zapytania"
+            "value" : "Nie można wczytać podpowiedzi dla tego zapytania"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro tento dotaz nelze načíst návrhy"
+            "value" : "Pro tento dotaz nelze načíst návrhy"
           }
         }
       }
@@ -12550,13 +12664,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se puede cargar la lista de modelos"
+            "value" : "No se puede cargar la lista de modelos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de charger la liste des modèles"
+            "value" : "Impossible de charger la liste des modèles"
           }
         },
         "kk" : {
@@ -12598,7 +12712,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossibile caricare l’elenco dei modelli"
+            "value" : "Impossibile caricare l’elenco dei modelli"
           }
         },
         "nl" : {
@@ -12734,7 +12848,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de définir l’icône"
+            "value" : "Impossible de définir l’icône"
           }
         },
         "kk" : {
@@ -12823,7 +12937,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de partager l’image"
+            "value" : "Impossible de partager l’image"
           }
         },
         "kk" : {
@@ -12912,7 +13026,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de changer d’objectif"
+            "value" : "Impossible de changer d’objectif"
           }
         },
         "kk" : {
@@ -12960,7 +13074,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kan niet van lens wisselen"
+            "value" : "Kan niet van lens wisselen"
           }
         },
         "da" : {
@@ -13001,7 +13115,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de traduire la description"
+            "value" : "Impossible de traduire la description"
           }
         },
         "kk" : {
@@ -13102,7 +13216,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не удалось подключиться к камере"
+            "value" : "Не удалось подключиться к камере"
           }
         },
         "sr-Latn" : {
@@ -13263,19 +13377,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Im App Store anzeigen"
+            "value" : "Im App Store anzeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View in App Store"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver en App Store"
+            "value" : "Ver en App Store"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voir dans l’App Store"
+            "value" : "Voir dans l’App Store"
           }
         },
         "kk" : {
@@ -13287,19 +13407,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Открыть в App Store"
+            "value" : "Открыть в App Store"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pogledaj u App Store"
+            "value" : "Pogledaj u App Store"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Переглянути в App Store"
+            "value" : "Переглянути в App Store"
           }
         },
         "uz" : {
@@ -13323,13 +13443,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bekijk in de App Store"
+            "value" : "Bekijk in de App Store"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se i App Store"
+            "value" : "Se i App Store"
           }
         },
         "pl" : {
@@ -13352,19 +13472,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Im Web ansehen"
+            "value" : "Im Web ansehen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View on Web"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver en la web"
+            "value" : "Ver en la web"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voir sur le Web"
+            "value" : "Voir sur le Web"
           }
         },
         "kk" : {
@@ -13376,19 +13502,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На сайте"
+            "value" : "На сайте"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvori na vebu"
+            "value" : "Otvori na vebu"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На сайті"
+            "value" : "На сайті"
           }
         },
         "uz" : {
@@ -13406,19 +13532,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri sul web"
+            "value" : "Apri sul web"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bekijk op het web"
+            "value" : "Bekijk op het web"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se på nettet"
+            "value" : "Se på nettet"
           }
         },
         "pl" : {
@@ -13430,7 +13556,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevřít na webu"
+            "value" : "Otevřít na webu"
           }
         }
       }
@@ -13447,7 +13573,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir sitio web de PastVu"
+            "value" : "Abrir sitio web de PastVu"
           }
         },
         "fr" : {
@@ -13495,7 +13621,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri il sito di PastVu"
+            "value" : "Apri il sito di PastVu"
           }
         },
         "nl" : {
@@ -13803,19 +13929,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "mit ein wenig Hilfe von:"
+            "value" : "mit ein wenig Hilfe von:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "with a little help from:"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "con un poco de ayuda de:"
+            "value" : "con un poco de ayuda de:"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "avec un peu d’aide de :"
+            "value" : "avec un peu d’aide de :"
           }
         },
         "kk" : {
@@ -13827,19 +13959,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "с небольшой помощью от:"
+            "value" : "с небольшой помощью от:"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "uz malu pomoć od:"
+            "value" : "uz malu pomoć od:"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "з невеликою допомогою від:"
+            "value" : "з невеликою допомогою від:"
           }
         },
         "uz" : {
@@ -13857,25 +13989,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "con un piccolo aiuto di:"
+            "value" : "con un piccolo aiuto di:"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "met een beetje hulp van:"
+            "value" : "met een beetje hulp van:"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "med en smule hjælp fra:"
+            "value" : "med en smule hjælp fra:"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "przy niewielkiej pomocy:"
+            "value" : "przy niewielkiej pomocy:"
           }
         },
         "cs" : {
@@ -13981,19 +14113,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kannst dies in den Einstellungen ändern.\nGehe zu Apps -> Rewind -> Standort -> Beim Verwenden der App"
+            "value" : "Du kannst dies in den Einstellungen ändern.\nGehe zu Apps -> Rewind -> Standort -> Beim Verwenden der App"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change it in Settings.\nGo to Apps -> Rewind -> Location -> While Using the App"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Puedes cambiarlo en Ajustes.\nVe a Aplicaciones -> Rewind -> Ubicación -> Cuando se use la app"
+            "value" : "Puedes cambiarlo en Ajustes.\nVe a Aplicaciones -> Rewind -> Ubicación -> Cuando se use la app"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous pouvez modifier cela dans Réglages.\nAllez dans Applications -> Rewind -> Localisation -> Lorsque l’app est active"
+            "value" : "Vous pouvez modifier cela dans Réglages.\nAllez dans Applications -> Rewind -> Localisation -> Lorsque l’app est active"
           }
         },
         "kk" : {
@@ -14005,19 +14143,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вы можете изменить это в Настройках.\nПерейдите в Приложения -> Rewind -> Геопозиция -> При использовании приложения"
+            "value" : "Вы можете изменить это в Настройках.\nПерейдите в Приложения -> Rewind -> Геопозиция -> При использовании приложения"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Možete to promeniti u Podešavanjima.\nIdite na Aplikacije -> Rewind -> Lokacija -> Dok se koristi"
+            "value" : "Možete to promeniti u Podešavanjima.\nIdite na Aplikacije -> Rewind -> Lokacija -> Dok se koristi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ви можете змінити це в Параметрах.\nПерейдіть до Програми -> Rewind -> Геопозиція -> За використання програми"
+            "value" : "Ви можете змінити це в Параметрах.\nПерейдіть до Програми -> Rewind -> Геопозиція -> За використання програми"
           }
         },
         "uz" : {
@@ -14035,19 +14173,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Puoi modificarlo in Impostazioni.\nVai in App -> Rewind -> Posizione -> Mentre usi l’app"
+            "value" : "Puoi modificarlo in Impostazioni.\nVai in App -> Rewind -> Posizione -> Mentre usi l’app"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je kunt dit wijzigen in Instellingen.\nGa naar Apps -> Rewind -> Locatie -> Bij gebruik van app"
+            "value" : "Je kunt dit wijzigen in Instellingen.\nGa naar Apps -> Rewind -> Locatie -> Bij gebruik van app"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kan ændre det i Indstillinger.\nGå til Apps -> Rewind -> Lokalitet -> Ved brug af appen"
+            "value" : "Du kan ændre det i Indstillinger.\nGå til Apps -> Rewind -> Lokalitet -> Ved brug af appen"
           }
         },
         "pl" : {
@@ -14059,7 +14197,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Změnit to můžete v Nastavení.\nPřejděte na Aplikace -> Rewind -> Poloha -> Při používání aplikace"
+            "value" : "Změnit to můžete v Nastavení.\nPřejděte na Aplikace -> Rewind -> Poloha -> Při používání aplikace"
           }
         }
       }
@@ -14070,19 +14208,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kannst das Modell später in den Einstellungen ändern."
+            "value" : "Du kannst das Modell später in den Einstellungen ändern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change the model later in settings"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Puedes cambiar el modelo más tarde en Ajustes"
+            "value" : "Puedes cambiar el modelo más tarde en Ajustes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous pourrez changer de modèle plus tard dans Réglages"
+            "value" : "Vous pourrez changer de modèle plus tard dans Réglages"
           }
         },
         "kk" : {
@@ -14094,25 +14238,25 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Позже модель можно изменить в настройках"
+            "value" : "Позже модель можно изменить в настройках"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Možete kasnije promeniti model u podešavanjima"
+            "value" : "Možete kasnije promeniti model u podešavanjima"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ви можете змінити модель пізніше в налаштуваннях"
+            "value" : "Ви можете змінити модель пізніше в налаштуваннях"
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelni keyinroq Sozlamalardan oʻzgartirishingiz mumkin."
+            "value" : "Modelni keyinroq Sozlamalardan oʻzgartirishingiz mumkin"
           }
         },
         "zh-Hans" : {
@@ -14124,19 +14268,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Puoi cambiare modello in seguito nelle impostazioni"
+            "value" : "Puoi cambiare modello in seguito nelle impostazioni"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je kunt het model later in de instellingen wijzigen"
+            "value" : "Je kunt het model later in de instellingen wijzigen"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kan ændre modellen senere i indstillingerne"
+            "value" : "Du kan ændre modellen senere i indstillingerne"
           }
         },
         "pl" : {
@@ -14159,19 +14303,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kannst die Kameraberechtigungen in den Einstellungen überprüfen"
+            "value" : "Du kannst die Kameraberechtigungen in den Einstellungen überprüfen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can check camera permissions in Settings"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Puedes verificar los permisos de la cámara en Ajustes"
+            "value" : "Puedes verificar los permisos de la cámara en Ajustes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous pouvez vérifier les autorisations de la caméra dans Réglages"
+            "value" : "Vous pouvez vérifier les autorisations de la caméra dans Réglages"
           }
         },
         "kk" : {
@@ -14183,19 +14333,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Можете проверить доступ приложения к камере в Настройках"
+            "value" : "Можете проверить доступ приложения к камере в Настройках"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Možete proveriti dozvole za kameru u Podešavanjima"
+            "value" : "Možete proveriti dozvole za kameru u Podešavanjima"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ви можете перевірити доступ до камери в Параметрах"
+            "value" : "Ви можете перевірити доступ до камери в Параметрах"
           }
         },
         "uz" : {
@@ -14213,19 +14363,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Puoi controllare le autorizzazioni della fotocamera in Impostazioni"
+            "value" : "Puoi controllare le autorizzazioni della fotocamera in Impostazioni"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je kunt de cameratoegang controleren in Instellingen"
+            "value" : "Je kunt de cameratoegang controleren in Instellingen"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kan tjekke adgangen til kameraet i Indstillinger"
+            "value" : "Du kan tjekke adgangen til kameraet i Indstillinger"
           }
         },
         "pl" : {

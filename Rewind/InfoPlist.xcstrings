@@ -7,25 +7,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die App benötigt diesen Zugriff, um Bilder in deiner Mediathek zu speichern"
+            "value" : "Die App benötigt diesen Zugriff, um Bilder in deiner Mediathek zu speichern"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App needs this access to save images to your library"
+            "value" : "App needs this access to save images to your library"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La app necesita este acceso para guardar imágenes en tu biblioteca"
+            "value" : "La app necesita este acceso para guardar imágenes en tu biblioteca"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’app a besoin de cet accès pour enregistrer des images dans votre photothèque"
+            "value" : "L’app a besoin de cet accès pour enregistrer des images dans votre photothèque"
           }
         },
         "kk" : {
@@ -37,19 +37,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Приложению нужен доступ, чтобы сохранять фотографии в вашу медиатеку"
+            "value" : "Приложению нужен доступ, чтобы сохранять фотографии в вашу медиатеку"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikaciji je potreban ovaj pristup da bi mogla da sačuva slike u vašu galeriju"
+            "value" : "Aplikaciji je potreban ovaj pristup da bi mogla da sačuva slike u vašu galeriju"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Застосунку потрібен цей доступ, щоб зберігати зображення у вашу медіатеку"
+            "value" : "Застосунку потрібен цей доступ, щоб зберігати зображення у вашу медіатеку"
           }
         },
         "uz" : {
@@ -61,25 +61,25 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要此权限才能将图片保存到你的照片图库。"
+            "value" : "需要此权限才能将图片保存到你的照片图库"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’app ha bisogno di questo accesso per salvare le immagini nella tua libreria di foto"
+            "value" : "L’app ha bisogno di questo accesso per salvare le immagini nella tua libreria di foto"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De app heeft deze toegang nodig om afbeeldingen in je fotobibliotheek te bewaren"
+            "value" : "De app heeft deze toegang nodig om afbeeldingen in je fotobibliotheek te bewaren"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appen skal bruge denne adgang for at gemme billeder i dit fotobibliotek"
+            "value" : "Appen skal bruge denne adgang for at gemme billeder i dit fotobibliotek"
           }
         },
         "pl" : {
@@ -91,7 +91,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikace potřebuje tento přístup k ukládání obrázků do knihovny fotek"
+            "value" : "Aplikace potřebuje tento přístup k ukládání obrázků do knihovny fotek"
           }
         }
       }
@@ -307,13 +307,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se necesita acceso a la cámara para tomar fotos de comparación"
+            "value" : "Se necesita acceso a la cámara para tomar fotos de comparación"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’accès à l’appareil photo est nécessaire pour prendre des photos de comparaison"
+            "value" : "L’accès à l’appareil photo est nécessaire pour prendre des photos de comparaison"
           }
         },
         "kk" : {
@@ -325,19 +325,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Доступ к камере нужен, чтобы делать фото сравнения"
+            "value" : "Доступ к камере нужен, чтобы делать фото сравнения"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pristup kameri je potreban za snimanje uporednih fotografija"
+            "value" : "Pristup kameri je potreban za snimanje uporednih fotografija"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Доступ до камери потрібен, щоб робити фото порівняння"
+            "value" : "Доступ до камери потрібен, щоб робити фото порівняння"
           }
         },
         "uz" : {
@@ -349,13 +349,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要使用相机才能拍摄对比照片。"
+            "value" : "需要使用相机才能拍摄对比照片"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’accesso alla fotocamera serve per scattare foto di confronto"
+            "value" : "L’accesso alla fotocamera serve per scattare foto di confronto"
           }
         },
         "nl" : {
@@ -367,13 +367,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kameraet bruges til at tage sammenligningsfotos"
+            "value" : "Kameraet bruges til at tage sammenligningsfotos"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dostęp do aparatu jest potrzebny, aby robić zdjęcia porównawcze"
+            "value" : "Dostęp do aparatu jest potrzebny, aby robić zdjęcia porównawcze"
           }
         },
         "cs" : {
@@ -390,25 +390,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Standort wird benötigt, um Fotos und Gemälde in deiner Nähe anzuzeigen"
+            "value" : "Der Standort wird benötigt, um Fotos und Gemälde in deiner Nähe anzuzeigen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Location is needed to show photos and paintings around you"
+            "value" : "Location is needed to show photos and paintings around you"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La ubicación es necesaria para mostrar fotos y pinturas a tu alrededor"
+            "value" : "La ubicación es necesaria para mostrar fotos y pinturas a tu alrededor"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La localisation est nécessaire pour afficher les photos et peintures autour de vous"
+            "value" : "La localisation est nécessaire pour afficher les photos et peintures autour de vous"
           }
         },
         "kk" : {
@@ -420,13 +420,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Геолокация нужна чтобы показывать фотографии и картины рядом с вами"
+            "value" : "Геолокация нужна, чтобы показывать фотографии и картины рядом с вами"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lokacija je potrebna za prikaz fotografija i slika u vašoj blizini"
+            "value" : "Lokacija je potrebna za prikaz fotografija i slika u vašoj blizini"
           }
         },
         "uk" : {
@@ -444,37 +444,37 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要你的位置才能显示附近的照片和画作。"
+            "value" : "需要你的位置才能显示附近的照片和画作"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La tua posizione viene usata per mostrare foto e dipinti vicino a te"
+            "value" : "La tua posizione viene usata per mostrare foto e dipinti vicino a te"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je locatie is nodig om foto's en schilderijen in de buurt te tonen"
+            "value" : "Je locatie is nodig om foto's en schilderijen in de buurt te tonen"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Din lokalitet bruges til at vise fotos og malerier i nærheden"
+            "value" : "Din lokalitet bruges til at vise fotos og malerier i nærheden"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Twoje położenie służy do pokazywania zdjęć i obrazów w Twojej okolicy"
+            "value" : "Twoje położenie służy do pokazywania zdjęć i obrazów w Twojej okolicy"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poloha se používá k zobrazení fotografií a obrazů ve vašem okolí"
+            "value" : "Poloha se používá k zobrazení fotografií a obrazů ve vašem okolí"
           }
         }
       }
@@ -486,25 +486,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die App benötigt diesen Zugriff, um Bilder in deiner Mediathek zu speichern"
+            "value" : "Die App benötigt diesen Zugriff, um Bilder in deiner Mediathek zu speichern"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "App needs this access to save images to your library"
+            "value" : "App needs this access to save images to your library"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La aplicación necesita este acceso para guardar imágenes en tu biblioteca"
+            "value" : "La aplicación necesita este acceso para guardar imágenes en tu biblioteca"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’application a besoin de cet accès pour enregistrer des images dans votre bibliothèque"
+            "value" : "L’application a besoin de cet accès pour enregistrer des images dans votre bibliothèque"
           }
         },
         "kk" : {
@@ -516,19 +516,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Приложению нужен доступ чтобы сохранить изображения в галерею"
+            "value" : "Приложению нужен доступ, чтобы сохранить изображения в галерею"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikaciji je potreban ovaj pristup da bi sačuvala slike u vašu galeriju"
+            "value" : "Aplikaciji je potreban ovaj pristup da bi sačuvala slike u vašu galeriju"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Застосунку потрібен цей доступ, щоб зберігати зображення у вашу галерею"
+            "value" : "Застосунку потрібен цей доступ, щоб зберігати зображення у вашу галерею"
           }
         },
         "uz" : {
@@ -540,25 +540,25 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要此权限才能将图片保存到你的照片图库。"
+            "value" : "需要此权限才能将图片保存到你的照片图库"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’app ha bisogno di questo accesso per salvare le immagini nella tua libreria di foto"
+            "value" : "L’app ha bisogno di questo accesso per salvare le immagini nella tua libreria di foto"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De app heeft deze toegang nodig om afbeeldingen in je fotobibliotheek te bewaren"
+            "value" : "De app heeft deze toegang nodig om afbeeldingen in je fotobibliotheek te bewaren"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appen skal bruge denne adgang for at gemme billeder i dit fotobibliotek"
+            "value" : "Appen skal bruge denne adgang for at gemme billeder i dit fotobibliotek"
           }
         },
         "pl" : {
@@ -570,7 +570,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikace potřebuje tento přístup k ukládání obrázků do knihovny fotek"
+            "value" : "Aplikace potřebuje tento přístup k ukládání obrázků do knihovny fotek"
           }
         }
       }
