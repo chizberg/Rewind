@@ -410,6 +410,7 @@ func makeMapModel(
           })
         case let .loadingFailed(error):
           state.isLoading = false
+          guard !error.isExplainedByConnectionIndicator else { return }
           effect {
             performAppAction(.alert(.present(.nonCancelledError(
               title: "Unable to load map annotations",
@@ -599,5 +600,16 @@ extension AlertParams {
         .init(title: "OK"),
       ],
     )
+  }
+}
+
+extension Error {
+  fileprivate var isExplainedByConnectionIndicator: Bool {
+    guard case let .connectionFailure(underlying) = self as? NetworkError else { return false }
+    return switch underlying {
+    case is URLError: true
+    case let NetworkError.invalidCode(code): code >= 500
+    default: false
+    }
   }
 }

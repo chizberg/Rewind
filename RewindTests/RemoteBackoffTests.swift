@@ -54,4 +54,61 @@ struct RemoteBackoffTests {
     #expect(await counter.n == 1)
     _ = try? await task.value
   }
+
+  @Test func hooksSeeEveryTryBeforeBackoff() async throws {
+    let counter = Counter()
+    let attempts = Attempts()
+    let remote = Remote<Void, Int> { _ in
+      await counter.bump()
+      if await counter.n < 3 {
+        throw HandlingError("attempt failed")
+      }
+      return 42
+    }
+    .onSuccess { attempts.append("succeeded") }
+    .onError { attempts.append("failed") }
+    .exponentialBackoff(initialDelay: 0.01)
+
+    _ = try await remote.load(())
+    #expect(attempts.list == ["failed", "failed", "succeeded"])
+  }
+
+  @Test func cancelledAttemptIsNotReported() async {
+    let counter = Counter()
+    let attempts = Attempts()
+    let remote = Remote<Void, Int> { _ in
+      await counter.bump()
+      do {
+        try await Task.sleep(for: .seconds(10))
+      } catch {
+        throw URLError(.cancelled)
+      }
+      return 42
+    }
+    .onSuccess { attempts.append("succeeded") }
+    .onError { attempts.append("failed") }
+    .exponentialBackoff(initialDelay: 0.01)
+
+    let task = Task { try await remote.load(()) }
+    while await counter.n < 1 {
+      await Task.yield()
+    }
+    task.cancel()
+    _ = try? await task.value
+    #expect(attempts.list.isEmpty)
+    #expect(await counter.n == 1)
+  }
+}
+
+private final class Attempts: @unchecked Sendable {
+  private let lock = NSLock()
+  private var recorded: [String] = []
+
+  var list: [String] {
+    lock.withLock { recorded }
+  }
+
+  func append(_ attempt: String) {
+    lock.withLock { recorded.append(attempt) }
+  }
 }

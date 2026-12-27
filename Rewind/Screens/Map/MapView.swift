@@ -45,6 +45,9 @@ struct MapView: View {
   let mapStore: Map.Store
   let mapBottomInset: ObservedVariable<CGFloat>
 
+  @Environment(\.verticalSizeClass)
+  private var verticalSizeClass
+
   var body: some View {
     ZStack(alignment: .bottom) {
       ViewRepresentable {
@@ -81,6 +84,12 @@ struct MapView: View {
         mapStore: mapStore,
       )
     }
+    .overlay(alignment: .topLeading) {
+      ConnectionOverlay(
+        appStore: appStore,
+        isShown: mapStore.previewsLayout != .sidebar && verticalSizeClass != .compact,
+      )
+    }
   }
 
   var floatingMenu: FloatingMenu {
@@ -97,8 +106,36 @@ extension MapView {
     let mapStore: Map.Store
     let namespace: Namespace.ID
 
+    @Environment(\.verticalSizeClass)
+    private var verticalSizeClass
+
     var body: some ToolbarContent {
       toolbarItems.verticalPreferred()
+      connectionItem
+    }
+
+    @ToolbarContentBuilder
+    private var connectionItem: some ToolbarContent {
+      if mapStore.previewsLayout.showsConnectionInTitle(verticalSizeClass: verticalSizeClass),
+         let problem = appStore.connectionProblem {
+        ToolbarItem(placement: .principal) {
+          HStack(spacing: 12) {
+            if mapStore.toolbarKind == .map {
+              mapStore.toolbarKind.title
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            }
+            ConnectionCapsule(problem: problem) { appStore(.connectionTapped) }
+          }
+        }
+        .modify {
+          if #available(iOS 26, *) {
+            $0.sharedBackgroundVisibility(.hidden)
+          } else {
+            $0
+          }
+        }
+      }
     }
 
     @ToolbarContentBuilder
@@ -278,6 +315,58 @@ private struct FloatingMenuOverlay: View {
     case .top, .bottom, nil:
       EdgeInsets(top: 0, leading: 25, bottom: bottomInset.wrappedValue + 10, trailing: 25)
     }
+  }
+}
+
+struct ConnectionOverlay: View {
+  var appStore: AppModel.Store
+  var isShown: Bool
+
+  var body: some View {
+    ZStack {
+      if isShown, let problem = appStore.connectionProblem {
+        ConnectionCapsule(problem: problem) { appStore(.connectionTapped) }
+          .transition(.move(edge: .top).combined(with: .opacity))
+      }
+    }
+    .padding(.top, 8)
+    .padding(.horizontal, 16)
+    .animation(.spring, value: appStore.connectionProblem)
+  }
+}
+
+private struct ConnectionCapsule: View {
+  let problem: ConnectionProblem
+  let action: () -> Void
+
+  @Environment(\.dynamicTypeSize)
+  private var dynamicTypeSize
+  @ScaledMetric(relativeTo: .footnote)
+  private var cornerRadius = 16.0
+
+  var body: some View {
+    Button(action: action) {
+      HStack(alignment: .firstTextBaseline, spacing: 6) {
+        Image(systemName: "circle.fill")
+          .imageScale(.small)
+          .foregroundStyle(problem.color)
+        Text(problem.shortTitle)
+          .foregroundStyle(.primary)
+          .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
+      }
+      .font(.footnote.weight(.semibold))
+      .padding(.horizontal, 12)
+      .padding(.vertical, 7)
+      .blurBackground(in: RoundedRectangle(cornerRadius: cornerRadius))
+    }
+    .buttonStyle(.plain)
+    .accessibilityLabel(Text(problem.title))
+  }
+}
+
+extension MapState.Previews.Layout {
+  func showsConnectionInTitle(verticalSizeClass: UserInterfaceSizeClass?) -> Bool {
+    verticalSizeClass == .compact && self != .sidebar
   }
 }
 

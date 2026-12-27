@@ -23,6 +23,7 @@ struct AppState {
   var searchStore: Identified<SearchViewStore>?
   var alertModel: Identified<AlertParams>?
   var gradientScheme: GradientScheme
+  var connectionProblem: ConnectionProblem?
 
   var navigationPath: [Screen]
 }
@@ -72,6 +73,8 @@ enum AppAction {
   case search(Search)
   case alert(Alert)
   case setGradientScheme(GradientScheme)
+  case setConnectionProblem(ConnectionProblem?)
+  case connectionTapped
   case navigation(Navigation)
   case `internal`(Internal)
 }
@@ -86,6 +89,7 @@ func makeAppModel(
   onboardingViewModel: OnboardingViewModel?,
   settings: Property<SettingsState>,
   requestAppStoreReview: @escaping () -> Void,
+  checkConnection: @escaping () -> Void,
   pushScreen: @escaping (Screen) -> Void,
   popToRoot: @escaping () -> Void,
   openedScreens: Variable<[Screen]>,
@@ -154,6 +158,18 @@ func makeAppModel(
       }
     case let .setGradientScheme(gradientScheme):
       state.gradientScheme = gradientScheme
+    case let .setConnectionProblem(problem):
+      state.connectionProblem = problem
+    case .connectionTapped:
+      guard let problem = state.connectionProblem else { return }
+      state.alertModel = Identified(value: AlertParams(
+        title: problem.title,
+        message: problem.message,
+        actions: [
+          AlertParams.AlertAction(title: "Check again", handler: checkConnection),
+          AlertParams.AlertAction(title: "OK"),
+        ],
+      ))
     case let .navigation(navigation):
       switch navigation {
       case let .stackChanged(path):
@@ -237,6 +253,7 @@ extension AppState {
       searchStore: nil,
       alertModel: nil,
       gradientScheme: settingsState.gradientScheme,
+      connectionProblem: nil,
       navigationPath: [],
     )
   }

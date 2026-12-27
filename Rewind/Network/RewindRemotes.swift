@@ -44,6 +44,7 @@ extension RewindRemotes {
     requestPerformer: RequestPerformer,
     imageLoader: ImageLoader,
     imageDetailsLoader: ImageDetailsLoader,
+    connectionMonitor: ConnectionMonitor,
   ) {
     annotations = Remote { params in
       let (nis, ncs) = try await requestPerformer.perform(
@@ -64,19 +65,19 @@ extension RewindRemotes {
         return Model.Cluster(nc: $0, image: loadableImage)
       }
       return (images, clusters)
-    }.exponentialBackoff()
+    }.monitored(by: connectionMonitor).exponentialBackoff()
     imageDetails = Remote { cid in
       try await imageDetailsLoader.load(cid: cid)
-    }.exponentialBackoff()
+    }.monitored(by: connectionMonitor).exponentialBackoff()
     streetViewAvailability = Remote { coordinate in
       try await requestPerformer.perform(request: .streetViewAvailability(coordinate: coordinate))
-    }
+    }.monitored(by: connectionMonitor)
     translate = Remote { params in
       try await requestPerformer.perform(request: .translate(params: params))
-    }
+    }.monitored(by: connectionMonitor)
     colorizationManifest = Remote {
       try await requestPerformer.perform(request: .colorizationManifest())
-    }.exponentialBackoff()
+    }.monitored(by: connectionMonitor).exponentialBackoff()
   }
 }
 

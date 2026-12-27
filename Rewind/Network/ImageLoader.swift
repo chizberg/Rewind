@@ -12,11 +12,16 @@ import VGSL
 @MainActor
 final class ImageLoader {
   private let cache: NSCache<ImageCacheKey, UIImage>
-  private let requestPerformer: RequestPerformer
+  private let fetch: Remote<(path: String, quality: ImageQuality), UIImage>
 
-  init(requestPerformer: RequestPerformer) {
+  init(
+    requestPerformer: RequestPerformer,
+    connectionMonitor: ConnectionMonitor,
+  ) {
     cache = NSCache()
-    self.requestPerformer = requestPerformer
+    fetch = Remote { args in
+      try await requestPerformer.perform(request: .image(path: args.path, quality: args.quality))
+    }.monitored(by: connectionMonitor)
   }
 
   /// Clears all cached images from memory.
@@ -40,14 +45,10 @@ final class ImageLoader {
     } else if params.cachedOnly {
       throw HandlingError("no cached image found")
     }
-    let image = try await fetch(path: path, quality: params.quality)
+    let image = try await fetch.load((path, params.quality))
     let key = ImageCacheKey(path: path, quality: params.quality)
     cache.setObject(image, forKey: key)
     return image
-  }
-
-  private func fetch(path: String, quality: ImageQuality) async throws -> UIImage {
-    try await requestPerformer.perform(request: .image(path: path, quality: quality))
   }
 
   private func cached(path: String, quality: ImageQuality) -> UIImage? {

@@ -462,6 +462,51 @@ struct MapModelTests {
   }
 }
 
+extension MapModelTests {
+  enum ServerAnswer: Sendable {
+    case status(Int)
+    case urlError(URLError.Code)
+  }
+
+  @Test(arguments: [
+    (ServerAnswer.urlError(.notConnectedToInternet), false),
+    (.urlError(.timedOut), false),
+    (.status(503), false),
+    (.status(404), true),
+    (.status(200), true),
+  ])
+  func failedLoadAlertsOnlyWhenIndicatorCannotExplainIt(answer: ServerAnswer, alerts: Bool) async {
+    let env = TestEnv()
+    let performer = RequestPerformer { request in
+      switch answer {
+      case let .status(code):
+        (
+          Data(),
+          HTTPURLResponse(url: request.url!, statusCode: code, httpVersion: nil, headerFields: nil)!
+        )
+      case let .urlError(code):
+        throw URLError(code)
+      }
+    }
+    env.remote.failure = {
+      try await performer.perform(request: Network.Request<Void>(
+        makeURLRequest: { URLRequest(url: URL(string: "https://api.pastvu.com/api2")!) },
+        parseResult: { _ in throw NetworkError.parsingFailure() },
+      ))
+    }
+    let model = env.makeModel()
+
+    model(env.mapMoved(env.region()))
+    #expect(await eventually { env.remote.loadCount == 1 && !model.state.isLoading })
+    if alerts {
+      #expect(await eventually { env.presentedNonNilAlert })
+    } else {
+      await sleep(.milliseconds(250))
+      #expect(!env.presentedNonNilAlert)
+    }
+  }
+}
+
 // MARK: - Test environment
 
 @MainActor
@@ -525,6 +570,7 @@ private final class FakeAnnotationsRemote {
   var hangFirstCall = false
   var gateNextCall = false
   var response: ([Model.Image], [Model.Cluster]) = ([], [])
+  var failure: (() async throws -> Void)?
 
   private var gate: CheckedContinuation<Void, Never>?
   private var pendingGateOpen = false
@@ -540,6 +586,7 @@ private final class FakeAnnotationsRemote {
       if gated {
         await self.waitForGate()
       }
+      try await self.failure?()
       return self.response
     }
   }

@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import Network
 import SwiftUI
 import UIKit
 import VGSL
@@ -27,13 +28,27 @@ final class AppGraph {
   private let mapModel: MapModel
   private let disposePool = AutodisposePool()
   private let favoritesStorage: FavoritesStorage
+  private let connectionMonitor: ConnectionMonitor
+  private let pathMonitor = NWPathMonitor()
   private var memoryWarningObserver: NSObjectProtocol?
 
   init() {
+    weak var mapModelRef: MapModel?
+    weak var appModelRef: AppModel?
+    let connectionMonitor = ConnectionMonitor(
+      check: ConnectionProblem.probe,
+      problem: Property(
+        getter: { appModelRef?.state.connectionProblem },
+        setter: { appModelRef?(.setConnectionProblem($0)) },
+      ),
+    )
     let requestPerformer = RequestPerformer(
       urlRequestPerformer: URLSession.shared.data,
     )
-    let imageLoader = ImageLoader(requestPerformer: requestPerformer)
+    let imageLoader = ImageLoader(
+      requestPerformer: requestPerformer,
+      connectionMonitor: connectionMonitor,
+    )
     let imageDetailsLoader = ImageDetailsLoader(requestPerformer: requestPerformer)
     let annotationStore = AnnotationStore()
     let storage: KeyValueStorage = UserDefaults.standard
@@ -49,6 +64,7 @@ final class AppGraph {
       requestPerformer: requestPerformer,
       imageLoader: imageLoader,
       imageDetailsLoader: imageDetailsLoader,
+      connectionMonitor: connectionMonitor,
     )
     let settings = makeSettings(storage: storage)
 
@@ -62,8 +78,6 @@ final class AppGraph {
       )
     })
 
-    weak var mapModelRef: MapModel?
-    weak var appModelRef: AppModel?
     weak var navigatorRef: Navigator?
     let urlOpener: UrlOpener = { $0.map { UIApplication.shared.open($0) } }
     self.urlOpener = urlOpener
@@ -190,6 +204,7 @@ final class AppGraph {
       onboardingViewModel: onboardingViewModel,
       settings: settings.asProperty(),
       requestAppStoreReview: { storeReview.request() },
+      checkConnection: { connectionMonitor.recheck() },
       pushScreen: pushScreen,
       popToRoot: { navigatorRef?.popToRoot() },
       openedScreens: openedScreens,
@@ -226,6 +241,7 @@ final class AppGraph {
     )
     self.map = map
     self.favoritesStorage = favoritesStorage
+    self.connectionMonitor = connectionMonitor
 
     map.future.asSignal().flatMap(\.events).addObserver {
       mapModelRef?(.external(.map($0)))
@@ -248,6 +264,10 @@ final class AppGraph {
     navigator.screens.newValues.addObserver {
       appModelRef?(.navigation(.stackChanged($0)))
     }.dispose(in: disposePool)
+    appModel.$state.connectionProblem.skipRepeats().newValues.addObserver { problem in
+      guard problem == nil, let mapModel = mapModelRef else { return }
+      mapModel(.internal(.regionChanged(mapModel.state.region)))
+    }.dispose(in: disposePool)
 
     // React to memory warnings by clearing cached images, image details and the colorization model
     memoryWarningObserver = NotificationCenter.default.addObserver(
@@ -262,6 +282,10 @@ final class AppGraph {
       }
     }
     storeReview.appLaunched()
+    pathMonitor.pathUpdateHandler = { _ in
+      MainActor.assumeIsolated { connectionMonitor.networkChanged() }
+    }
+    pathMonitor.start(queue: .main)
 
     assert(
       map.currentValue == nil,
