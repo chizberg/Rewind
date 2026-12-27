@@ -25,6 +25,7 @@ struct AppModelTests {
       onboardingViewModel: nil,
       settings: Property(initialValue: .default),
       requestAppStoreReview: {},
+      checkConnection: {},
       pushScreen: { _ in },
       popToRoot: { calls.append("popToRoot") },
       openedScreens: .constant([]),

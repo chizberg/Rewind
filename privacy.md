@@ -1,6 +1,6 @@
 # Rewind Privacy Policy
 
-**Effective date:** December 12, 2025
+**Effective date:** December 26, 2026
 
 Rewind (“the app”) is built to work without collecting personal data.
 
@@ -23,6 +23,9 @@ They are **not** uploaded or shared by the app.
 Rewind downloads photos, paintings, and metadata from **PastVu** via their public API. PastVu may process standard network information (e.g., IP address, request logs) as part of providing their service.
 
 PastVu rules: https://docs.pastvu.com/en/rules
+
+## Connection check
+To tell a lost connection from an unavailable PastVu, the app occasionally requests captive.apple.com, the same page iOS uses to check connectivity. No data is sent.
 
 ## Data sharing
 Rewind does not share your data with third parties, except for the requests necessary to retrieve content from PastVu as described above.

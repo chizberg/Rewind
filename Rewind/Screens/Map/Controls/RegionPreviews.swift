@@ -71,8 +71,16 @@ struct RegionPreviews: View {
       },
       makeSidebar: {
         list.rootView = makeList(in: .sidebar(sidebarGeometry))
+        let connection = UIHostingController(rootView: ConnectionOverlay(
+          appStore: appStore,
+          isShown: true
+        ))
+        connection.sizingOptions = .preferredContentSize
+        connection.safeAreaRegions = []
+        connection.view.backgroundColor = .clear
         return RegionImagesSidebarController(
           content: list,
+          connection: connection,
           hostGeometry: sidebarGeometry,
           initialWidthFraction: mapStore.sidebar.widthFraction,
           visibility: mapStore.state.ov.map(\.sidebar.visibility).skipRepeats(),

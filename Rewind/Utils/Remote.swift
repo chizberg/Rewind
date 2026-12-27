@@ -49,6 +49,27 @@ struct Remote<Args, Response> {
     }
   }
 
+  func onSuccess(_ action: @escaping () -> Void) -> Remote<Args, Response> {
+    Remote<Args, Response> { args in
+      let response = try await self.impl(args)
+      action()
+      return response
+    }
+  }
+
+  func onError(_ action: @escaping () -> Void) -> Remote<Args, Response> {
+    Remote<Args, Response> { args in
+      do {
+        return try await self.impl(args)
+      } catch {
+        if !Task.isCancelled {
+          action()
+        }
+        throw error
+      }
+    }
+  }
+
   func exponentialBackoff(
     attemptCount: Int = 3,
     initialDelay: TimeInterval = 1,

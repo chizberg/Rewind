@@ -17,6 +17,7 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
   private static let handleWidth: CGFloat = 32
 
   private let content: UIViewController
+  private let connection: UIViewController
   private let hostGeometry: HostGeometry
   private let onResize: (CGFloat) -> Void
   private let onInsetsChange: (NSDirectionalEdgeInsets) -> Void
@@ -31,6 +32,7 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
 
   init(
     content: UIViewController,
+    connection: UIViewController,
     hostGeometry: HostGeometry,
     initialWidthFraction: CGFloat,
     visibility: ObservableVariable<MapState.SidebarVisibility>,
@@ -38,6 +40,7 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
     onInsetsChange: @escaping (NSDirectionalEdgeInsets) -> Void,
   ) {
     self.content = content
+    self.connection = connection
     self.hostGeometry = hostGeometry
     self.onResize = onResize
     self.onInsetsChange = onInsetsChange
@@ -64,6 +67,9 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
     content.view.backgroundColor = .clear
     columnView.contentView.addSubview(content.view)
     content.didMove(toParent: self)
+    addChild(connection)
+    view.addSubview(connection.view)
+    connection.didMove(toParent: self)
 
     pan.addTarget(self, action: #selector(handlePan))
     pan.delegate = self
@@ -90,6 +96,18 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
       CGRect(x: leadingSafeAreaInset, y: 0, width: shownWidth, height: height),
       in: columnWidth,
     )
+    let connectionX = isShown ? columnWidth : leadingSafeAreaInset
+    let connectionWidth = view.bounds.width - connectionX - trailingSafeAreaInset
+    connection.view.frame = mirrored(
+      CGRect(
+        origin: CGPoint(x: connectionX, y: view.safeAreaInsets.top),
+        size: connection.view.sizeThatFits(CGSize(
+          width: connectionWidth,
+          height: .greatestFiniteMagnitude
+        )),
+      ),
+      in: view.bounds.width,
+    )
     hostGeometry.update(from: content.view)
     let insets = NSDirectionalEdgeInsets(
       top: 0,
@@ -103,12 +121,23 @@ final class RegionImagesSidebarController: UIViewController, UIGestureRecognizer
     }
   }
 
+  override func preferredContentSizeDidChange(
+    forChildContentContainer container: any UIContentContainer
+  ) {
+    super.preferredContentSizeDidChange(forChildContentContainer: container)
+    view.setNeedsLayout()
+  }
+
   private var isRTL: Bool {
     view.effectiveUserInterfaceLayoutDirection == .rightToLeft
   }
 
   private var leadingSafeAreaInset: CGFloat {
     isRTL ? view.safeAreaInsets.right : view.safeAreaInsets.left
+  }
+
+  private var trailingSafeAreaInset: CGFloat {
+    isRTL ? view.safeAreaInsets.left : view.safeAreaInsets.right
   }
 
   private var shownWidth: CGFloat {
