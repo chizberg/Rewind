@@ -35,6 +35,8 @@ final class BottomSheet: UIViewController, UIGestureRecognizerDelegate {
 
   private let pan = UIPanGestureRecognizer()
   private let touchDown = UILongPressGestureRecognizer()
+  private let backPan = UIPanGestureRecognizer()
+  private var backPanAnchorY: CGFloat = 0
   private weak var scrollView: UIScrollView?
   private var contentOffsetObservation: NSKeyValueObservation?
   private let disposePool = AutodisposePool()
@@ -91,6 +93,19 @@ final class BottomSheet: UIViewController, UIGestureRecognizerDelegate {
     touchDown.cancelsTouchesInView = false
     touchDown.delegate = self
     view.addGestureRecognizer(touchDown)
+
+    backPan.addTarget(self, action: #selector(handleBackPan))
+    backPan.delegate = self
+    view.addGestureRecognizer(backPan)
+  }
+
+  override func viewWillTransition(
+    to size: CGSize,
+    with coordinator: any UIViewControllerTransitionCoordinator,
+  ) {
+    super.viewWillTransition(to: size, with: coordinator)
+    backPan.isEnabled = false
+    backPan.isEnabled = true
   }
 
   override func viewDidLayoutSubviews() {
@@ -117,9 +132,12 @@ final class BottomSheet: UIViewController, UIGestureRecognizerDelegate {
   }
 
   func gestureRecognizer(
-    _: UIGestureRecognizer,
+    _ recognizer: UIGestureRecognizer,
     shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer,
   ) -> Bool {
+    if recognizer === backPan || other === backPan {
+      return recognizer === touchDown || other === touchDown
+    }
     if scrollView == nil,
        let scrollView = other.view as? UIScrollView,
        other === scrollView.panGestureRecognizer,
@@ -130,11 +148,22 @@ final class BottomSheet: UIViewController, UIGestureRecognizerDelegate {
   }
 
   func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
+    if recognizer === backPan {
+      let velocity = backPan.velocity(in: view)
+      return isSheetAtTop && velocity.x * backDirection > abs(velocity.y)
+    }
     if recognizer === pan {
       let translation = pan.translation(in: view)
       return abs(translation.y).isApproximatelyGreaterOrEqualThan(abs(translation.x))
     }
     return true
+  }
+
+  func gestureRecognizer(
+    _ recognizer: UIGestureRecognizer,
+    shouldBeRequiredToFailBy other: UIGestureRecognizer,
+  ) -> Bool {
+    recognizer === backPan && (other === pan || other.view is UIScrollView)
   }
 
   @objc
@@ -178,6 +207,69 @@ final class BottomSheet: UIViewController, UIGestureRecognizerDelegate {
       let detent = pendingDetent
         ?? (scrollView != nil && isSheetAtTop ? .fullscreen : detent(releasedWith: velocity))
       settle(to: detent, velocity: velocity)
+    default:
+      break
+    }
+  }
+
+  @objc
+  private func handleBackPan(recognizer: UIPanGestureRecognizer) {
+    let linearEnd: CGFloat = 0.6
+    let shrink: CGFloat = 1 / 1.5
+    let rubberShrink: CGFloat = 0.35
+    let width = view.bounds.width
+    let translation = recognizer.translation(in: view)
+    let progress = max(0, translation.x * backDirection / width)
+    let layer = content.view.layer
+    func show(_ transform: CGAffineTransform) {
+      let animation = CABasicAnimation(keyPath: "transform")
+      animation.fromValue = CATransform3DMakeAffineTransform(transform)
+      animation.toValue = animation.fromValue
+      animation.duration = .infinity
+      animation.preferredFrameRateRange = .init(minimum: 80, maximum: 120, preferred: 120)
+      layer.add(animation, forKey: "backswipe")
+    }
+    let current = layer.presentation()?.affineTransform() ?? .identity
+    switch recognizer.state {
+    case .began:
+      layer.removeAllAnimations()
+      show(current)
+      content.view.clipsToBounds = true
+      layer.cornerCurve = .continuous
+      layer.cornerRadius = 44
+      let scale = current.a
+      let startProgress = min(1 - scale, linearEnd * shrink) / shrink
+        + max(0, 1 - linearEnd * shrink - scale) / rubberShrink
+      recognizer.setTranslation(CGPoint(x: backDirection * startProgress * width, y: 0), in: view)
+      backPanAnchorY = scale < 1
+        ? view.bounds.midY + current.ty / (1 - scale)
+        : recognizer.location(in: view).y
+    case .changed:
+      let rubber = max(0, progress - linearEnd)
+      let scale = 1 - min(progress, linearEnd) * shrink - rubber * rubberShrink
+      let edgeProgress = min(progress, linearEnd) + rubber * 0.6
+      show(CGAffineTransform(
+        translationX: backDirection * width * (edgeProgress - (1 - scale) / 2),
+        y: (backPanAnchorY - view.bounds.midY) * (1 - scale) + translation.y * 0.43,
+      ).scaledBy(x: scale, y: scale))
+    case .ended, .cancelled:
+      layer.removeAnimation(forKey: "backswipe")
+      content.view.transform = current
+      let velocity = recognizer.velocity(in: view).x * backDirection / width
+      let isCommitted = recognizer.state == .ended && progress + velocity * 0.1 > 0.5
+      UIView.animate(
+        springDuration: isCommitted ? Self.settleSpring.duration : 0.35,
+        bounce: 0,
+        initialSpringVelocity: progress > 0 && !UIAccessibility.isReduceMotionEnabled
+          ? (-velocity / progress).clamp(-30...30) : 0,
+        options: .allowUserInteraction,
+      ) { [content] in
+        content.view.transform = .identity
+        layer.cornerRadius = 0
+      } completion: { [content] in
+        content.view.clipsToBounds = !$0
+      }
+      settle(to: isCommitted ? .normal : pendingDetent ?? state.detent, velocity: 0)
     default:
       break
     }
@@ -289,6 +381,10 @@ final class BottomSheet: UIViewController, UIGestureRecognizerDelegate {
     return detents.min {
       abs(offset(for: $0) - state.offset) < abs(offset(for: $1) - state.offset)
     } ?? state.detent
+  }
+
+  private var backDirection: CGFloat {
+    view.effectiveUserInterfaceLayoutDirection == .rightToLeft ? -1 : 1
   }
 
   private var isSheetAtTop: Bool {
