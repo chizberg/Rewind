@@ -47,6 +47,12 @@ All photos and paintings in the app come from the [PastVu API](https://docs.past
 2. Replace `REPLACE_ME` with your Google API key
 3. Build and run
 
+### License
+
+The code is under the [MIT license](LICENSE). Photos and paintings from PastVu, the
+colorization models, code written after OpenCV and other third-party parts keep their own terms —
+see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 #### P.S. Previous attempts
 
 This is not the first time I try to make this app - you can find repos [PhotoPlenka](https://github.com/chizberg/PhotoPlenka) and [CameraRoll](https://github.com/chizberg/Camera-Roll). These have pretty much the same functionality, but in PhotoPlenka the UX feels off, and in CameraRoll there are performance issues. Still, could be fun to check them out!
