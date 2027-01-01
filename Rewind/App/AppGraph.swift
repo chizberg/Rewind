@@ -216,6 +216,7 @@ final class AppGraph {
         switch source {
         case let .image(.annotation(cid)): map.value.annotationView(cid: cid)
         case let .imageList(.localCluster(id)): map.value.annotationView(localClusterID: id)
+        case let .imageList(.clusterAnnotation(cid)): map.value.annotationView(clusterWith: cid)
         default: nil
         }
       },

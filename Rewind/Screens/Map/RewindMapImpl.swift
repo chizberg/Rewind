@@ -72,6 +72,14 @@ final class RewindMapImpl: RewindMap {
     }.flatMap(map.view(for:))
   }
 
+  func annotationView(clusterWith cid: Int) -> UIView? {
+    map.annotations.first { annotation in
+      (annotation as? MKClusterAnnotation)?.memberAnnotations.contains { member in
+        (member as? Annotation<Model.Image>)?.value.cid == cid
+      } ?? false
+    }.flatMap(map.view(for:)) ?? annotationView(cid: cid)
+  }
+
   func add(annotations: [MKAnnotation]) {
     map.addAnnotations(annotations)
     debugLog(

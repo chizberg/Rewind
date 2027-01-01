@@ -17,7 +17,7 @@ enum TransitionSource: Hashable {
   enum ImageList: Hashable {
     case viewAsListButton
 
-    case clusterAnnotation
+    case clusterAnnotation(Int)
     case localCluster(UUID)
   }
 
