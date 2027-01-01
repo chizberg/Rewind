@@ -50,8 +50,12 @@ struct MapView: View {
 
   var body: some View {
     ZStack(alignment: .bottom) {
-      ViewRepresentable {
-        rawMap
+      ViewControllerRepresentable {
+        let controller = UIViewController()
+        rawMap.frame = controller.view.bounds
+        rawMap.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        controller.view.addSubview(rawMap)
+        return controller
       }
       .ignoresSafeArea()
       .task {

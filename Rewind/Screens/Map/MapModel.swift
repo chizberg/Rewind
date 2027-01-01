@@ -211,14 +211,15 @@ func makeMapModel(
                 }
                 return nil
               }
+              listSource = listToPresent.first.map { .clusterAnnotation($0.cid) }
             }
-            if !listToPresent.isEmpty {
+            if !listToPresent.isEmpty, let listSource {
               effect { performAppAction(
                 .imageList(
                   .present(
                     listToPresent,
                     kind: .cluster,
-                    source: .imageList(listSource ?? .clusterAnnotation),
+                    source: .imageList(listSource),
                     title: "Cluster"
                   ),
                 ),

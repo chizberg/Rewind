@@ -23,6 +23,7 @@ protocol RewindMap {
 
   func annotationView(cid: Int) -> UIView?
   func annotationView(localClusterID: UUID) -> UIView?
+  func annotationView(clusterWith cid: Int) -> UIView?
 
   func add(annotations: [MKAnnotation])
   func remove(annotations: [MKAnnotation]) async

@@ -641,6 +641,10 @@ private final class FakeMap: RewindMap {
     nil
   }
 
+  func annotationView(clusterWith _: Int) -> UIView? {
+    nil
+  }
+
   func add(annotations: [MKAnnotation]) {
     visibleAnnotations += annotations
   }
