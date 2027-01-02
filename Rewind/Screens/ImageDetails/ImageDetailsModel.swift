@@ -60,7 +60,7 @@ struct ImageDetailsState {
   var uiImage: UIImage?
   var cachedLowResImage: UIImage?
   var imageSaveCounts: [ColorizationState.Showing: Int]
-  var source: TransitionSource
+  var source: TransitionSource?
   var isFavorite: Bool
   var mapOptionsPresented: Bool
   var loadingAnotherImage: Bool
@@ -139,7 +139,7 @@ func makeImageDetailsModel(
   modelImage: Model.Image,
   remote: Remote<Int, Model.ImageDetails>,
   cachedDetails: Model.ImageDetails?,
-  source: TransitionSource,
+  source: TransitionSource?,
   favoritesModel: FavoritesModel,
   showOnMap: @escaping (Coordinate) -> Void,
   canOpenURL: @escaping (URL) -> Bool,

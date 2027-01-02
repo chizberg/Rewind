@@ -26,16 +26,6 @@ struct VariableBlurView: UIViewRepresentable {
 }
 
 extension SwiftUI.Gradient {
-  static func easedFade(_ color: SwiftUI.Color = .black) -> SwiftUI.Gradient {
-    SwiftUI.Gradient(stops: (0...16).map { index in
-      let progress = Double(index) / 16
-      return SwiftUI.Gradient.Stop(
-        color: color.opacity(1 - UnitCurve.easeInOut.value(at: progress)),
-        location: progress,
-      )
-    })
-  }
-
   fileprivate func renderMask(startPoint: UnitPoint, endPoint: UnitPoint) -> CGImage? {
     let stops = stops.sorted { $0.location < $1.location }
     let environment = EnvironmentValues()
@@ -138,7 +128,7 @@ private func makeVariableBlurFilter() -> NSObject? {
     .frame(width: 300, height: 400)
     .clipped()
     .overlay(alignment: .top) {
-      VariableBlurView(gradient: .easedFade(), maxRadius: 20)
+      VariableBlurView(gradient: .easedFade(.black), maxRadius: 20)
         .frame(height: 200)
     }
 }

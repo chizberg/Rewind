@@ -60,6 +60,7 @@ struct MapState {
   var mapType: MapType
   var region: Region
   var deferredRegion: Region?
+  var isRegionFocused: Bool
   var filters: ImageRequestFilters
   var currentRegionImages: [Model.Image]
   var locationState: LocationState
@@ -279,8 +280,7 @@ func makeMapModel(
               applyDeferredRegion()
             }
             if sheet.detent != reported.detent {
-              sheet.detent = reported.detent
-              sheet.minimization = MinimizationState(userSetDetent: reported.detent)
+              sheet.setDetent(reported.detent)
             }
             sheet.showsToolbar = reported.showsSheetToolbar
             state.previews.layout = .sheet(sheet)
@@ -291,8 +291,7 @@ func makeMapModel(
               assertionFailure("sheet detent set without a sheet")
               return
             }
-            sheet.minimization = MinimizationState(userSetDetent: detent)
-            sheet.detent = detent
+            sheet.setDetent(detent)
             state.previews.layout = .sheet(sheet)
           case let .sidebarInsetsChanged(insets):
             guard state.previews.layout == .sidebar else { return }
@@ -346,12 +345,18 @@ func makeMapModel(
         case .previewClosed:
           effect { map.value.deselectAnnotations() }
         case let .focusOn(coordinate, zoom):
+          state.isRegionFocused = true
+          if case var .sheet(sheet) = state.previews.layout, sheet.detent == .fullscreen {
+            sheet.setDetent(.minimized)
+            state.previews.layout = .sheet(sheet)
+          }
           effect { map.value.set(
             region: Region(center: coordinate, zoom: zoom, mapSize: map.value.size),
             animated: true,
           ) }
         case let .newLocationState(locationState):
-          if let location = locationState.location, state.locationState.location == nil {
+          if let location = locationState.location, state.locationState.location == nil,
+             !state.isRegionFocused {
             effect { map.value.set(
               region: Region(center: location.coordinate, zoom: 15, mapSize: map.value.size),
               animated: false,
@@ -515,6 +520,7 @@ extension MapState {
       mapType: .scheme,
       region: .zero,
       deferredRegion: nil,
+      isRegionFocused: false,
       filters: .default,
       currentRegionImages: [],
       locationState: locationState,
@@ -561,11 +567,10 @@ extension MapState.Previews.Sheet {
     }
     self.init(detent: detent, showsToolbar: detent == .fullscreen, minimization: .normal)
   }
-}
 
-extension MinimizationState {
-  fileprivate init(userSetDetent detent: BottomSheet.State.Detent) {
-    self = detent == .minimized ? .minimized(byUser: true) : .normal
+  fileprivate mutating func setDetent(_ detent: BottomSheet.State.Detent) {
+    self.detent = detent
+    minimization = detent == .minimized ? .minimized(byUser: true) : .normal
   }
 }
 

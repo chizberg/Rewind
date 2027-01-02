@@ -316,7 +316,7 @@ private final class Harness {
     func build(
       _ image: Model.Image,
       cachedDetails: Model.ImageDetails?,
-      source: TransitionSource,
+      source: TransitionSource?,
     ) -> ImageDetailsModel {
       makeImageDetailsModel(
         modelImage: image,

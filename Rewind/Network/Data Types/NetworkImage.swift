@@ -15,7 +15,7 @@ extension Network {
     let dir: String? // direction
     let geo: [Double] // location, has two values: latitude and longitude
     let year: Int // lower time boundary
-    let year2: Int // upper time boundary
+    let year2: Int? // upper time boundary
   }
 }
 

@@ -11,7 +11,9 @@
 		22291CB92D5011DC00F2FEBE /* VGSLFundamentals in Frameworks */ = {isa = PBXBuildFile; productRef = 22291CB82D5011DC00F2FEBE /* VGSLFundamentals */; };
 		22291CBB2D5011DC00F2FEBE /* VGSLNetworking in Frameworks */ = {isa = PBXBuildFile; productRef = 22291CBA2D5011DC00F2FEBE /* VGSLNetworking */; };
 		22291CBD2D5011DC00F2FEBE /* VGSLUI in Frameworks */ = {isa = PBXBuildFile; productRef = 22291CBC2D5011DC00F2FEBE /* VGSLUI */; };
+		223E7B0C30605E1F00F8C02F /* RewindWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 223E7AFC30605E1E00F8C02F /* RewindWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2A1F00032E00000001000003 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 2A1F00022E00000001000002 /* ZIPFoundation */; };
+		2F1D00000000000000000002 /* VGSL in Frameworks */ = {isa = PBXBuildFile; productRef = 2F1D00000000000000000001 /* VGSL */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -29,12 +31,34 @@
 			remoteGlobalIDString = 22291C872D50106600F2FEBE;
 			remoteInfo = Rewind;
 		};
+		223E7B0A30605E1F00F8C02F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 22291C802D50106600F2FEBE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 223E7AFB30605E1E00F8C02F;
+			remoteInfo = RewindWidgetExtension;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		223E7B0D30605E1F00F8C02F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				223E7B0C30605E1F00F8C02F /* RewindWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		22291C882D50106600F2FEBE /* Rewind.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Rewind.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		22291C982D50106800F2FEBE /* RewindTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RewindTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		22291CA22D50106800F2FEBE /* RewindUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RewindUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		223E7AFC30605E1E00F8C02F /* RewindWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RewindWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4355A152FDB547CB9241A65F /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -46,6 +70,48 @@
 				Info.plist,
 			);
 			target = 22291C872D50106600F2FEBE /* Rewind */;
+		};
+		223E7B1130605E1F00F8C02F /* Exceptions for "RewindWidget" folder in "RewindWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 223E7AFB30605E1E00F8C02F /* RewindWidgetExtension */;
+		};
+		2F1D00000000000000000003 /* Exceptions for "Rewind" folder in "RewindWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Colorization/ColorizationHelpers.swift,
+				Colorization/Image/ABPlanes.swift,
+				Colorization/Image/Lab.swift,
+				Colorization/Image/Plane.swift,
+				Colorization/Image/RGBPlanes.swift,
+				"Network/Data Types/NetworkCluster.swift",
+				"Network/Data Types/NetworkImage.swift",
+				"Network/Data Types/NetworkImageDetails.swift",
+				Network/ImageQuality.swift,
+				Network/NetworkError.swift,
+				Network/Request.swift,
+				"Network/Request+Widget.swift",
+				Network/RequestPerformer.swift,
+				"Screens/Map/MapKit+Extensions.swift",
+				Shared/ImageCards/ImageCard.swift,
+				Shared/ImageCards/ImageCardTitleStyle.swift,
+				Shared/Model/Direction.swift,
+				Shared/Model/ImageDate.swift,
+				Shared/Model/ImageDeepLink.swift,
+				Shared/Model/ImageRequestFilters.swift,
+				Shared/Model/NearbyImageRotation.swift,
+				Shared/Views/GradientScheme.swift,
+				Shared/Views/GradientSchemeValue.swift,
+				Shared/Views/ImageDateView.swift,
+				Utils/BinSearch.swift,
+				"Utils/Color+Extensions.swift",
+				Utils/HandlingError.swift,
+				Utils/Interpolation.swift,
+				"Utils/UIImage+Extensions.swift",
+			);
+			target = 223E7AFB30605E1E00F8C02F /* RewindWidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -59,8 +125,17 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				2226F2F42D593DA20042601C /* Exceptions for "Rewind" folder in "Rewind" target */,
+				2F1D00000000000000000003 /* Exceptions for "Rewind" folder in "RewindWidgetExtension" target */,
 			);
 			path = Rewind;
+			sourceTree = "<group>";
+		};
+		223E7B0230605E1E00F8C02F /* RewindWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				223E7B1130605E1F00F8C02F /* Exceptions for "RewindWidget" folder in "RewindWidgetExtension" target */,
+			);
+			path = RewindWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -92,6 +167,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		223E7AF930605E1E00F8C02F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2F1D00000000000000000002 /* VGSL in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -101,6 +184,7 @@
 				26162C0FAABB4C9C9B7E32EE /* Config */,
 				22291C8A2D50106600F2FEBE /* Rewind */,
 				2226F2F62D593DA20042601C /* RewindTests */,
+				223E7B0230605E1E00F8C02F /* RewindWidget */,
 				22291C892D50106600F2FEBE /* Products */,
 			);
 			sourceTree = "<group>";
@@ -111,6 +195,7 @@
 				22291C882D50106600F2FEBE /* Rewind.app */,
 				22291C982D50106800F2FEBE /* RewindTests.xctest */,
 				22291CA22D50106800F2FEBE /* RewindUITests.xctest */,
+				223E7AFC30605E1E00F8C02F /* RewindWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -133,10 +218,12 @@
 				22291C842D50106600F2FEBE /* Sources */,
 				22291C852D50106600F2FEBE /* Frameworks */,
 				22291C862D50106600F2FEBE /* Resources */,
+				223E7B0D30605E1F00F8C02F /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				223E7B0B30605E1F00F8C02F /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				22291C8A2D50106600F2FEBE /* Rewind */,
@@ -196,6 +283,29 @@
 			productReference = 22291CA22D50106800F2FEBE /* RewindUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		223E7AFB30605E1E00F8C02F /* RewindWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 223E7B1030605E1F00F8C02F /* Build configuration list for PBXNativeTarget "RewindWidgetExtension" */;
+			buildPhases = (
+				223E7AF830605E1E00F8C02F /* Sources */,
+				223E7AF930605E1E00F8C02F /* Frameworks */,
+				223E7AFA30605E1E00F8C02F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				223E7B0230605E1E00F8C02F /* RewindWidget */,
+			);
+			name = RewindWidgetExtension;
+			packageProductDependencies = (
+				2F1D00000000000000000001 /* VGSL */,
+			);
+			productName = RewindWidgetExtension;
+			productReference = 223E7AFC30605E1E00F8C02F /* RewindWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -216,6 +326,9 @@
 					22291CA12D50106800F2FEBE = {
 						CreatedOnToolsVersion = 16.2;
 						TestTargetID = 22291C872D50106600F2FEBE;
+					};
+					223E7AFB30605E1E00F8C02F = {
+						CreatedOnToolsVersion = 27.0;
 					};
 				};
 			};
@@ -241,6 +354,7 @@
 				22291C872D50106600F2FEBE /* Rewind */,
 				22291C972D50106800F2FEBE /* RewindTests */,
 				22291CA12D50106800F2FEBE /* RewindUITests */,
+				223E7AFB30605E1E00F8C02F /* RewindWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -261,6 +375,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		22291CA02D50106800F2FEBE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		223E7AFA30605E1E00F8C02F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -291,6 +412,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		223E7AF830605E1E00F8C02F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -303,6 +431,11 @@
 			isa = PBXTargetDependency;
 			target = 22291C872D50106600F2FEBE /* Rewind */;
 			targetProxy = 22291CA32D50106800F2FEBE /* PBXContainerItemProxy */;
+		};
+		223E7B0B30605E1F00F8C02F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 223E7AFB30605E1E00F8C02F /* RewindWidgetExtension */;
+			targetProxy = 223E7B0A30605E1F00F8C02F /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -342,6 +475,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 40;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -362,6 +496,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.6.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -408,6 +543,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 40;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -422,6 +558,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.6.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -441,7 +578,6 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 40;
 				DEVELOPMENT_ASSET_PATHS = "\"Rewind/Preview Content\"";
 				DEVELOPMENT_TEAM = AGFUBHFQD6;
 				ENABLE_PREVIEWS = YES;
@@ -463,7 +599,6 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.6.0;
 				PRODUCT_BUNDLE_IDENTIFIER = chizberg.Rewind;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -481,7 +616,6 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 40;
 				DEVELOPMENT_ASSET_PATHS = "\"Rewind/Preview Content\"";
 				DEVELOPMENT_TEAM = AGFUBHFQD6;
 				ENABLE_PREVIEWS = YES;
@@ -503,7 +637,6 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.6.0;
 				PRODUCT_BUNDLE_IDENTIFIER = chizberg.Rewind;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -584,6 +717,60 @@
 			};
 			name = Release;
 		};
+		223E7B0E30605E1F00F8C02F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = AGFUBHFQD6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RewindWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Rewind;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = chizberg.Rewind.RewindWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		223E7B0F30605E1F00F8C02F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = AGFUBHFQD6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RewindWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Rewind;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = chizberg.Rewind.RewindWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -619,6 +806,15 @@
 			buildConfigurations = (
 				22291CB32D50106800F2FEBE /* Debug */,
 				22291CB42D50106800F2FEBE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		223E7B1030605E1F00F8C02F /* Build configuration list for PBXNativeTarget "RewindWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				223E7B0E30605E1F00F8C02F /* Debug */,
+				223E7B0F30605E1F00F8C02F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -669,6 +865,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2A1F00012E00000001000001 /* XCRemoteSwiftPackageReference "ZIPFoundation" */;
 			productName = ZIPFoundation;
+		};
+		2F1D00000000000000000001 /* VGSL */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22291CB52D5011DC00F2FEBE /* XCRemoteSwiftPackageReference "vgsl" */;
+			productName = VGSL;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

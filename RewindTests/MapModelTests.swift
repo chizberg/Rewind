@@ -235,6 +235,38 @@ struct MapModelTests {
     #expect(call.region.span.latitudeDelta == delta(zoom: 17, mapSize: env.map.size))
   }
 
+  @Test func firstLocationKeepsEarlierFocus() throws {
+    let env = TestEnv()
+    let model = env.makeModel()
+    let target = Coordinate(latitude: 48.85, longitude: 2.35)
+    model(.external(.focusOn(target, zoom: 17)))
+    let user = CLLocation(latitude: 48.86, longitude: 2.36)
+    model(.external(.newLocationState(
+      LocationState(location: user, errorMessage: nil, isAccessGranted: true),
+    )))
+    let call = try #require(env.map.setRegionCalls.last)
+    #expect(env.map.setRegionCalls.count == 1)
+    #expect(call.region.center == target)
+    #expect(model.state.locationState.location?.coordinate == user.coordinate)
+  }
+
+  @Test func focusAfterFirstLocationWins() throws {
+    let env = TestEnv()
+    let model = env.makeModel()
+    model(.external(.newLocationState(
+      LocationState(
+        location: CLLocation(latitude: 48.86, longitude: 2.36),
+        errorMessage: nil,
+        isAccessGranted: true,
+      ),
+    )))
+    let target = Coordinate(latitude: 48.85, longitude: 2.35)
+    model(.external(.focusOn(target, zoom: 17)))
+    let call = try #require(env.map.setRegionCalls.last)
+    #expect(env.map.setRegionCalls.count == 2)
+    #expect(call.region.center == target)
+  }
+
   /// A filter change resets a narrowed year range immediately, clears the map before the reload
   /// response arrives, and the new load lands with the new filters applied.
   @Test func filterChangeResetsYearRangeClearsAndReloads() async {
@@ -459,6 +491,36 @@ struct MapModelTests {
     model(env.mapMoved(call.region))
     #expect(await eventually { env.map.imageValues == Set(new) })
     #expect(model.state.lastLoadedParams?.zoom == 17)
+  }
+
+  @Test func focusOnMinimizesFullscreenSheet() async throws {
+    let env = TestEnv()
+    let model = env.makeModel()
+    model(.external(.ui(.sheet(.setDetent(.fullscreen)))))
+
+    let target = Coordinate(latitude: 48.85, longitude: 2.35)
+    model(.external(.focusOn(target, zoom: 17)))
+    #expect(model.state.previews.layout.sheet?.detent == .minimized)
+    #expect(model.state.previews.layout.sheet?.minimization == .minimized(byUser: true))
+
+    let images = [img(1, cell: 0, 0, zoom: 17, year: 1900)]
+    env.remote.response = (images, [])
+    let call = try #require(env.map.setRegionCalls.last)
+    model(.external(.map(.regionChanged(call.region))))
+    #expect(model.state.deferredRegion == nil)
+    #expect(await eventually { env.map.imageValues == Set(images) })
+  }
+
+  @Test(arguments: [BottomSheet.State.Detent.normal, .minimized])
+  func focusOnKeepsNonFullscreenSheet(detent: BottomSheet.State.Detent) {
+    let env = TestEnv()
+    let model = env.makeModel()
+    model(.external(.ui(.sheet(.setDetent(detent)))))
+    let before = model.state.previews.layout.sheet
+
+    model(.external(.focusOn(Coordinate(latitude: 48.85, longitude: 2.35), zoom: 17)))
+    #expect(model.state.previews.layout.sheet?.detent == detent)
+    #expect(model.state.previews.layout.sheet?.minimization == before?.minimization)
   }
 }
 

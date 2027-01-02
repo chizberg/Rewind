@@ -77,6 +77,17 @@
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<false/>
 	</dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>chizberg.Rewind</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>rewind</string>
+			</array>
+		</dict>
+	</array>
 	<key>GOOGLE_API_KEY</key>
 	<string>$(GOOGLE_API_KEY)</string>
 </dict>

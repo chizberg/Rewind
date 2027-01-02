@@ -398,6 +398,7 @@ private func emptyState() -> MapState {
     mapType: .scheme,
     region: .zero,
     deferredRegion: nil,
+    isRegionFocused: false,
     filters: .default,
     currentRegionImages: [],
     locationState: LocationState(isAccessGranted: false),

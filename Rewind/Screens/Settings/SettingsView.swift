@@ -279,3 +279,15 @@ private let honorableMentions: [Contributor] = [
   )
 }
 #endif // DEBUG
+
+extension GradientScheme {
+  fileprivate var title: LocalizedStringKey {
+    switch self {
+    case .rewind: "Rewind"
+    case .pastvu: "PastVu"
+    case .warm: "Warm"
+    case .ocean: "Ocean"
+    case .bw: "Black & White"
+    }
+  }
+}

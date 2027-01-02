@@ -36,6 +36,7 @@ struct RewindApp: App {
         return graph.navigator.navigationController
       })
       .ignoresSafeArea()
+      .onOpenURL { graph.open(url: $0) }
       .statusBarHidden(
         graph.appStore.navigationPath.last?.statusBarHidden ?? false
       )

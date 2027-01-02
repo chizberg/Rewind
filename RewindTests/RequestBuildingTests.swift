@@ -31,6 +31,12 @@ private struct ParamsMirror: Decodable {
   let geometry: Geometry
 }
 
+private struct NearestParamsMirror: Decodable {
+  let geo: [Double]
+  let distance: Double
+  let limit: Int
+}
+
 struct RequestBuildingTests {
   private func decodeByBoundsParams() throws -> ParamsMirror {
     let request: Network.Request<([Network.Image], [Network.Cluster])> = .byBounds(
@@ -55,6 +61,27 @@ struct RequestBuildingTests {
     let params = try decodeByBoundsParams()
     #expect(params.geometry.coordinates.count == 1)
     #expect(params.geometry.coordinates[0] == ring)
+  }
+
+  // MARK: - giveNearestPhotos params
+
+  @Test func nearestImagesSendsGeoAsLatitudeLongitude() throws {
+    let request: Network.Request<[Network.Image]> = .nearestImages(
+      coordinate: Coordinate(latitude: 50.08, longitude: 14.42),
+      radius: 750,
+    )
+    let url = try #require(try request.makeURLRequest().url)
+    let components = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false))
+    let method = components.queryItems?.first { $0.name == "method" }?.value
+    #expect(method == "photo.giveNearestPhotos")
+    let paramsString = try #require(components.queryItems?.first { $0.name == "params" }?.value)
+    let params = try JSONDecoder().decode(
+      NearestParamsMirror.self,
+      from: Data(paramsString.utf8),
+    )
+    #expect(params.geo == [50.08, 14.42])
+    #expect(params.distance == 750)
+    #expect(params.limit == 30)
   }
 
   // MARK: - image URL query stripping
