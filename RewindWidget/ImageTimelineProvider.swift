@@ -81,13 +81,21 @@ extension WidgetImageEntry {
     case let .unavailable(reason):
       switch reason {
       case .locationUnavailable, .loadingFailed: errorRetryInterval
-      case .noLocation, .nothingNearby: nextPhotoInterval
+      case .noLocation, .nothingNearby, .noFavorites: nextPhotoInterval
       }
     }
   }
 }
 
 extension TimelineProviderContext {
+  var rotationSlot: Int {
+    Int(Date.now.timeIntervalSince1970 / nextPhotoInterval)
+  }
+
+  var rotationOffset: Int {
+    ImageTimelineProvider.families.firstIndex(of: family) ?? 0
+  }
+
   fileprivate var archivableImageArea: CGFloat {
     let scale = environmentVariants.displayScale?.min() ?? fallbackDisplayScale
     return displaySize.width * displaySize.height * scale * scale * maxImageToWidgetArea
@@ -98,8 +106,6 @@ let widgetRequestPerformer = RequestPerformer(
   urlRequestPerformer: URLSession(configuration: widgetSessionConfiguration).data,
 )
 
-let nextPhotoInterval: TimeInterval = 2 * 60 * 60
-
 private let widgetSessionConfiguration: URLSessionConfiguration = {
   let configuration = URLSessionConfiguration.default
   configuration.timeoutIntervalForRequest = 8
@@ -107,6 +113,7 @@ private let widgetSessionConfiguration: URLSessionConfiguration = {
   return configuration
 }()
 
+private let nextPhotoInterval: TimeInterval = 2 * 60 * 60
 private let errorRetryInterval: TimeInterval = 30 * 60
 private let maxImageToWidgetArea: CGFloat = 3
 private let fallbackDisplayScale: CGFloat = 2

@@ -8,4 +8,10 @@
 enum WidgetKind {
   static let nearbyImage = "NearbyImageWidget"
   static let randomImage = "RandomImageWidget"
+  static let favoriteImage = "FavoriteImageWidget"
+}
+
+enum FavoritesWidgetCopy {
+  static let suiteName = "group.chizberg.Rewind"
+  static let key = "widgetFavorites"
 }

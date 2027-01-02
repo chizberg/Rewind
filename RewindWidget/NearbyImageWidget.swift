@@ -36,8 +36,8 @@ struct NearbyImageWidget: Widget {
       guard let picked = found.rotationPick(
         near: coordinate,
         preferredRadius: preferredRadius,
-        slot: Int(Date.now.timeIntervalSince1970 / nextPhotoInterval),
-        offset: ImageTimelineProvider.families.firstIndex(of: context.family) ?? 0,
+        slot: context.rotationSlot,
+        offset: context.rotationOffset,
       ) else { return .unavailable(.nothingNearby) }
       return try await .image(WidgetImage.load(info: picked, in: context))
     } catch WidgetLocationError.notAuthorized {

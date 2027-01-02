@@ -20,7 +20,11 @@ extension [Network.Image] {
       let location = CLLocation(latitude: found.latitude, longitude: found.longitude)
       return origin.distance(from: location) <= preferredRadius
     }
-    let candidates = (close.isEmpty ? self : close).sorted { $0.cid < $1.cid }
+    return (close.isEmpty ? self : close).rotationPick(slot: slot, offset: offset)
+  }
+
+  func rotationPick(slot: Int, offset: Int) -> Network.Image? {
+    let candidates = sorted { $0.cid < $1.cid }
     guard !candidates.isEmpty else { return nil }
     return candidates[(slot + offset) % candidates.count]
   }

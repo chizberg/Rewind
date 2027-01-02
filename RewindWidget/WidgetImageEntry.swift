@@ -20,6 +20,7 @@ enum WidgetImageUnavailability {
   case locationUnavailable
   case nothingNearby
   case loadingFailed
+  case noFavorites
 }
 
 struct WidgetImageEntry: TimelineEntry {
@@ -39,6 +40,7 @@ extension WidgetImageUnavailability {
     case .locationUnavailable: "Location unavailable"
     case .nothingNearby: "Nothing here yet"
     case .loadingFailed: "No connection"
+    case .noFavorites: "No favorites yet"
     }
   }
 
@@ -47,6 +49,7 @@ extension WidgetImageUnavailability {
     case .noLocation, .locationUnavailable: "location.slash"
     case .nothingNearby: "binoculars"
     case .loadingFailed: "wifi.slash"
+    case .noFavorites: "star"
     }
   }
 }

@@ -8,7 +8,7 @@
 import Foundation
 
 extension Network {
-  struct Image: Decodable {
+  struct Image: Codable {
     let cid: Int // unique image id
     let file: String // local path to image
     let title: String

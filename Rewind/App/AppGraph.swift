@@ -55,6 +55,9 @@ final class AppGraph {
     let storage: KeyValueStorage = UserDefaults.standard
     let favoritesStorage = FavoritesStorage(
       storage: storage,
+      widgetCopy: UserDefaults(suiteName: FavoritesWidgetCopy.suiteName)?
+        .makeCodableField(key: FavoritesWidgetCopy.key, default: []) ?? Property(initialValue: []),
+      reloadWidget: { WidgetCenter.shared.reloadTimelines(ofKind: WidgetKind.favoriteImage) },
       makeLoadableImage: imageLoader.makeImage,
     )
     let favoritesModel = makeFavoritesModel(
