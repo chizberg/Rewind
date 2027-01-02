@@ -23,6 +23,14 @@ private struct RawResponse: Decodable {
   let result: ClusteredImages
 }
 
+private struct NearestResponse: Decodable {
+  struct Result: Decodable {
+    let photos: [Network.Image]?
+  }
+
+  let result: Result
+}
+
 private struct DetailsResponse: Decodable {
   struct Result: Decodable {
     let photo: Network.ImageDetails
@@ -34,6 +42,11 @@ private struct DetailsResponse: Decodable {
 struct NetworkParsingTests {
   private func decodeBounds(_ name: String) throws -> RawResponse.ClusteredImages {
     try JSONDecoder().decode(RawResponse.self, from: Fixture.data(name)).result
+  }
+
+  private func decodeNearest(_ name: String) throws -> [Network.Image] {
+    let response = try JSONDecoder().decode(NearestResponse.self, from: Fixture.data(name))
+    return try #require(response.result.photos)
   }
 
   private func decodeDetails(_ name: String) throws -> Network.ImageDetails {
@@ -69,6 +82,32 @@ struct NetworkParsingTests {
     let third = photos[2]
     #expect(third.cid == 1_856_884)
     #expect(third.dir == nil) // no "dir" key in JSON
+  }
+
+  // MARK: - giveNearestPhotos decoding
+
+  @Test func nearestPhotosDecodeWithoutYear2() throws {
+    let photos = try decodeNearest("nearestPhotos.json")
+    let first = photos[0]
+    #expect(first.cid == 1_959_860)
+    #expect(first.year == 1890)
+    #expect(first.year2 == nil)
+    #expect(photos[2].dir == nil)
+  }
+
+  @Test func randomPhotosResponseGivesCids() throws {
+    let cids = try Network.Request<[Int]>.randomImageIDs()
+      .parseResult(Fixture.data("randomPhoto.json"))
+    #expect(cids.count == 5)
+    #expect(cids.first == 812_600)
+  }
+
+  @Test func geotaggedPhotoSkipsPaintingsAndPhotosWithoutGeo() throws {
+    let photo = try decodeDetails("imageDetails_watersign.json")
+    #expect(photo.geotaggedPhoto?.cid == 1_641_494)
+    #expect(photo.geotaggedPhoto?.year2 == photo.year2)
+    #expect(try decodeDetails("imageDetails_noGeo.json").geotaggedPhoto == nil)
+    #expect(try decodeDetails("imageDetails_painting.json").geotaggedPhoto == nil)
   }
 
   // MARK: - Network.Cluster decoding (p/c/geo CodingKeys)

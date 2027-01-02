@@ -1,0 +1,42 @@
+{
+  "result": {
+    "photos": [
+      {
+        "s": 5,
+        "cid": 1959860,
+        "file": "q/q/p/qqp52d1i1jn4qndllt.jpg",
+        "title": "Celkový pohled na Staronovou synagogu v Josefově s kašnou",
+        "year": 1890,
+        "dir": "nw",
+        "geo": [
+          50.089992,
+          14.419038
+        ]
+      },
+      {
+        "s": 5,
+        "cid": 2221492,
+        "file": "s/9/j/s9jvp7pgrsy2y337oa.jpg",
+        "dir": "sw",
+        "geo": [
+          50.090111,
+          14.419008
+        ],
+        "year": 1987,
+        "title": "Židovská čtvrť ve Starém Městě  ,  Restaurace \"U Stare Synagogy\"",
+        "ccount": 3
+      },
+      {
+        "cid": 368191,
+        "file": "n/4/1/n412zsvjgt5qg6o6he.jpg",
+        "s": 5,
+        "title": "Staronová synagoga",
+        "geo": [
+          50.090071,
+          14.418657
+        ],
+        "year": 1975
+      }
+    ]
+  }
+}

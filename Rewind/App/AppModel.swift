@@ -69,6 +69,7 @@ enum AppAction {
   case imageList(ImageList)
   case selectTab(AppState.Tab)
   case showOnMap(Coordinate)
+  case openImage(cid: Int)
   case onboarding(Onboarding)
   case search(Search)
   case alert(Alert)
@@ -80,7 +81,7 @@ enum AppAction {
 }
 
 typealias UrlOpener = (URL?) -> Void
-typealias ImageDetailsFactory = (Model.Image, TransitionSource) -> Screen
+typealias ImageDetailsFactory = (Model.Image, TransitionSource?) -> Screen
 
 func makeAppModel(
   imageDetailsFactory: @escaping ImageDetailsFactory,
@@ -93,6 +94,7 @@ func makeAppModel(
   pushScreen: @escaping (Screen) -> Void,
   popToRoot: @escaping () -> Void,
   openedScreens: Variable<[Screen]>,
+  loadImage: @escaping (Int) async throws -> Model.Image,
 ) -> AppModel {
   AppModel(initial: .makeInitial(
     onboardingViewModel: onboardingViewModel,
@@ -131,6 +133,29 @@ func makeAppModel(
         popToRoot()
         performMapAction(.focusOn(coordinate, zoom: 17))
       }
+    case let .openImage(cid):
+      if case let .image(store) = openedScreens.value.last?.value, store.image.cid == cid {
+        asyncEffect(.cancel(id: openImageEffectID))
+        return
+      }
+      let topScreenID = openedScreens.value.last?.id
+      let focusesMap = openedScreens.value.isEmpty && state.selectedTab == .map
+      asyncEffect(.perform(id: openImageEffectID) { anotherAction in
+        do {
+          let image = try await loadImage(cid)
+          guard !Task.isCancelled, openedScreens.value.last?.id == topScreenID else { return }
+          if focusesMap, let coordinate = image.coordinate {
+            performMapAction(.focusOn(coordinate, zoom: 17))
+          }
+          await anotherAction(.search(.dismiss))
+          pushScreen(imageDetailsFactory(image, nil))
+        } catch {
+          guard !Task.isCancelled, openedScreens.value.last?.id == topScreenID else { return }
+          await anotherAction(.alert(.present(.nonCancelledError(
+            title: "Unable to load image data", error: error,
+          ))))
+        }
+      })
     case let .onboarding(onboardingAction):
       switch onboardingAction {
       case .dismiss:
@@ -192,6 +217,8 @@ func makeAppModel(
     }
   }
 }
+
+private let openImageEffectID = "openImage"
 
 extension AlertParams {
   static func nonCancelledError(

@@ -17,6 +17,12 @@ struct ImageDate: Equatable, Codable, Hashable {
   }
 }
 
+extension ImageDate {
+  init(year: Int, year2: Int?) {
+    self.init(year: year, year2: year2 ?? year)
+  }
+}
+
 extension ImageDate: Comparable {
   static func <(lhs: ImageDate, rhs: ImageDate) -> Bool {
     (lhs.year, lhs.year2) < (rhs.year, rhs.year2)

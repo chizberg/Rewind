@@ -10,6 +10,7 @@ import Network
 import SwiftUI
 import UIKit
 import VGSL
+import WidgetKit
 
 @MainActor
 final class AppGraph {
@@ -54,6 +55,9 @@ final class AppGraph {
     let storage: KeyValueStorage = UserDefaults.standard
     let favoritesStorage = FavoritesStorage(
       storage: storage,
+      widgetCopy: UserDefaults(suiteName: FavoritesWidgetCopy.suiteName)?
+        .makeCodableField(key: FavoritesWidgetCopy.key, default: []) ?? Property(initialValue: []),
+      reloadWidget: { WidgetCenter.shared.reloadTimelines(ofKind: WidgetKind.favoriteImage) },
       makeLoadableImage: imageLoader.makeImage,
     )
     let favoritesModel = makeFavoritesModel(
@@ -123,7 +127,7 @@ final class AppGraph {
     }
     func makeImageDetailsScreen(
       image: Model.Image,
-      source: TransitionSource,
+      source: TransitionSource?,
     ) -> Screen {
       let screenID = Screen.ID()
       let model = makeImageDetailsModel(
@@ -208,6 +212,10 @@ final class AppGraph {
       pushScreen: pushScreen,
       popToRoot: { navigatorRef?.popToRoot() },
       openedScreens: openedScreens,
+      loadImage: { [imageLoader] cid in
+        let details = try await remotes.imageDetails.load(cid)
+        return Model.Image(details, image: imageLoader.makeImage(path: details.file))
+      },
     )
     appModelRef = appModel
     appStore = appModel.viewStore
@@ -249,6 +257,9 @@ final class AppGraph {
     }.dispose(in: disposePool)
     locationModel.$state.currentAndNewValues.addObserver {
       mapModelRef?(.external(.newLocationState($0)))
+    }.dispose(in: disposePool)
+    locationModel.$state.isAccessGranted.skipRepeats().newValues.addObserver { _ in
+      WidgetCenter.shared.reloadTimelines(ofKind: WidgetKind.nearbyImage)
     }.dispose(in: disposePool)
     settings.sorting.asObservableVariable().onChange { _ in
       mapModelRef?(.internal(.updateRegionImages(afterLoad: false)))
@@ -292,6 +303,11 @@ final class AppGraph {
       map.currentValue == nil,
       "the map is loaded too early, this can result in a runtime crash"
     )
+  }
+
+  func open(url: URL) {
+    guard let cid = ImageDeepLink.cid(from: url) else { return }
+    appStore(.openImage(cid: cid))
   }
 
   deinit {

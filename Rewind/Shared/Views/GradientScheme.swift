@@ -17,16 +17,6 @@ enum GradientScheme: Codable, Equatable, CaseIterable {
   case warm
   case ocean
   case bw
-
-  var title: LocalizedStringKey {
-    switch self {
-    case .rewind: "Rewind"
-    case .pastvu: "PastVu"
-    case .warm: "Warm"
-    case .ocean: "Ocean"
-    case .bw: "Black & White"
-    }
-  }
 }
 
 extension RGBAColor: Interpolatable {
@@ -71,5 +61,5 @@ extension CAGradientLayer {
 
 extension EnvironmentValues {
   @Entry
-  var gradientScheme: GradientScheme = SettingsState.default.gradientScheme
+  var gradientScheme: GradientScheme = .rewind
 }
