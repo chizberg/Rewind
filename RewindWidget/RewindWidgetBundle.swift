@@ -12,5 +12,6 @@ import WidgetKit
 struct RewindWidgetBundle: WidgetBundle {
   var body: some Widget {
     NearbyImageWidget()
+    RandomImageWidget()
   }
 }

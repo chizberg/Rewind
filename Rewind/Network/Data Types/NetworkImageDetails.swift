@@ -29,9 +29,9 @@ extension Network {
 
     // inner JSON values
     let user: User // user that uploaded the image
+    let type: Int? // distinguishes between photos and paintings
 
     #if DEBUG // unused fields. under debug to not break decoding
-    let type: Int? // distinguishes between photos and paintings
     let s: Int? // photo status
     let ldate: String // load time (when photo was uploaded), required
     let mime: String? // MIME type of the image
@@ -85,6 +85,23 @@ extension Network {
   #endif
 }
 
+extension Network.ImageDetails {
+  var geotaggedPhoto: Network.Image? {
+    guard type == photoType, let geo, geo.count == 2 else { return nil }
+    return Network.Image(
+      cid: cid,
+      file: file,
+      title: title,
+      dir: dir,
+      geo: geo,
+      year: year,
+      year2: year2,
+    )
+  }
+}
+
+private let photoType = 1
+
 #if DEBUG
 extension Network.ImageDetails {
   static let mock = Network.ImageDetails(
@@ -103,8 +120,8 @@ extension Network.ImageDetails {
     h: 800,
     waterh: 19,
     user: .init(name: "Николай", ranks: [], login: "nikolay"),
-    // unused fields
     type: 1,
+    // unused fields
     s: 5,
     ldate: "2025-04-16T08:24:21.264Z",
     mime: "image/jpeg",

@@ -5,29 +5,53 @@
 //  Created by Aleksei Sherstnev on 20. 9. 2026.
 //
 
+import CoreLocation
 import SwiftUI
 import WidgetKit
 
 struct NearbyImageWidget: Widget {
-  static let families: [WidgetFamily] = [
-    .systemSmall,
-    .systemMedium,
-    .systemLarge,
-    .systemExtraLarge
-  ]
-
-  let kind = "NearbyImageWidget"
+  let kind = WidgetKind.nearbyImage
 
   var body: some WidgetConfiguration {
-    StaticConfiguration(kind: kind, provider: NearbyImageProvider()) { entry in
+    StaticConfiguration(
+      kind: kind,
+      provider: ImageTimelineProvider(makeContent: Self.makeContent),
+    ) { entry in
       WidgetView(entry: entry)
     }
     .configurationDisplayName("Photos around you")
     .description("An old photo taken near you.")
-    .supportedFamilies(Self.families)
+    .supportedFamilies(ImageTimelineProvider.families)
     .contentMarginsDisabled()
   }
+
+  private static func makeContent(
+    in context: TimelineProviderContext,
+  ) async -> WidgetImageEntry.Content {
+    do {
+      let coordinate = try await WidgetLocationLoader.load()
+      let found = try await widgetRequestPerformer.perform(
+        request: .nearestImages(coordinate: coordinate, radius: searchRadius),
+      )
+      guard let picked = found.rotationPick(
+        near: coordinate,
+        preferredRadius: preferredRadius,
+        slot: Int(Date.now.timeIntervalSince1970 / nextPhotoInterval),
+        offset: ImageTimelineProvider.families.firstIndex(of: context.family) ?? 0,
+      ) else { return .unavailable(.nothingNearby) }
+      return try await .image(WidgetImage.load(info: picked, in: context))
+    } catch WidgetLocationError.notAuthorized {
+      return .unavailable(.noLocation)
+    } catch WidgetLocationError.unavailable {
+      return .unavailable(.locationUnavailable)
+    } catch {
+      return .unavailable(.loadingFailed)
+    }
+  }
 }
+
+private let searchRadius: CLLocationDistance = 10000
+private let preferredRadius: CLLocationDistance = 1000
 
 #if DEBUG
 #Preview("small", as: .systemSmall) {

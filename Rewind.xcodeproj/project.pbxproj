@@ -102,6 +102,7 @@
 				Shared/Model/ImageDeepLink.swift,
 				Shared/Model/ImageRequestFilters.swift,
 				Shared/Model/NearbyImageRotation.swift,
+				Shared/Model/WidgetKind.swift,
 				Shared/Views/GradientScheme.swift,
 				Shared/Views/GradientSchemeValue.swift,
 				Shared/Views/ImageDateView.swift,

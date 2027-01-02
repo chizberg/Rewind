@@ -95,6 +95,21 @@ struct NetworkParsingTests {
     #expect(photos[2].dir == nil)
   }
 
+  @Test func randomPhotosResponseGivesCids() throws {
+    let cids = try Network.Request<[Int]>.randomImageIDs()
+      .parseResult(Fixture.data("randomPhoto.json"))
+    #expect(cids.count == 5)
+    #expect(cids.first == 812_600)
+  }
+
+  @Test func geotaggedPhotoSkipsPaintingsAndPhotosWithoutGeo() throws {
+    let photo = try decodeDetails("imageDetails_watersign.json")
+    #expect(photo.geotaggedPhoto?.cid == 1_641_494)
+    #expect(photo.geotaggedPhoto?.year2 == photo.year2)
+    #expect(try decodeDetails("imageDetails_noGeo.json").geotaggedPhoto == nil)
+    #expect(try decodeDetails("imageDetails_painting.json").geotaggedPhoto == nil)
+  }
+
   // MARK: - Network.Cluster decoding (p/c/geo CodingKeys)
 
   @Test func clustersFixtureDecodes() throws {

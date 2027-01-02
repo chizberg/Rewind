@@ -37,6 +37,12 @@ private struct NearestParamsMirror: Decodable {
   let limit: Int
 }
 
+private struct RandomParamsMirror: Decodable {
+  let random: Bool
+  let limit: Int
+  let filter: String?
+}
+
 struct RequestBuildingTests {
   private func decodeByBoundsParams() throws -> ParamsMirror {
     let request: Network.Request<([Network.Image], [Network.Cluster])> = .byBounds(
@@ -82,6 +88,22 @@ struct RequestBuildingTests {
     #expect(params.geo == [50.08, 14.42])
     #expect(params.distance == 750)
     #expect(params.limit == 30)
+  }
+
+  @Test func randomImageIDsAskForFiveWithoutSlowFilter() throws {
+    let request: Network.Request<[Int]> = .randomImageIDs()
+    let url = try #require(try request.makeURLRequest().url)
+    let components = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false))
+    let method = components.queryItems?.first { $0.name == "method" }?.value
+    #expect(method == "photo.givePS")
+    let paramsString = try #require(components.queryItems?.first { $0.name == "params" }?.value)
+    let params = try JSONDecoder().decode(
+      RandomParamsMirror.self,
+      from: Data(paramsString.utf8),
+    )
+    #expect(params.random)
+    #expect(params.limit == 5)
+    #expect(params.filter == nil)
   }
 
   // MARK: - image URL query stripping

@@ -56,13 +56,13 @@ extension WidgetImage {
     info: Network.Image(
       cid: 0,
       file: "",
-      title: "",
+      title: String(localized: "Lyskovo village"),
       dir: nil,
       geo: [],
-      year: 1890,
-      year2: 1895,
+      year: 1894,
+      year2: 1894,
     ),
     image: UIImage(resource: .demo),
-    titleStyle: .plain,
+    titleStyle: .dark,
   )
 }

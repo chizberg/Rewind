@@ -256,7 +256,7 @@ final class AppGraph {
       mapModelRef?(.external(.newLocationState($0)))
     }.dispose(in: disposePool)
     locationModel.$state.isAccessGranted.skipRepeats().newValues.addObserver { _ in
-      WidgetCenter.shared.reloadAllTimelines()
+      WidgetCenter.shared.reloadTimelines(ofKind: WidgetKind.nearbyImage)
     }.dispose(in: disposePool)
     settings.sorting.asObservableVariable().onChange { _ in
       mapModelRef?(.internal(.updateRegionImages(afterLoad: false)))
